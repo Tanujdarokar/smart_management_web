@@ -191,7 +191,10 @@
                                     <th>Actions</th>
                                 </tr>
                             </thead>
-                            <tbody id="paymentTableBody">
+                            <tbody id="paymentTableBody" aria-busy="true">
+                                <tr aria-hidden="true"><td colspan="10"><div class="payment-skeleton-row"><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span></div></td></tr>
+                                <tr aria-hidden="true"><td colspan="10"><div class="payment-skeleton-row"><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span></div></td></tr>
+                                <tr aria-hidden="true"><td colspan="10"><div class="payment-skeleton-row"><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span></div></td></tr>
                             </tbody>
                         </table>
                         <div id="paymentEmptyState" class="pay-empty" style="display:none;">

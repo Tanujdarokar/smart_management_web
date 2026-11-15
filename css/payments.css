@@ -386,8 +386,35 @@
     vertical-align: middle;
 }
 
+.payment-skeleton-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(60px, 1fr));
+    gap: 18px;
+    align-items: center;
+}
+
+.payment-skeleton-row .skeleton:nth-child(2) { width: 72%; }
+.payment-skeleton-row .skeleton:nth-child(3) { width: 55%; }
+.payment-skeleton-row .skeleton:nth-child(4) { width: 84%; }
+
 .pay-table tr:last-child td { border-bottom: none; }
 .pay-table tr:hover td { background: var(--primary-gradient-subtle); }
+
+.finance-load-more-row td {
+    text-align: center;
+    padding: 14px;
+}
+
+.finance-load-more {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    padding: 4px 0;
+}
+
+.finance-load-more-button {
+    min-width: 180px;
+}
 
 .type-badge {
     display: inline-flex;

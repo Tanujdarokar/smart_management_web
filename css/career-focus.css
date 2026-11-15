@@ -272,6 +272,26 @@
     overflow: hidden;
 }
 
+.career-skeleton-card {
+    gap: 16px;
+    min-height: 230px;
+    pointer-events: none;
+}
+
+.career-skeleton-card .career-skeleton-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+}
+
+.career-skeleton-card .skeleton-title {
+    width: 55%;
+}
+
+.career-skeleton-card .skeleton-text:last-child {
+    width: 72%;
+}
+
 .career-card:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-md);
@@ -345,6 +365,12 @@
     background: rgba(168, 85, 247, 0.12);
     color: #a855f7;
     border-color: rgba(168, 85, 247, 0.25);
+}
+
+.tag-marker {
+    background: rgba(14, 165, 233, 0.12);
+    color: #0284c7;
+    border-color: rgba(14, 165, 233, 0.25);
 }
 
 .tag-tracker {

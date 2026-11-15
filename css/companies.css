@@ -86,6 +86,20 @@
     position: relative;
 }
 
+.company-skeleton-card {
+    gap: 16px;
+    min-height: 220px;
+    pointer-events: none;
+}
+
+.company-skeleton-card .skeleton-title {
+    width: 55%;
+}
+
+.company-skeleton-card .skeleton-text:last-child {
+    width: 70%;
+}
+
 .company-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-md);

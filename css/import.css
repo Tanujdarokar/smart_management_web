@@ -2,6 +2,16 @@
    import.css — Modern Import & Tracker Styles
    ══════════════════════════════════════════════ */
 
+.import-skeleton-lines {
+    display: grid;
+    gap: 14px;
+    padding: 8px 0;
+}
+
+.import-skeleton-lines .skeleton {
+    height: 20px;
+}
+
 .import-area {
     border: 2px dashed var(--border-color);
     border-radius: var(--radius-xl);

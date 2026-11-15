@@ -35,3 +35,18 @@ test('HTML pages only reference files that exist in the project', async () => {
     }
   }
 });
+
+test('data hubs show accessible loading skeletons before their first render', async () => {
+  const pages = [
+    ['career-focus.html', 'careerGrid'],
+    ['companies.html', 'companyList'],
+    ['payments.html', 'paymentTableBody'],
+    ['tasks.html', 'taskLoadingSkeleton']
+  ];
+
+  for (const [page, containerId] of pages) {
+    const html = await readFile(path.join(root, page), 'utf8');
+    assert.match(html, new RegExp(`id="${containerId}"[^>]*aria-busy="true"|id="${containerId}"[^>]*aria-hidden="true"`), `${page} should expose a busy loading container`);
+    assert.match(html, /class="[^"]*skeleton/, `${page} should include a loading skeleton`);
+  }
+});

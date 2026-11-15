@@ -10,6 +10,96 @@ let activeStatus = 'all';
 let activeSort = 'date-desc';
 let searchQuery = '';
 let pendingDelete = null; // { type: 'payment'|'budget'|'goal'|'recurring', id: string, name?: string }
+const ITEMS_PER_BATCH = 10;
+const listObservers = new WeakMap();
+
+function clearBatchedList(container) {
+    listObservers.get(container)?.disconnect();
+    listObservers.delete(container);
+    container.replaceChildren();
+}
+
+function createBatchSentinel(container, itemCount) {
+    const isTableBody = container.tagName === 'TBODY';
+    const element = document.createElement(isTableBody ? 'tr' : 'div');
+    element.className = isTableBody ? 'finance-load-more-row' : 'finance-load-more';
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn btn-outline btn-sm finance-load-more-button';
+
+    if (isTableBody) {
+        const cell = document.createElement('td');
+        cell.colSpan = container.id === 'paymentTableBody' ? 10 : 8;
+        cell.appendChild(button);
+        element.appendChild(cell);
+    } else {
+        element.appendChild(button);
+    }
+
+    return {
+        element,
+        button,
+        update(loadedCount) {
+            const remainingCount = itemCount - loadedCount;
+            const batchSize = Math.min(ITEMS_PER_BATCH, remainingCount);
+            button.textContent = `Load ${batchSize} more (${loadedCount} of ${itemCount})`;
+            button.setAttribute('aria-label', `Load the next ${batchSize} items`);
+        }
+    };
+}
+
+function renderBatchedItems(container, items, createItem, bindBatch) {
+    clearBatchedList(container);
+    if (items.length === 0) return;
+
+    let loadedCount = 0;
+    let observer = null;
+    const sentinel = items.length > ITEMS_PER_BATCH ? createBatchSentinel(container, items.length) : null;
+    if (sentinel) {
+        sentinel.update(0);
+        container.appendChild(sentinel.element);
+        sentinel.button.addEventListener('click', renderNextBatch);
+    }
+
+    function renderNextBatch() {
+        if (loadedCount >= items.length) return;
+
+        const batch = items.slice(loadedCount, loadedCount + ITEMS_PER_BATCH);
+        const fragment = document.createDocumentFragment();
+        const nodes = batch.map(item => {
+            const node = createItem(item);
+            fragment.appendChild(node);
+            return node;
+        });
+        container.insertBefore(fragment, sentinel ? sentinel.element : null);
+        loadedCount += batch.length;
+        bindBatch(nodes);
+
+        if (sentinel) {
+            if (loadedCount >= items.length) {
+                observer?.disconnect();
+                sentinel.element.remove();
+            } else {
+                sentinel.update(loadedCount);
+                if (observer) {
+                    observer.unobserve(sentinel.element);
+                    observer.observe(sentinel.element);
+                }
+            }
+        }
+    }
+
+    renderNextBatch();
+
+    if (sentinel && typeof IntersectionObserver !== 'undefined') {
+        observer = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) renderNextBatch();
+        }, { rootMargin: '120px 0px' });
+        listObservers.set(container, observer);
+        observer.observe(sentinel.element);
+    }
+}
 
 function getCurrentUserId() {
     const user = Storage.getCurrentUser() || Storage.getGuestUser();
@@ -173,9 +263,10 @@ function renderTransactions() {
     const empty = document.getElementById('paymentEmptyState');
     const table = document.getElementById('paymentTable');
 
-    tbody.innerHTML = '';
+    tbody.setAttribute('aria-busy', 'false');
 
     if (filtered.length === 0) {
+        clearBatchedList(tbody);
         table.style.display = 'none';
         empty.style.display = 'block';
         return;
@@ -184,7 +275,7 @@ function renderTransactions() {
     table.style.display = '';
     empty.style.display = 'none';
 
-    filtered.forEach(p => {
+    renderBatchedItems(tbody, filtered, p => {
         const tr = document.createElement('tr');
         const linkedTaskTitle = p.linkedTaskId ? taskMap.get(p.linkedTaskId) : null;
 
@@ -238,18 +329,16 @@ function renderTransactions() {
                 </div>
             </td>
         `;
-        tbody.appendChild(tr);
-    });
-
-    // Event listeners on rows
-    tbody.querySelectorAll('.edit-btn').forEach(btn => {
-        btn.addEventListener('click', () => openEditTransactionModal(btn.dataset.id));
-    });
-    tbody.querySelectorAll('.duplicate-btn').forEach(btn => {
-        btn.addEventListener('click', () => duplicateTransaction(btn.dataset.id));
-    });
-    tbody.querySelectorAll('.tbl-delete').forEach(btn => {
-        btn.addEventListener('click', () => openDeleteConfirm('payment', btn.dataset.id, 'this transaction'));
+        return tr;
+    }, batch => {
+        batch.forEach(tr => {
+            const editButton = tr.querySelector('.edit-btn');
+            const duplicateButton = tr.querySelector('.duplicate-btn');
+            const deleteButton = tr.querySelector('.tbl-delete');
+            editButton.addEventListener('click', () => openEditTransactionModal(editButton.dataset.id));
+            duplicateButton.addEventListener('click', () => duplicateTransaction(duplicateButton.dataset.id));
+            deleteButton.addEventListener('click', () => openDeleteConfirm('payment', deleteButton.dataset.id, 'this transaction'));
+        });
     });
 }
 
@@ -336,9 +425,9 @@ function renderBudgets() {
 
     // Render Category Budgets Grid
     const grid = document.getElementById('budgetsGrid');
-    grid.innerHTML = '';
 
     if (budgets.length === 0) {
+        clearBatchedList(grid);
         grid.innerHTML = `
             <div class="empty-state" style="grid-column: 1 / -1; padding: 32px; text-align:center;">
                 <p style="color:var(--text-muted); margin-bottom:12px;">No category budgets configured yet.</p>
@@ -349,7 +438,7 @@ function renderBudgets() {
         return;
     }
 
-    budgets.forEach(b => {
+    renderBatchedItems(grid, budgets, b => {
         const spent = categorySpendMap.get(b.category.toLowerCase()) || 0;
         const limit = Number(b.monthlyLimit) || 1;
         const percent = Math.round((spent / limit) * 100);
@@ -392,14 +481,14 @@ function renderBudgets() {
                 </div>
             </div>
         `;
-        grid.appendChild(card);
-    });
-
-    grid.querySelectorAll('.edit-budget-btn').forEach(btn => {
-        btn.addEventListener('click', () => openEditBudgetModal(btn.dataset.cat, btn.dataset.limit));
-    });
-    grid.querySelectorAll('.delete-budget-btn').forEach(btn => {
-        btn.addEventListener('click', () => openDeleteConfirm('budget', btn.dataset.cat, `budget for "${btn.dataset.cat}"`));
+        return card;
+    }, batch => {
+        batch.forEach(card => {
+            const editButton = card.querySelector('.edit-budget-btn');
+            const deleteButton = card.querySelector('.delete-budget-btn');
+            editButton.addEventListener('click', () => openEditBudgetModal(editButton.dataset.cat, editButton.dataset.limit));
+            deleteButton.addEventListener('click', () => openDeleteConfirm('budget', deleteButton.dataset.cat, `budget for "${deleteButton.dataset.cat}"`));
+        });
     });
 }
 
@@ -408,9 +497,9 @@ function renderSavingsGoals() {
     const userId = getCurrentUserId();
     const goals = Storage.getSavingsGoals(userId);
     const grid = document.getElementById('goalsGrid');
-    grid.innerHTML = '';
 
     if (goals.length === 0) {
+        clearBatchedList(grid);
         grid.innerHTML = `
             <div class="empty-state" style="grid-column: 1 / -1; padding: 40px; text-align:center;">
                 <div style="font-size:44px; margin-bottom:12px;">🎯</div>
@@ -423,7 +512,7 @@ function renderSavingsGoals() {
         return;
     }
 
-    goals.forEach(g => {
+    renderBatchedItems(grid, goals, g => {
         const target = Number(g.targetAmount) || 1;
         const current = Number(g.currentAmount) || 0;
         const percent = Math.min(100, Math.round((current / target) * 100));
@@ -472,20 +561,18 @@ function renderSavingsGoals() {
                 </button>
             </div>
         `;
-        grid.appendChild(card);
-    });
-
-    grid.querySelectorAll('.edit-goal-btn').forEach(btn => {
-        btn.addEventListener('click', () => openEditGoalModal(btn.dataset.id));
-    });
-    grid.querySelectorAll('.delete-goal-btn').forEach(btn => {
-        btn.addEventListener('click', () => openDeleteConfirm('goal', btn.dataset.id, 'this savings goal'));
-    });
-    grid.querySelectorAll('.goal-btn-deposit').forEach(btn => {
-        btn.addEventListener('click', () => openAdjustGoalModal(btn.dataset.id, btn.dataset.name, 'deposit'));
-    });
-    grid.querySelectorAll('.goal-btn-withdraw').forEach(btn => {
-        btn.addEventListener('click', () => openAdjustGoalModal(btn.dataset.id, btn.dataset.name, 'withdraw'));
+        return card;
+    }, batch => {
+        batch.forEach(card => {
+            const editButton = card.querySelector('.edit-goal-btn');
+            const deleteButton = card.querySelector('.delete-goal-btn');
+            const depositButton = card.querySelector('.goal-btn-deposit');
+            const withdrawButton = card.querySelector('.goal-btn-withdraw');
+            editButton.addEventListener('click', () => openEditGoalModal(editButton.dataset.id));
+            deleteButton.addEventListener('click', () => openDeleteConfirm('goal', deleteButton.dataset.id, 'this savings goal'));
+            depositButton.addEventListener('click', () => openAdjustGoalModal(depositButton.dataset.id, depositButton.dataset.name, 'deposit'));
+            withdrawButton.addEventListener('click', () => openAdjustGoalModal(withdrawButton.dataset.id, withdrawButton.dataset.name, 'withdraw'));
+        });
     });
 }
 
@@ -494,12 +581,12 @@ function renderRecurringBills() {
     const userId = getCurrentUserId();
     const bills = Storage.getRecurringBills(userId);
     const tbody = document.getElementById('recurringTableBody');
-    tbody.innerHTML = '';
 
     let totalMonthly = 0;
     let nextDueEarliest = null;
 
     if (bills.length === 0) {
+        clearBatchedList(tbody);
         tbody.innerHTML = `
             <tr>
                 <td colspan="8" style="text-align:center; padding:32px; color:var(--text-muted);">
@@ -531,7 +618,11 @@ function renderRecurringBills() {
         if (!nextDueEarliest && diffDays >= 0) {
             nextDueEarliest = b;
         }
+    });
 
+    renderBatchedItems(tbody, bills, b => {
+        const dueDate = new Date(b.nextDueDate + 'T00:00:00');
+        const diffDays = Math.ceil((dueDate - today) / 86400000);
         let urgencyPill = `<span class="rec-due-pill safe">In ${diffDays} Days</span>`;
         if (diffDays < 0) {
             urgencyPill = `<span class="rec-due-pill urgent">Overdue (${Math.abs(diffDays)}d)</span>`;
@@ -566,7 +657,16 @@ function renderRecurringBills() {
                 </div>
             </td>
         `;
-        tbody.appendChild(tr);
+        return tr;
+    }, batch => {
+        batch.forEach(tr => {
+            const payButton = tr.querySelector('.btn-pay-now');
+            const editButton = tr.querySelector('.edit-rec-btn');
+            const deleteButton = tr.querySelector('.delete-rec-btn');
+            payButton.addEventListener('click', () => recordRecurringPayment(payButton.dataset.id));
+            editButton.addEventListener('click', () => openEditRecurringModal(editButton.dataset.id));
+            deleteButton.addEventListener('click', () => openDeleteConfirm('recurring', deleteButton.dataset.id, 'this subscription'));
+        });
     });
 
     document.getElementById('recurringTotalCost').textContent = formatMoney(totalMonthly) + '/mo';
@@ -575,15 +675,6 @@ function renderRecurringBills() {
         ? `${nextDueEarliest.name} (${Utils.formatDate(nextDueEarliest.nextDueDate)})`
         : 'All Clear';
 
-    tbody.querySelectorAll('.btn-pay-now').forEach(btn => {
-        btn.addEventListener('click', () => recordRecurringPayment(btn.dataset.id));
-    });
-    tbody.querySelectorAll('.edit-rec-btn').forEach(btn => {
-        btn.addEventListener('click', () => openEditRecurringModal(btn.dataset.id));
-    });
-    tbody.querySelectorAll('.delete-rec-btn').forEach(btn => {
-        btn.addEventListener('click', () => openDeleteConfirm('recurring', btn.dataset.id, 'this subscription'));
-    });
 }
 
 function recordRecurringPayment(billId) {

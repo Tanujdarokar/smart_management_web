@@ -477,6 +477,42 @@ test('Goal carrer Focus Company: curated MNC and top startups, and synchronizes 
   );
 });
 
+test('Career Focus includes the supplied target companies without target CTC data', () => {
+  const expectedCompanies = [
+    'Google', 'Microsoft', 'Amazon', 'Meta', 'Netflix', 'PhonePe', 'Paytm', 'Cognizant',
+    'Accenture', 'IBM', 'Capgemini', 'HCL Tech', 'Rubrik', 'Adani', 'TCS', 'Swiggy',
+    'Zepto', 'Eternal', 'Razorpay', 'Jio', 'Nvidia', 'Anthropic', 'OpenAI', 'PayPal',
+    'Salesforce', 'Microsoft (Intl)', 'Mercer (Intl)', 'Infosys', 'Cargill', 'Josh Technology',
+    'CRED', 'MongoDB', 'HackerRank', 'Apple', 'Wipro', 'Adobe', 'Oracle', 'Cisco',
+    'Atlassian', 'Walmart', 'AT&T Data', 'Samsung', 'ServiceNow', 'LinkedIn', 'Groww', 'L&T',
+    'Postman', 'KPMG', 'Red Hat', 'GitLab', 'Naukri.com', 'Siemens', 'Honeywell', 'Juspay',
+    'IPE', 'Qualcomm', 'DeltaX', 'CoinSwitch', 'Anakin', 'Joveo (Intl)', 'Navi', 'Demandbase',
+    'Airbnb', 'Cursor', 'ElevenLabs (Intl)', 'Flipkart', 'JP Morgan', 'Mastercard', 'Tesla (Intl)',
+    'Visa', 'Goldman Sachs', 'Databricks', 'Stripe', 'Rubrik', 'DE Shaw', 'Bloomberg',
+    'BlackRock', 'Rippling', 'Intuit', 'Snowflake', 'Sprinklr', 'Reddit', 'BlackBox',
+    'Glean', 'Confluent', 'Palantir', 'Sprout Social', 'Zeta', 'Intelligence',
+    'Meesho', 'Freshworks', 'BrowserStack', 'Hasura', 'Chargebee', 'Dream11', 'BigBasket',
+    'BookMyShow', 'MakeMyTrip', 'Lenskart', 'CoinDCX', 'InMobi', 'Harness', 'DevRev', 'Druva',
+    'Urban Company', 'Airtel', 'SAP Labs', 'Intel', 'HP', 'PayU', 'Nagarro', 'Mu Sigma',
+    'Fractal Analytics', 'Tata Elxsi', 'Persistent Systems', 'Thoughtworks', 'EPAM Systems',
+    'Myntra', 'Ola'
+  ];
+  const curatedByName = new Map(CURATED_COMPANIES.map(company => [company.name.toLowerCase(), company]));
+
+  for (const name of expectedCompanies) {
+    assert.ok(curatedByName.has(name.toLowerCase()), `${name} should be in Career Focus`);
+    assert.equal(curatedByName.get(name.toLowerCase()).targetCtc, undefined, `${name} should not include target CTC`);
+  }
+
+  assert.ok(curatedByName.get('google').tags.includes('@'));
+  assert.ok(curatedByName.get('accenture').tags.includes('*'));
+  assert.deepEqual(
+    curatedByName.get('cognizant').tags.filter(tag => tag === '@' || tag === '*'),
+    ['@', '*']
+  );
+  assert.equal(curatedByName.get('adani').tags.some(tag => tag === '@' || tag === '*'), false);
+});
+
 test('Tasks & Import Hub: supports seamless bulk task importing and imported task tagging', () => {
   const userId = 'user_hub_tasks';
   Storage.remove(Storage.KEYS.TASKS);

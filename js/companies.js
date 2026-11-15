@@ -131,7 +131,9 @@ function renderApplications() {
         return (b.updatedAt || b.createdAt || '').localeCompare(a.updatedAt || a.createdAt || '');
     });
 
-    document.getElementById('companyList').innerHTML = visibleApplications.map(renderCard).join('');
+    const companyList = document.getElementById('companyList');
+    companyList.innerHTML = visibleApplications.map(renderCard).join('');
+    companyList.setAttribute('aria-busy', 'false');
     const emptyContainer = document.getElementById('companyEmpty');
     if (emptyContainer && applications.length === 0) {
         emptyContainer.hidden = false;
@@ -361,7 +363,11 @@ function initTrackerEventListeners() {
     const cancelBtn = document.getElementById('cancelTrackerImport');
     if (cancelBtn) {
         cancelBtn.addEventListener('click', () => {
-            document.getElementById('previewSectionTracker').style.display = 'none';
+            const previewSection = document.getElementById('previewSectionTracker');
+            previewSection.style.display = 'none';
+            previewSection.setAttribute('aria-busy', 'false');
+            document.getElementById('confirmTrackerImport').disabled = false;
+            document.getElementById('cancelTrackerImport').disabled = false;
             document.getElementById('dropZoneTracker').style.display = 'block';
         });
     }
@@ -401,14 +407,46 @@ function initTrackerEventListeners() {
 }
 
 async function processTrackerFile(file) {
+    const previewSection = document.getElementById('previewSectionTracker');
+    const dropZone = document.getElementById('dropZoneTracker');
+    const previewBody = document.getElementById('previewBodyTracker');
+    previewSection.style.display = 'block';
+    previewSection.setAttribute('aria-busy', 'true');
+    dropZone.style.display = 'none';
+    document.getElementById('fileNameDisplayTracker').textContent = `File: ${file.name}`;
+    document.getElementById('taskCountDisplayTracker').textContent = 'Reading workbook...';
+    document.getElementById('confirmTrackerImport').disabled = true;
+    document.getElementById('cancelTrackerImport').disabled = true;
+    previewBody.innerHTML = `
+        <tr aria-hidden="true">
+            <td colspan="6">
+                <div class="import-skeleton-lines">
+                    <span class="skeleton"></span>
+                    <span class="skeleton"></span>
+                    <span class="skeleton"></span>
+                </div>
+            </td>
+        </tr>
+    `;
+
     try {
         detectedTrackerTasks = await Parser.parseFile(file);
         if (detectedTrackerTasks.length === 0) {
+            previewSection.style.display = 'none';
+            previewSection.setAttribute('aria-busy', 'false');
+            dropZone.style.display = 'block';
+            document.getElementById('confirmTrackerImport').disabled = false;
+            document.getElementById('cancelTrackerImport').disabled = false;
             Utils.showToast('No interview items found in file', 'error');
             return;
         }
         renderTrackerPreview(file.name, detectedTrackerTasks);
     } catch (err) {
+        previewSection.style.display = 'none';
+        previewSection.setAttribute('aria-busy', 'false');
+        dropZone.style.display = 'block';
+        document.getElementById('confirmTrackerImport').disabled = false;
+        document.getElementById('cancelTrackerImport').disabled = false;
         Utils.showToast(err.message || 'Error parsing workbook', 'error');
     }
 }
@@ -422,6 +460,9 @@ function renderTrackerPreview(fileName, tasks) {
 
     fileNameDisplay.innerText = `File: ${fileName}`;
     taskCountDisplay.innerText = `Detected ${tasks.length} interview prep items`;
+    previewSection.setAttribute('aria-busy', 'false');
+    document.getElementById('confirmTrackerImport').disabled = false;
+    document.getElementById('cancelTrackerImport').disabled = false;
 
     previewBody.innerHTML = tasks.map((task, index) => `
         <tr>

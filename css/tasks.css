@@ -25,6 +25,10 @@
     gap: 22px;
 }
 
+.task-loading-skeleton[hidden] {
+    display: none;
+}
+
 /* Modern Task Card */
 .task-card {
     display: flex;
@@ -39,6 +43,24 @@
     transition: var(--transition-bounce);
     position: relative;
     overflow: hidden;
+}
+
+.task-skeleton-card {
+    gap: 16px;
+    min-height: 190px;
+    pointer-events: none;
+}
+
+.task-skeleton-card .skeleton-title:first-child {
+    width: 32%;
+}
+
+.task-skeleton-card .skeleton-title:nth-child(2) {
+    width: 62%;
+}
+
+.task-skeleton-card .skeleton-text:last-child {
+    width: 68%;
 }
 
 .task-card:hover {

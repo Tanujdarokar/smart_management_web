@@ -383,6 +383,14 @@ export const CURATED_COMPANIES = [
         description: 'World’s largest asset manager powered by the Aladdin unified investment platform.'
     },
     {
+        name: 'DE Shaw',
+        careerUrl: 'https://www.deshaw.com/careers',
+        type: 'MNC',
+        domain: 'Quantitative Trading & Investment Technology',
+        tags: ['MNC', 'Fintech & Trading'],
+        description: 'Global investment and technology development firm.'
+    },
+    {
         name: 'Visa',
         careerUrl: 'https://usa.visa.com/careers.html',
         type: 'MNC',
@@ -593,6 +601,68 @@ export const CURATED_COMPANIES = [
         domain: 'Financial Infrastructure & Billing',
         tags: ['Top startup', 'Fintech'],
         description: 'Developer-first payment processing and financial infrastructure for the internet.'
+    },
+    {
+        name: 'Rippling',
+        careerUrl: 'https://www.rippling.com/careers',
+        type: 'Top startup',
+        domain: 'HR, IT & Finance Automation',
+        tags: ['Top startup', 'Enterprise SaaS'],
+        description: 'Workforce platform connecting HR, IT, and finance operations.'
+    },
+    {
+        name: 'Sprinklr',
+        careerUrl: 'https://www.sprinklr.com/careers/',
+        type: 'MNC',
+        domain: 'Customer Experience Management',
+        tags: ['MNC', 'Enterprise SaaS'],
+        description: 'Unified customer experience management platform for global brands.'
+    },
+    {
+        name: 'Glean',
+        careerUrl: 'https://www.glean.com/careers',
+        type: 'Top startup',
+        domain: 'Enterprise AI Search',
+        tags: ['Top startup', 'AI & Search'],
+        description: 'Work AI platform connecting enterprise knowledge and applications.'
+    },
+    {
+        name: 'Confluent',
+        careerUrl: 'https://www.confluent.io/careers/',
+        type: 'MNC',
+        domain: 'Data Streaming & Apache Kafka',
+        tags: ['MNC', 'Data Infrastructure'],
+        description: 'Data streaming platform built around Apache Kafka.'
+    },
+    {
+        name: 'Sprout Social',
+        careerUrl: 'https://sproutsocial.com/careers/',
+        type: 'MNC',
+        domain: 'Social Media Management',
+        tags: ['MNC', 'Social Tech'],
+        description: 'Social media management and analytics platform for businesses.'
+    },
+    {
+        name: 'Zeta',
+        careerUrl: 'https://www.zeta.tech/careers',
+        type: 'Top startup',
+        domain: 'Banking & Payments Technology',
+        tags: ['Top startup', 'Fintech'],
+        description: 'Banking technology platform powering modern card and payment products.'
+    },
+    {
+        name: 'BlackBox',
+        type: 'Top startup',
+        domain: 'AI Developer Tools',
+        tags: ['Top startup', 'AI & Developer Tools'],
+        description: 'AI-powered tools that help developers search, understand, and write code.'
+    },
+    {
+        name: 'Intelligence',
+        type: 'Other',
+        domain: 'Technology & Software',
+        tags: ['Other'],
+        description: 'Technology company focused on intelligent software and data-driven solutions.'
     },
     {
         name: 'Figma',
@@ -909,8 +979,475 @@ export const CURATED_COMPANIES = [
         domain: 'Social Commerce & Retail Tech',
         tags: ['Top startup', 'E-Commerce'],
         description: 'Empowering small businesses and millions of customers through democratized e-commerce.'
+    },
+    {
+        name: 'Capgemini',
+        careerUrl: 'https://www.capgemini.com/careers/',
+        type: 'MNC',
+        domain: 'IT Consulting & Digital Transformation',
+        tags: ['MNC', 'IT & Consulting'],
+        description: 'Global technology consulting and professional services company.'
+    },
+    {
+        name: 'HCL Tech',
+        careerUrl: 'https://www.hcltech.com/careers',
+        type: 'MNC',
+        domain: 'IT Services & Engineering',
+        tags: ['MNC', 'IT & Consulting'],
+        description: 'Global technology company delivering IT services, engineering, and digital solutions.'
+    },
+    {
+        name: 'Rubrik',
+        careerUrl: 'https://www.rubrik.com/company/careers',
+        type: 'MNC',
+        domain: 'Cybersecurity & Data Resilience',
+        tags: ['MNC', 'Security & Cloud'],
+        description: 'Cybersecurity company focused on data security and operational resilience.'
+    },
+    {
+        name: 'Adani',
+        careerUrl: 'https://www.adani.com/careers',
+        type: 'MNC',
+        domain: 'Infrastructure & Energy',
+        tags: ['MNC', 'Infrastructure'],
+        description: 'Diversified group operating across infrastructure, energy, logistics, and related sectors.'
+    },
+    {
+        name: 'Eternal',
+        careerUrl: 'https://www.eternal.com/careers',
+        type: 'MNC',
+        domain: 'Food Delivery & Quick Commerce',
+        tags: ['MNC', 'Consumer Tech'],
+        description: 'Indian consumer internet company behind food delivery and quick-commerce platforms.'
+    },
+    {
+        name: 'Jio',
+        careerUrl: 'https://careers.jio.com',
+        type: 'MNC',
+        domain: 'Telecommunications & Digital Services',
+        tags: ['MNC', 'Telecommunications'],
+        description: 'Indian telecommunications and digital services company.'
+    },
+    {
+        name: 'Microsoft (Intl)',
+        careerUrl: 'https://careers.microsoft.com',
+        type: 'MNC',
+        domain: 'Enterprise, Azure & AI',
+        tags: ['MNC', 'Enterprise', 'AI / Cloud'],
+        description: 'Microsoft career opportunities for international roles.'
+    },
+    {
+        name: 'Mercer (Intl)',
+        careerUrl: 'https://careers.mercer.com',
+        type: 'MNC',
+        domain: 'Consulting, Benefits & Investments',
+        tags: ['MNC', 'Consulting'],
+        description: 'Global consulting firm specializing in workforce, health, retirement, and investments.'
+    },
+    {
+        name: 'Cargill',
+        careerUrl: 'https://careers.cargill.com',
+        type: 'MNC',
+        domain: 'Agriculture, Food & Supply Chain',
+        tags: ['MNC', 'Agriculture & Food'],
+        description: 'Global agriculture and food company connecting producers, customers, and communities.'
+    },
+    {
+        name: 'Josh Technology',
+        careerUrl: 'https://www.joshtechnologygroup.com/careers',
+        type: 'Top startup',
+        domain: 'Software Product Engineering',
+        tags: ['Top startup', 'Software & IT'],
+        description: 'Software engineering and product development company.'
+    },
+    {
+        name: 'HackerRank',
+        careerUrl: 'https://www.hackerrank.com/careers',
+        type: 'Top startup',
+        domain: 'Developer Skills & Technical Hiring',
+        tags: ['Top startup', 'Developer Tools'],
+        description: 'Developer skills platform for technical assessments, learning, and hiring.'
+    },
+    {
+        name: 'Walmart',
+        careerUrl: 'https://careers.walmart.com',
+        type: 'MNC',
+        domain: 'Retail, E-Commerce & Supply Chain',
+        tags: ['MNC', 'Retail & E-Commerce'],
+        description: 'Global retailer operating stores, e-commerce platforms, and large-scale supply chains.'
+    },
+    {
+        name: 'AT&T Data',
+        careerUrl: 'https://www.att.jobs',
+        type: 'MNC',
+        domain: 'Telecommunications & Data',
+        tags: ['MNC', 'Telecommunications'],
+        description: 'AT&T roles across telecommunications, data, and digital infrastructure.'
+    },
+    {
+        name: 'L&T',
+        careerUrl: 'https://www.larsentoubro.com/corporate/careers/',
+        type: 'MNC',
+        domain: 'Engineering, Construction & Technology',
+        tags: ['MNC', 'Engineering'],
+        description: 'Indian multinational operating in engineering, construction, manufacturing, and technology.'
+    },
+    {
+        name: 'KPMG',
+        careerUrl: 'https://kpmg.com/xx/en/careers.html',
+        type: 'MNC',
+        domain: 'Audit, Tax & Advisory',
+        tags: ['MNC', 'IT & Consulting'],
+        description: 'Global professional services network providing audit, tax, and advisory services.'
+    },
+    {
+        name: 'Red Hat',
+        careerUrl: 'https://www.redhat.com/en/jobs',
+        type: 'MNC',
+        domain: 'Enterprise Open Source & Cloud',
+        tags: ['MNC', 'Enterprise & Cloud'],
+        description: 'Enterprise open-source software company specializing in Linux and hybrid cloud.'
+    },
+    {
+        name: 'Naukri.com',
+        careerUrl: 'https://www.infoedge.in/careers',
+        type: 'MNC',
+        domain: 'Online Recruitment & Job Search',
+        tags: ['MNC', 'Recruitment Tech'],
+        description: 'Online recruitment platform operated by Info Edge India.'
+    },
+    {
+        name: 'Siemens',
+        careerUrl: 'https://www.siemens.com/global/en/company/jobs.html',
+        type: 'MNC',
+        domain: 'Industrial Technology & Automation',
+        tags: ['MNC', 'Industrial Technology'],
+        description: 'Global technology company focused on industry, infrastructure, mobility, and healthcare.'
+    },
+    {
+        name: 'Honeywell',
+        careerUrl: 'https://careers.honeywell.com',
+        type: 'MNC',
+        domain: 'Aerospace, Automation & Building Technology',
+        tags: ['MNC', 'Industrial Technology'],
+        description: 'Global technology company serving aerospace, buildings, and industrial sectors.'
+    },
+    {
+        name: 'Juspay',
+        careerUrl: 'https://juspay.io/careers',
+        type: 'Top startup',
+        domain: 'Payments Infrastructure',
+        tags: ['Top startup', 'Fintech'],
+        description: 'Payments technology company building payment infrastructure and orchestration platforms.'
+    },
+    {
+        name: 'IPE',
+        careerUrl: 'https://www.ipeglobal.com/careers/',
+        type: 'MNC',
+        domain: 'Development Consulting',
+        tags: ['MNC', 'Consulting'],
+        description: 'International development consulting and advisory organization.'
+    },
+    {
+        name: 'DeltaX',
+        careerUrl: 'https://www.deltax.com/careers',
+        type: 'Top startup',
+        domain: 'Digital Advertising & Marketing Technology',
+        tags: ['Top startup', 'Marketing Technology'],
+        description: 'Marketing technology company providing digital advertising and campaign management tools.'
+    },
+    {
+        name: 'CoinSwitch',
+        careerUrl: 'https://coinswitch.co/careers',
+        type: 'Top startup',
+        domain: 'Crypto & Fintech',
+        tags: ['Top startup', 'Fintech'],
+        description: 'Indian fintech platform offering access to digital assets and investment products.'
+    },
+    {
+        name: 'Anakin',
+        careerUrl: 'https://www.anakin.ai/careers',
+        type: 'Top startup',
+        domain: 'AI & E-Commerce Intelligence',
+        tags: ['Top startup', 'AI & Data'],
+        description: 'Technology company applying data and AI to e-commerce intelligence.'
+    },
+    {
+        name: 'Joveo (Intl)',
+        careerUrl: 'https://www.joveo.com/careers/',
+        type: 'Top startup',
+        domain: 'AI-Powered Recruitment Marketing',
+        tags: ['Top startup', 'Recruitment Tech'],
+        description: 'Global recruitment marketing platform using AI and data to optimize hiring.'
+    },
+    {
+        name: 'Navi',
+        careerUrl: 'https://navi.com/careers',
+        type: 'Top startup',
+        domain: 'Digital Lending & Financial Services',
+        tags: ['Top startup', 'Fintech'],
+        description: 'Indian financial services company offering digital lending, insurance, and investment products.'
+    },
+    {
+        name: 'Demandbase',
+        careerUrl: 'https://www.demandbase.com/careers/',
+        type: 'MNC',
+        domain: 'B2B Marketing & Sales Intelligence',
+        tags: ['MNC', 'Marketing Technology'],
+        description: 'B2B go-to-market platform for account-based marketing, sales, and advertising.'
+    },
+    {
+        name: 'JP Morgan',
+        careerUrl: 'https://careers.jpmorgan.com',
+        type: 'MNC',
+        domain: 'Global Banking & Financial Technology',
+        tags: ['MNC', 'Fintech'],
+        description: 'Global financial services firm with technology careers across banking and markets.'
+    },
+    {
+        name: 'ElevenLabs (Intl)',
+        careerUrl: 'https://elevenlabs.io/careers',
+        type: 'Top startup',
+        domain: 'Voice AI & Audio Synthesis',
+        tags: ['Top startup', 'AI Audio'],
+        description: 'International career opportunities at the voice AI and audio technology company.'
+    },
+    {
+        name: 'Tesla (Intl)',
+        careerUrl: 'https://www.tesla.com/careers',
+        type: 'MNC',
+        domain: 'Automotive AI, Robotics & Energy',
+        tags: ['MNC', 'AI & Hardware'],
+        description: 'International career opportunities in electric vehicles, robotics, and clean energy.'
+    },
+
+    // ══════════════════════════════════════════════
+    // Additional Technology, Consumer & Services Companies
+    // ══════════════════════════════════════════════
+    {
+        name: 'BrowserStack',
+        careerUrl: 'https://www.browserstack.com/careers',
+        type: 'Top startup',
+        domain: 'Browser Testing & Developer Tools',
+        tags: ['Top startup', 'Developer Tools'],
+        description: 'Cloud-based testing platform for web and mobile applications.'
+    },
+    {
+        name: 'Hasura',
+        careerUrl: 'https://hasura.io/careers',
+        type: 'Top startup',
+        domain: 'GraphQL & Data APIs',
+        tags: ['Top startup', 'Developer Tools'],
+        description: 'Developer platform for building APIs over databases and services.'
+    },
+    {
+        name: 'Chargebee',
+        careerUrl: 'https://www.chargebee.com/careers/',
+        type: 'Top startup',
+        domain: 'Subscription Billing & Revenue Operations',
+        tags: ['Top startup', 'SaaS'],
+        description: 'Subscription billing and revenue management platform.'
+    },
+    {
+        name: 'Dream11',
+        careerUrl: 'https://www.dream11.com/careers',
+        type: 'Top startup',
+        domain: 'Fantasy Sports & Consumer Technology',
+        tags: ['Top startup', 'Consumer Tech'],
+        description: 'Indian fantasy sports platform and sports technology company.'
+    },
+    {
+        name: 'BigBasket',
+        careerUrl: 'https://www.bigbasket.com/careers/',
+        type: 'Top startup',
+        domain: 'Online Grocery & Retail',
+        tags: ['Top startup', 'E-Commerce'],
+        description: 'Online grocery and food delivery platform.'
+    },
+    {
+        name: 'BookMyShow',
+        careerUrl: 'https://in.bookmyshow.com/careers',
+        type: 'Top startup',
+        domain: 'Entertainment Ticketing & Experiences',
+        tags: ['Top startup', 'Consumer Tech'],
+        description: 'Ticketing and discovery platform for movies, events, and live entertainment.'
+    },
+    {
+        name: 'MakeMyTrip',
+        careerUrl: 'https://careers.makemytrip.com/',
+        type: 'MNC',
+        domain: 'Travel & Hospitality Technology',
+        tags: ['MNC', 'Travel Tech'],
+        description: 'Online travel company offering flight, hotel, and holiday bookings.'
+    },
+    {
+        name: 'Lenskart',
+        careerUrl: 'https://careers.lenskart.com/',
+        type: 'Top startup',
+        domain: 'Eyewear & Retail Technology',
+        tags: ['Top startup', 'Consumer Tech'],
+        description: 'Omnichannel eyewear retailer combining online services and physical stores.'
+    },
+    {
+        name: 'CoinDCX',
+        careerUrl: 'https://coindcx.com/careers/',
+        type: 'Top startup',
+        domain: 'Digital Assets & Fintech',
+        tags: ['Top startup', 'Fintech'],
+        description: 'Indian digital asset platform and cryptocurrency exchange.'
+    },
+    {
+        name: 'InMobi',
+        careerUrl: 'https://www.inmobi.com/company/careers/',
+        type: 'MNC',
+        domain: 'Mobile Advertising & Marketing Technology',
+        tags: ['MNC', 'Marketing Technology'],
+        description: 'Global mobile advertising and marketing technology company.'
+    },
+    {
+        name: 'Harness',
+        careerUrl: 'https://www.harness.io/company/careers',
+        type: 'Top startup',
+        domain: 'Software Delivery & Developer Platform',
+        tags: ['Top startup', 'Developer Tools'],
+        description: 'Software delivery platform for continuous integration, deployment, and testing.'
+    },
+    {
+        name: 'DevRev',
+        careerUrl: 'https://devrev.ai/careers',
+        type: 'Top startup',
+        domain: 'Customer Support & Product Development',
+        tags: ['Top startup', 'AI & SaaS'],
+        description: 'AI-powered platform connecting customer support and product development workflows.'
+    },
+    {
+        name: 'Druva',
+        careerUrl: 'https://www.druva.com/about/careers',
+        type: 'MNC',
+        domain: 'Cloud Data Protection & Security',
+        tags: ['MNC', 'Security & Cloud'],
+        description: 'Cloud-native data protection and cyber resilience platform.'
+    },
+    {
+        name: 'Airtel',
+        careerUrl: 'https://www.airtel.in/careers/',
+        type: 'MNC',
+        domain: 'Telecommunications & Digital Services',
+        tags: ['MNC', 'Telecommunications'],
+        description: 'Telecommunications and digital services provider operating across multiple markets.'
+    },
+    {
+        name: 'SAP Labs',
+        careerUrl: 'https://jobs.sap.com/',
+        type: 'MNC',
+        domain: 'Enterprise Software & Product Engineering',
+        tags: ['MNC', 'Enterprise SaaS'],
+        description: 'SAP engineering and product development organization.'
+    },
+    {
+        name: 'HP',
+        careerUrl: 'https://jobs.hp.com/',
+        type: 'MNC',
+        domain: 'Personal Computing & Printing',
+        tags: ['MNC', 'Hardware'],
+        description: 'Global technology company focused on personal systems, printing, and related services.'
+    },
+    {
+        name: 'PayU',
+        careerUrl: 'https://careers.payu.com/',
+        type: 'MNC',
+        domain: 'Digital Payments & Fintech',
+        tags: ['MNC', 'Fintech'],
+        description: 'Global fintech company providing online payment and financial services.'
+    },
+    {
+        name: 'Nagarro',
+        careerUrl: 'https://www.nagarro.com/en/careers',
+        type: 'MNC',
+        domain: 'Digital Engineering & IT Consulting',
+        tags: ['MNC', 'IT & Consulting'],
+        description: 'Global digital engineering and technology consulting company.'
+    },
+    {
+        name: 'Mu Sigma',
+        careerUrl: 'https://www.mu-sigma.com/careers/',
+        type: 'MNC',
+        domain: 'Decision Sciences & Data Analytics',
+        tags: ['MNC', 'Data & Analytics'],
+        description: 'Decision sciences company using data analytics to support business decisions.'
+    },
+    {
+        name: 'Fractal Analytics',
+        careerUrl: 'https://fractal.ai/careers/',
+        type: 'MNC',
+        domain: 'Artificial Intelligence & Analytics',
+        tags: ['MNC', 'AI & Data'],
+        description: 'Enterprise AI and analytics company supporting data-driven decision-making.'
+    },
+    {
+        name: 'Tata Elxsi',
+        careerUrl: 'https://www.tataelxsi.com/careers',
+        type: 'MNC',
+        domain: 'Design, Engineering & Technology',
+        tags: ['MNC', 'Engineering'],
+        description: 'Design and technology services company serving automotive, media, and healthcare sectors.'
+    },
+    {
+        name: 'Persistent Systems',
+        careerUrl: 'https://www.persistent.com/careers/',
+        type: 'MNC',
+        domain: 'Software Engineering & Digital Transformation',
+        tags: ['MNC', 'IT & Consulting'],
+        description: 'Technology services company focused on software engineering and digital transformation.'
+    },
+    {
+        name: 'Thoughtworks',
+        careerUrl: 'https://www.thoughtworks.com/careers',
+        type: 'MNC',
+        domain: 'Software Consulting & Digital Engineering',
+        tags: ['MNC', 'IT & Consulting'],
+        description: 'Technology consultancy focused on software design, engineering, and delivery.'
+    },
+    {
+        name: 'EPAM Systems',
+        careerUrl: 'https://www.epam.com/careers',
+        type: 'MNC',
+        domain: 'Digital Engineering & Product Development',
+        tags: ['MNC', 'IT & Consulting'],
+        description: 'Global digital engineering and product development services company.'
+    },
+    {
+        name: 'Myntra',
+        careerUrl: 'https://careers.myntra.com/',
+        type: 'Top startup',
+        domain: 'Fashion E-Commerce & Retail Technology',
+        tags: ['Top startup', 'E-Commerce'],
+        description: 'Indian fashion e-commerce platform.'
     }
 ];
+
+const COMPANY_MARKS = new Map([
+    ['Google', ['@']], ['Microsoft', ['@']], ['Amazon', ['@']], ['Meta', ['@']], ['Netflix', ['@']],
+    ['PhonePe', ['@']], ['Paytm', ['@']], ['Cognizant', ['@', '*']], ['Accenture', ['*']], ['IBM', ['*']],
+    ['Capgemini', ['*']], ['HCL Tech', ['*']], ['Rubrik', ['@']], ['TCS', ['*']], ['Swiggy', ['@']],
+    ['NVIDIA', ['@']], ['Anthropic', ['@']], ['OpenAI', ['@']], ['PayPal', ['*']], ['Salesforce', ['*']],
+    ['Microsoft (Intl)', ['@']], ['Mercer (Intl)', ['@']], ['Infosys', ['*']], ['Cargill', ['*']],
+    ['Josh Technology', ['*']], ['CRED', ['@']], ['MongoDB', ['@']], ['HackerRank', ['@']], ['Apple', ['@']],
+    ['Wipro', ['*']], ['Adobe', ['@']], ['Oracle', ['@']], ['Cisco', ['@']], ['Atlassian', ['@']],
+    ['Walmart', ['@']], ['AT&T Data', ['@']], ['Samsung', ['@']], ['ServiceNow', ['*']], ['LinkedIn', ['@']],
+    ['Groww', ['@']], ['Postman', ['*']], ['KPMG', ['*']], ['Red Hat', ['*']], ['GitLab', ['*']],
+    ['Naukri.com', ['*']], ['Siemens', ['*']], ['Juspay', ['*']], ['IPE', ['*']], ['Qualcomm', ['@']],
+    ['DeltaX', ['*']], ['CoinSwitch', ['@']], ['Anakin', ['*']], ['Joveo (Intl)', ['@']], ['Navi', ['*']],
+    ['Cursor', ['@']], ['ElevenLabs (Intl)', ['*']], ['Flipkart', ['*']], ['JP Morgan', ['@']],
+    ['Mastercard', ['*']], ['Tesla (Intl)', ['*']], ['Visa', ['*']], ['Goldman Sachs', ['@']]
+]);
+
+for (const company of CURATED_COMPANIES) {
+    const marks = COMPANY_MARKS.get(company.name);
+    if (marks) {
+        company.tags.push(...marks.filter(mark => !company.tags.includes(mark)));
+    }
+}
 
 let state = {
     search: '',
@@ -1250,6 +1787,8 @@ function renderCompanyGrid() {
         return a.name.localeCompare(b.name);
     });
 
+    grid.setAttribute('aria-busy', 'false');
+
     if (filtered.length === 0) {
         grid.innerHTML = `
             <div class="career-empty">
@@ -1309,6 +1848,9 @@ function renderCompanyCard(company) {
     if (company.status) {
         const statusClass = `status-${company.status.toLowerCase()}`;
         tagsHtml.push(`<span class="career-tag tag-status ${Utils.escapeHtml(statusClass)}">${Utils.escapeHtml(company.status)}</span>`);
+    }
+    for (const mark of company.tags.filter(tag => tag === '@' || tag === '*')) {
+        tagsHtml.push(`<span class="career-tag tag-marker">${Utils.escapeHtml(mark)}</span>`);
     }
 
     const cardClass = [

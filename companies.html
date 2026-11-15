@@ -103,7 +103,26 @@
                     </select>
                 </section>
 
-                <section id="companyList" class="company-grid" aria-live="polite"></section>
+                <section id="companyList" class="company-grid" aria-live="polite" aria-busy="true">
+                    <article class="card company-card company-skeleton-card" aria-hidden="true">
+                        <div class="skeleton skeleton-circle"></div>
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-text"></div>
+                        <div class="skeleton skeleton-text"></div>
+                    </article>
+                    <article class="card company-card company-skeleton-card" aria-hidden="true">
+                        <div class="skeleton skeleton-circle"></div>
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-text"></div>
+                        <div class="skeleton skeleton-text"></div>
+                    </article>
+                    <article class="card company-card company-skeleton-card" aria-hidden="true">
+                        <div class="skeleton skeleton-circle"></div>
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-text"></div>
+                        <div class="skeleton skeleton-text"></div>
+                    </article>
+                </section>
                 <section id="companyEmpty" class="card company-empty" hidden>
                     <div aria-hidden="true">🗂️</div>
                     <h2>No companies yet</h2>
@@ -133,7 +152,7 @@
                 </div>
 
                 <!-- Preview Section -->
-                <section id="previewSectionTracker" class="card" style="display: none; margin-top: 32px;">
+                <section id="previewSectionTracker" class="card" aria-busy="false" style="display: none; margin-top: 32px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
                         <div>
                             <h2 id="fileNameDisplayTracker" style="font-size: 20px; font-weight: 800;">File: tracker.xlsx</h2>

@@ -137,6 +137,11 @@ function updateBadges() {
 }
 
 function renderTasks(tasks) {
+    const loadingSkeleton = document.getElementById('taskLoadingSkeleton');
+    if (loadingSkeleton) loadingSkeleton.hidden = true;
+    const activeTasksSection = document.getElementById('activeTasksSection');
+    if (activeTasksSection) activeTasksSection.setAttribute('aria-busy', 'false');
+
     const containers = {
         overdue: document.getElementById('overdueTaskList'),
         today: document.getElementById('todayTaskList'),
@@ -459,7 +464,11 @@ function initImportListeners() {
     const cancelBtn = document.getElementById('cancelImport');
     if (cancelBtn) {
         cancelBtn.addEventListener('click', () => {
-            document.getElementById('previewSection').style.display = 'none';
+            const previewSection = document.getElementById('previewSection');
+            previewSection.style.display = 'none';
+            previewSection.setAttribute('aria-busy', 'false');
+            document.getElementById('confirmImport').disabled = false;
+            document.getElementById('cancelImport').disabled = false;
             document.getElementById('dropZone').style.display = 'block';
         });
     }
@@ -485,16 +494,48 @@ function initImportListeners() {
 }
 
 async function processImportFile(file) {
+    const previewSection = document.getElementById('previewSection');
+    const dropZone = document.getElementById('dropZone');
+    const previewBody = document.getElementById('previewBody');
+    previewSection.style.display = 'block';
+    previewSection.setAttribute('aria-busy', 'true');
+    dropZone.style.display = 'none';
+    document.getElementById('fileNameDisplay').textContent = `File: ${file.name}`;
+    document.getElementById('taskCountDisplay').textContent = 'Reading file...';
+    document.getElementById('confirmImport').disabled = true;
+    document.getElementById('cancelImport').disabled = true;
+    previewBody.innerHTML = `
+        <tr aria-hidden="true">
+            <td colspan="6">
+                <div class="import-skeleton-lines">
+                    <span class="skeleton"></span>
+                    <span class="skeleton"></span>
+                    <span class="skeleton"></span>
+                </div>
+            </td>
+        </tr>
+    `;
+
     try {
         detectedImportTasks = await Parser.parseFile(file);
 
         if (detectedImportTasks.length === 0) {
+            previewSection.style.display = 'none';
+            previewSection.setAttribute('aria-busy', 'false');
+            dropZone.style.display = 'block';
+            document.getElementById('confirmImport').disabled = false;
+            document.getElementById('cancelImport').disabled = false;
             Utils.showToast('No tasks detected in file', 'error');
             return;
         }
 
         renderImportPreview(file.name, detectedImportTasks);
     } catch (err) {
+        previewSection.style.display = 'none';
+        previewSection.setAttribute('aria-busy', 'false');
+        dropZone.style.display = 'block';
+        document.getElementById('confirmImport').disabled = false;
+        document.getElementById('cancelImport').disabled = false;
         Utils.showToast(err.message || 'Error parsing file', 'error');
     }
 }
@@ -508,6 +549,9 @@ function renderImportPreview(fileName, tasks) {
 
     fileNameDisplay.innerText = `File: ${fileName}`;
     taskCountDisplay.innerText = `Detected ${tasks.length} tasks ready to import`;
+    previewSection.setAttribute('aria-busy', 'false');
+    document.getElementById('confirmImport').disabled = false;
+    document.getElementById('cancelImport').disabled = false;
 
     previewBody.innerHTML = tasks.map((task, index) => `
         <tr>
