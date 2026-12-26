@@ -684,6 +684,42 @@ const Utils = {
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && sidebar.classList.contains('active')) closeSidebar();
         });
+
+        // Setup 3D Tilt Effect on cards
+        this.setup3DTiltEffect();
+    },
+
+    setup3DTiltEffect() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const installTilt = () => {
+            const cards = document.querySelectorAll('.card, .stat-card, .pay-stat-card, .career-card, .company-card, .summary-mini-card, .hub-strip-card, .analytics-card, .goal-card, .budget-card');
+
+            cards.forEach(card => {
+                if (card.dataset.tiltInstalled === 'true') return;
+                card.dataset.tiltInstalled = 'true';
+
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -6;
+                    const rotateY = ((x - centerX) / centerX) * 6;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(4px)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+                });
+            });
+        };
+
+        installTilt();
+        setTimeout(installTilt, 300);
+        setTimeout(installTilt, 1000);
     }
 };
 
