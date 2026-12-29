@@ -1,170 +1,310 @@
 /* ═══════════════════════════════════════════════════════════
-   responsive.css — Global responsive rules for SmartTask
-   Breakpoints:
-     1200px → Large tablet / small laptop
-      992px → Tablet landscape
-      768px → Tablet portrait / large phone
-      480px → Mobile
-      360px → Small mobile
+   responsive.css — Shared Responsive & Layout Engine
+   Tested Across: 320, 375, 768, 1024, 1366, 1440, 1920px (Portrait & Landscape)
    ═══════════════════════════════════════════════════════════ */
 
-/* ─── 1200px – Large tablet / small laptop ──────────────── */
-@media (max-width: 1200px) {
-    :root { --sidebar-width: 240px; }
-
-    .app-container .main-content {
-        padding: 30px 28px 60px;
-    }
+/* ─── Global Touch & Text Sizing ────────────────────────── */
+input, select, textarea, .form-control {
+    font-size: 16px !important; /* Prevents auto-zoom on iOS Safari */
+    min-height: 44px;
 }
 
-/* ─── 992px – Tablet landscape ──────────────────────────── */
-@media (max-width: 992px) {
-    :root { --sidebar-width: 220px; }
-
-    .app-container .main-content {
-        padding: 24px 20px 60px;
-    }
-
-    .app-container .header h1 {
-        font-size: 24px;
-    }
+button, .btn, .dock-item, .dock-menu-item, .action-btn, .btn-icon-action, .tbl-btn {
+    min-height: 44px;
+    touch-action: manipulation;
 }
 
-/* ─── 768px – Tablet portrait / large phone ─────────────── */
-@media (max-width: 768px) {
-    /* Sidebar slides off-canvas */
-    .app-container .sidebar {
-        transform: translateX(-100%);
-        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        width: 280px;
-        box-shadow: var(--shadow-lg);
-        z-index: 200;
+h1, .header h1, .violet-banner-card h1 {
+    font-size: clamp(22px, 4vw, 32px) !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+h2, .violet-banner-card h2, .section-card-header h2 {
+    font-size: clamp(18px, 3vw, 24px) !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.task-title, .company-card h2, .goal-name, .user-name, .user-email {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* ══════════════════════════════════════════════
+   SHARED NAVIGATION DOCK & SAFE AREA
+   ══════════════════════════════════════════════ */
+.floating-dock-nav {
+    position: fixed;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: #22143F;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 4px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    width: min(720px, calc(100vw - 24px));
+    touch-action: manipulation;
+}
+
+.dock-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    min-height: 44px;
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    color: #F1ECFF;
+    font-size: 13px;
+    font-weight: 700;
+    transition: var(--transition-fast);
+    white-space: nowrap;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.dock-item.active {
+    background: var(--dock-highlight);
+    color: #22143F !important;
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(255, 179, 71, 0.45);
+}
+
+.dock-more-menu {
+    display: none;
+    position: fixed;
+    bottom: calc(76px + max(16px, env(safe-area-inset-bottom)));
+    left: 50%;
+    transform: translateX(-50%);
+    background: #22143F;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    border-radius: 20px;
+    padding: 8px;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+    min-width: 200px;
+    max-width: calc(100vw - 32px);
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dock-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    min-height: 44px;
+    color: #F1ECFF;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 12px;
+    transition: var(--transition-fast);
+}
+
+.dock-menu-item:hover, .dock-menu-item.active {
+    background: var(--dock-highlight);
+    color: #22143F !important;
+}
+
+/* Modal Responsiveness */
+.modal-content, .modal-card, .modal-box {
+    max-height: 85vh !important;
+    overflow-y: auto !important;
+    max-width: min(560px, calc(100vw - 32px)) !important;
+}
+
+/* Ensure Page Content Is Centered & Never Covered By Bottom Dock */
+body, .main-content {
+    padding-bottom: max(160px, calc(140px + env(safe-area-inset-bottom))) !important;
+}
+
+/* ══════════════════════════════════════════════
+   PHONES (< 768px) — Mobile First Rules
+   ══════════════════════════════════════════════ */
+@media (max-width: 767.98px) {
+    .main-content {
+        padding: 20px 16px max(160px, calc(140px + env(safe-area-inset-bottom))) !important;
+        margin: 0 auto !important;
     }
 
-    .app-container .sidebar.active {
-        transform: translateX(0);
-    }
-
-    /* Overlay behind open sidebar */
-    body > .sidebar-overlay {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(15, 23, 42, 0.5);
-        backdrop-filter: blur(6px);
-        -webkit-backdrop-filter: blur(6px);
-        z-index: 150;
-    }
-
-    body > .sidebar-overlay.active { display: block; }
-
-    /* Main content fills full width */
-    .app-container .main-content {
-        margin-left: 0;
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-        padding: 20px 16px 100px;
-    }
-
-    /* Header stacks vertically */
-    .app-container .header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-        margin-bottom: 24px;
-    }
-
-    .app-container .header h1 {
-        font-size: 22px;
-    }
-
-    .app-container .header-actions {
-        width: 100%;
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-    }
-
-    .app-container .header-actions .btn {
-        flex: 1;
-        min-width: 140px;
-        justify-content: center;
-    }
-
-    /* Stat grids 2-column on tablet */
+    /* 4 Stat Tiles sit 2x2 on phones */
     .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-        margin-bottom: 24px;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
     }
 
-    /* Cards */
-    .app-container .card {
-        padding: 20px 16px;
-        min-width: 0;
-        max-width: 100%;
+    /* Hero Banner: Stack on phones & shrink 3D animation */
+    .violet-banner-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        text-align: center !important;
+        padding: 24px 20px !important;
     }
 
-    /* Floating Action Button (FAB) for mobile sidebar toggle */
-    body > .mobile-nav-toggle {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: fixed;
-        bottom: 24px;
-        right: 24px;
-        width: 52px;
-        height: 52px;
-        border-radius: 50%;
-        background: var(--primary-gradient);
-        color: #ffffff;
-        font-size: 22px;
-        border: none;
-        box-shadow: var(--shadow-glow);
-        cursor: pointer;
-        z-index: 300;
-        transition: var(--transition-bounce);
+    .violet-banner-card > div:first-child {
+        max-width: 100% !important;
     }
 
-    body.has-consent-banner > .mobile-nav-toggle {
-        bottom: calc(210px + env(safe-area-inset-bottom));
+    .violet-banner-card .layer-stack-container {
+        margin: 10px auto 0 !important;
+        width: 220px !important;
+        height: 150px !important;
+        scale: 0.8 !important;
     }
 
-    body > .mobile-nav-toggle:hover {
-        transform: scale(1.08);
+    /* Task Board & Grid: 1 column on phones */
+    .task-grid, .kanban-board {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
     }
 
-    body > .mobile-nav-toggle:active {
-        transform: scale(0.94);
+    /* Full-width Form Fields below 640px */
+    .form-grid, .filters-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    /* Two-column dashboard sections 1 column below 1024px */
+    .dashboard-tile-grid, .summary-panels, .analytics-grid, .financial-tips-grid, .statement-metrics-row {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+    }
+
+    /* Metrics Grids */
+    .finance-widget-metrics, .career-pipeline-stats, .money-stats-grid, .company-stats, .summary-cards {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+    }
+
+    .budgets-grid, .goals-grid, .shortcuts-grid, .export-options-grid {
+        grid-template-columns: 1fr !important;
     }
 }
 
-/* ─── 480px – Mobile ────────────────────────────────────── */
-@media (max-width: 480px) {
+/* ══════════════════════════════════════════════
+   TABLETS (768px – 1023px)
+   ══════════════════════════════════════════════ */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+    .main-content {
+        padding: 28px 24px max(160px, calc(140px + env(safe-area-inset-bottom))) !important;
+        margin: 0 auto !important;
+    }
+
+    /* 4 Stat Tiles sit 2x2 on tablets */
     .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 16px !important;
     }
 
-    .stat-card {
-        padding: 18px 16px;
+    /* Two-column sections 1 column below 1024px */
+    .dashboard-tile-grid, .summary-panels, .analytics-grid {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
     }
 
-    .stat-value {
-        font-size: 30px;
+    /* Task Board 2 columns on tablets */
+    .task-grid, .kanban-board {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 18px !important;
     }
 
-    .app-container .header h1 {
-        font-size: 20px;
+    .form-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 16px !important;
     }
 
-    .btn {
-        padding: 10px 16px;
-        font-size: 13.5px;
+    .money-stats-grid, .company-stats, .summary-cards {
+        grid-template-columns: repeat(2, 1fr) !important;
     }
 
-    .modal-content {
-        padding: 24px 18px;
+    .budgets-grid, .goals-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+/* ══════════════════════════════════════════════
+   DESKTOPS (>= 1024px)
+   ══════════════════════════════════════════════ */
+@media (min-width: 1024px) {
+    .main-content {
+        padding: 36px 40px max(160px, calc(140px + env(safe-area-inset-bottom))) !important;
+        max-width: 1400px !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+    }
+
+    /* Dashboard Tile Grid 2-column on desktop */
+    .dashboard-tile-grid {
+        grid-template-columns: 2fr 1fr !important;
+        gap: 28px !important;
+    }
+
+    /* Stat Cards 4 columns on desktop */
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 20px !important;
+    }
+
+    /* Task Board 4 columns on desktop */
+    .task-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+    }
+
+    .kanban-board {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 20px !important;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 18px !important;
+    }
+
+    .summary-panels, .analytics-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+
+/* ─── Small Phones & 320px Fits ─────────────────────────── */
+@media (max-width: 375px) {
+    .floating-dock-nav {
+        padding: 4px 4px !important;
+        gap: 2px !important;
+        width: calc(100vw - 12px) !important;
+    }
+
+    .dock-item {
+        padding: 6px 8px !important;
+        font-size: 11px !important;
+        gap: 3px !important;
+    }
+
+    .dock-label {
+        display: none !important; /* Icon-only fallback on <375px ultra-narrow screens */
+    }
+
+    .dock-item.active .dock-label, #dockMoreBtn .dock-label {
+        display: inline !important;
+    }
+}
+
+/* ─── Mouse-Only 3D Hover Tilt ──────────────────────────── */
+@media (hover: hover) and (pointer: fine) {
+    .stat-tile:hover, .card:hover, .pay-stat-card:hover {
+        box-shadow: var(--shadow-md);
     }
 }

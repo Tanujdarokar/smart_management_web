@@ -303,6 +303,8 @@ const Utils = {
 
     // Breadcrumb Header Renderer
     renderBreadcrumbs(containerSelector, items = []) {
+        if (!items || items.length <= 1) return;
+
         let parent = document.querySelector(containerSelector) || document.querySelector('.main-content');
         if (!parent) return;
 
@@ -533,156 +535,90 @@ const Utils = {
         }
     },
 
-    // Sidebar Injection
+    // Floating Bottom Dock Navigation & Page Initialization
     renderSidebar(activePage) {
         this.initTheme(); // Apply theme globally
         this.setupGuestProtection();
         this.registerServiceWorker();
         this.setupGlobalErrorHandling();
 
-        const sidebar = document.querySelector('.sidebar');
-        if (!sidebar) return;
-
-        const user = Storage.getCurrentUser() || Storage.getGuestUser();
-        const initials = user.name ? user.name.split(' ').map(n => n[0]).join('').toUpperCase() : 'U';
-        const isCollapsed = localStorage.getItem('sidebar_collapsed') === 'true';
-
-        if (isCollapsed) {
-            sidebar.classList.add('collapsed');
-            document.querySelector('.main-content')?.classList.add('sidebar-collapsed');
+        let dockNav = document.getElementById('floatingDockNav');
+        if (!dockNav) {
+            dockNav = document.createElement('nav');
+            dockNav.id = 'floatingDockNav';
+            dockNav.className = 'floating-dock-nav';
+            dockNav.setAttribute('aria-label', 'Main Floating Navigation Dock');
+            document.body.appendChild(dockNav);
         }
 
-        sidebar.innerHTML = `
-            <div class="logo">
-                <div class="logo-badge">✨</div>
-                <span class="logo-text">SmartTask</span>
-                <button type="button" id="sidebarCollapseToggle" class="sidebar-collapse-btn" title="Toggle Sidebar Navigation">
-                    ${isCollapsed ? '❯' : '❮'}
-                </button>
-            </div>
-            <ul class="nav-links">
-                <li class="nav-item">
-                    <a href="dashboard.html" class="nav-link ${activePage === 'dashboard' ? 'active' : ''}" title="Dashboard">
-                        <span class="icon-bubble">📊</span> <span class="nav-text">Dashboard</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="tasks.html" class="nav-link ${activePage === 'tasks' || activePage === 'import' ? 'active' : ''}" title="Tasks & Import">
-                        <span class="icon-bubble">📋</span> <span class="nav-text">Tasks & Import</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="companies.html" class="nav-link ${activePage === 'companies' || activePage === 'tracker' ? 'active' : ''}" title="Company & Tracker">
-                        <span class="icon-bubble">🏢</span> <span class="nav-text">Company & Tracker</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="career-focus.html" class="nav-link ${activePage === 'career-focus' ? 'active' : ''}" title="Career Focus & Skills">
-                        <span class="icon-bubble">🎯</span> <span class="nav-text">Career Focus</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="calendar.html" class="nav-link ${activePage === 'calendar' ? 'active' : ''}" title="Calendar">
-                        <span class="icon-bubble">📅</span> <span class="nav-text">Calendar</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="payments.html" class="nav-link ${activePage === 'payments' ? 'active' : ''}" title="Money Manager">
-                        <span class="icon-bubble">💰</span> <span class="nav-text">Money Manager</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="settings.html" class="nav-link ${activePage === 'settings' ? 'active' : ''}" title="Settings">
-                        <span class="icon-bubble">⚙️</span> <span class="nav-text">Settings</span>
-                    </a>
-                </li>
-            </ul>
-            <div class="sidebar-footer">
-                <div class="user-profile">
-                    <div class="avatar">
-                        ${Utils.escapeHtml(initials)}
-                        <span class="avatar-status"></span>
-                    </div>
-                    <div class="user-info">
-                        <div class="user-name">${Utils.escapeHtml(user.name)}</div>
-                        <div class="user-email">${Utils.escapeHtml(user.email)}</div>
-                    </div>
-                </div>
-                <a href="#" id="logoutBtn" class="nav-link" style="color: var(--cancelled);" title="Logout">
-                    <span class="icon-bubble">🚪</span> <span class="nav-text">Logout</span>
-                </a>
-            </div>
+        const isMoreActive = ['career-focus', 'calendar', 'settings'].includes(activePage);
+
+        dockNav.innerHTML = `
+            <a href="dashboard.html" class="dock-item ${activePage === 'dashboard' ? 'active' : ''}" title="Dashboard">
+                <span class="dock-icon">📊</span> <span class="dock-label">Dashboard</span>
+            </a>
+            <a href="tasks.html" class="dock-item ${activePage === 'tasks' || activePage === 'import' ? 'active' : ''}" title="Tasks">
+                <span class="dock-icon">📋</span> <span class="dock-label">Tasks</span>
+            </a>
+            <a href="companies.html" class="dock-item ${activePage === 'companies' || activePage === 'tracker' ? 'active' : ''}" title="Companies">
+                <span class="dock-icon">🏢</span> <span class="dock-label">Companies</span>
+            </a>
+            <a href="payments.html" class="dock-item ${activePage === 'payments' ? 'active' : ''}" title="Money">
+                <span class="dock-icon">💰</span> <span class="dock-label">Money</span>
+            </a>
+            <button type="button" id="dockMoreBtn" class="dock-item ${isMoreActive ? 'active' : ''}" title="More Menu" aria-expanded="false" aria-haspopup="true">
+                <span class="dock-icon">⋯</span> <span class="dock-label">More</span>
+            </button>
         `;
 
-        document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+        let moreMenu = document.getElementById('dockMoreMenu');
+        if (!moreMenu) {
+            moreMenu = document.createElement('div');
+            moreMenu.id = 'dockMoreMenu';
+            moreMenu.className = 'dock-more-menu';
+            document.body.appendChild(moreMenu);
+        }
+
+        moreMenu.innerHTML = `
+            <a href="career-focus.html" class="dock-menu-item ${activePage === 'career-focus' ? 'active' : ''}">
+                <span>🎯</span> Career Focus
+            </a>
+            <a href="calendar.html" class="dock-menu-item ${activePage === 'calendar' ? 'active' : ''}">
+                <span>📅</span> Calendar View
+            </a>
+            <a href="settings.html" class="dock-menu-item ${activePage === 'settings' ? 'active' : ''}">
+                <span>⚙️</span> Settings &amp; Preferences
+            </a>
+            <button type="button" id="dockLogoutBtn" class="dock-menu-item" style="color: var(--overdue); background: transparent; border: none; width: 100%; text-align: left; cursor: pointer;">
+                <span>🚪</span> Sign Out
+            </button>
+        `;
+
+        moreMenu.style.display = 'none';
+
+        const moreBtn = document.getElementById('dockMoreBtn');
+        const toggleMoreMenu = (show) => {
+            const isVisible = show !== undefined ? show : (moreMenu.style.display === 'none' || moreMenu.style.display === '');
+            moreMenu.style.display = isVisible ? 'flex' : 'none';
+            moreBtn?.setAttribute('aria-expanded', isVisible ? 'true' : 'false');
+        };
+
+        moreBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMoreMenu();
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!moreMenu.contains(e.target) && !moreBtn?.contains(e.target)) {
+                moreMenu.style.display = 'none';
+                moreBtn?.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        document.getElementById('dockLogoutBtn')?.addEventListener('click', (e) => {
             e.preventDefault();
             Storage.logout();
             window.location.href = 'login.html';
-        });
-
-        // Sidebar collapse handler
-        document.getElementById('sidebarCollapseToggle')?.addEventListener('click', () => {
-            const collapsedNow = sidebar.classList.toggle('collapsed');
-            document.querySelector('.main-content')?.classList.toggle('sidebar-collapsed', collapsedNow);
-            localStorage.setItem('sidebar_collapsed', collapsedNow ? 'true' : 'false');
-            const toggleBtn = document.getElementById('sidebarCollapseToggle');
-            if (toggleBtn) toggleBtn.innerHTML = collapsedNow ? '❯' : '❮';
-        });
-
-        // Mobile Toggle Logic
-        this.setupMobileToggle();
-
-        // Check Onboarding
-        this.initOnboarding();
-    },
-
-    setupMobileToggle() {
-        let overlay = document.querySelector('.sidebar-overlay');
-        if (!overlay) {
-            overlay = document.createElement('div');
-            overlay.className = 'sidebar-overlay';
-            document.body.appendChild(overlay);
-        }
-
-        let toggle = document.querySelector('.mobile-nav-toggle');
-        if (!toggle) {
-            toggle = document.createElement('button');
-            toggle.className = 'mobile-nav-toggle';
-            toggle.setAttribute('aria-label', 'Open navigation');
-            toggle.innerHTML = '☰';
-            document.body.appendChild(toggle);
-        }
-
-        const sidebar = document.querySelector('.sidebar');
-
-        const openSidebar = () => {
-            sidebar.classList.add('active');
-            overlay.classList.add('active');
-            toggle.innerHTML = '✕';
-            toggle.setAttribute('aria-label', 'Close navigation');
-        };
-
-        const closeSidebar = () => {
-            sidebar.classList.remove('active');
-            overlay.classList.remove('active');
-            toggle.innerHTML = '☰';
-            toggle.setAttribute('aria-label', 'Open navigation');
-        };
-
-        toggle.addEventListener('click', () => {
-            sidebar.classList.contains('active') ? closeSidebar() : openSidebar();
-        });
-
-        overlay.addEventListener('click', closeSidebar);
-
-        sidebar.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                if (window.innerWidth <= 768) closeSidebar();
-            });
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && sidebar.classList.contains('active')) closeSidebar();
         });
 
         // Setup 3D Tilt Effect on cards
@@ -690,10 +626,12 @@ const Utils = {
     },
 
     setup3DTiltEffect() {
+        // Apply hover tilt only on devices with a mouse & reduced motion disabled
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
         const installTilt = () => {
-            const cards = document.querySelectorAll('.card, .stat-card, .pay-stat-card, .career-card, .company-card, .summary-mini-card, .hub-strip-card, .analytics-card, .goal-card, .budget-card');
+            const cards = document.querySelectorAll('.card, .stat-card, .stat-tile, .pay-stat-card, .career-card, .company-card, .summary-mini-card, .hub-strip-card, .analytics-card, .goal-card, .budget-card');
 
             cards.forEach(card => {
                 if (card.dataset.tiltInstalled === 'true') return;

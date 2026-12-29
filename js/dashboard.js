@@ -8,9 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initialize Sidebar Navigation
     Utils.renderSidebar('dashboard');
-    Utils.renderBreadcrumbs('.main-content', [
-        { label: 'Dashboard' }
-    ]);
 
     // Update Header Welcome, Date, and Pulse Status
     updateDashboardHeader(user);
@@ -21,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     loadHubsSummary(user.id);
     loadCareerPipeline(user.id);
     loadRecentTasks();
+    loadDueNextTasks();
     loadDashboardFinance();
     updateProgressRing();
     enableCardTilt();
@@ -506,4 +504,45 @@ function enableCardTilt() {
             element.style.setProperty('--ry', '0deg');
         });
     });
+}
+
+/**
+ * Loads upcoming due tasks into the tall "Due Next" column
+ */
+function loadDueNextTasks() {
+    const user = Storage.getCurrentUser() || Storage.getGuestUser();
+    const tasks = Storage.getTasks(user.id);
+    const container = document.getElementById('dueNextList');
+    if (!container) return;
+
+    const upcomingTasks = tasks
+        .filter(t => t.status !== 'Completed' && t.dueDate)
+        .sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate))
+        .slice(0, 6);
+
+    if (upcomingTasks.length === 0) {
+        container.innerHTML = `
+            <div style="font-size: 13px; color: var(--text-muted); padding: 18px 12px; text-align: center; border: 1px dashed var(--border-color); border-radius: 16px;">
+                🎉 No upcoming deadlines!
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = upcomingTasks.map(task => {
+        const isOverdue = Utils.isOverdue(task.dueDate);
+        return `
+            <div class="due-next-item">
+                <div style="min-width: 0; flex: 1;">
+                    <div class="due-next-title">${Utils.escapeHtml(task.title)}</div>
+                    <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">
+                        ${task.category ? Utils.escapeHtml(task.category) + ' • ' : ''}${task.priority || 'Medium'}
+                    </div>
+                </div>
+                <span class="due-next-date" style="${isOverdue ? 'background: var(--overdue-bg); color: var(--overdue);' : ''}">
+                    ${isOverdue ? 'Overdue' : Utils.formatDate(task.dueDate)}
+                </span>
+            </div>
+        `;
+    }).join('');
 }

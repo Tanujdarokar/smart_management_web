@@ -270,8 +270,12 @@ window.toggleComplete = (taskId) => {
 };
 
 window.deleteTask = (taskId) => {
-    const taskToDelete = currentTasks.find(t => t.id === taskId);
+    const taskToDelete = currentTasks.find(t => String(t.id) === String(taskId)) || Storage.getTasks(currentUser.id).find(t => String(t.id) === String(taskId));
     if (!taskToDelete) return;
+
+    if (!confirm(`Are you sure you want to delete "${taskToDelete.title}"?`)) {
+        return;
+    }
 
     Storage.deleteTask(taskId);
     loadTasks();

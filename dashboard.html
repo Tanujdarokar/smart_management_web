@@ -7,16 +7,13 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Dashboard | SmartTask Manager</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css?v=4">
-    <link rel="stylesheet" href="css/dashboard.css?v=4">
+    <link rel="stylesheet" href="css/style.css?v=5">
+    <link rel="stylesheet" href="css/dashboard.css?v=5">
     <script type="module" src="js/privacy.js"></script>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="app-container">
-        <!-- Sidebar injected by JS -->
-        <aside class="sidebar"></aside>
-
         <main class="main-content" id="main-content" tabindex="-1">
             <!-- Modernized Welcome Header -->
             <header class="header dashboard-header">
@@ -33,129 +30,44 @@
                     <span class="dashboard-status-pill" id="statusSummaryPill">
                         <span class="status-pulse-dot"></span> Loading status...
                     </span>
-                    <a href="tasks.html#import" class="btn btn-outline" id="quickImportBtn">
-                        <span>📥</span> Batch Import
-                    </a>
-                    <button class="btn btn-primary" id="quickAddTask">
-                        <span>⚡</span> Quick Add Task
-                    </button>
                 </div>
             </header>
 
-            <!-- 4 Primary Stat Cards -->
-            <section class="stats-grid" aria-label="Task metrics summary">
-                <a href="tasks.html" class="card stat-card stat-card-total" style="--stat-glow: rgba(var(--primary-rgb), 0.18); text-decoration: none;">
-                    <div class="stat-card-header">
-                        <div class="stat-icon stat-icon-blue">📊</div>
-                        <span class="stat-mini-badge">All Items</span>
-                    </div>
-                    <div class="stat-value" id="totalTasks">0</div>
-                    <div class="stat-label">Total Tasks</div>
-                    <div class="stat-subtext">Click to view all tasks →</div>
-                </a>
-
-                <a href="tasks.html" class="card stat-card stat-card-pending" style="--stat-glow: rgba(245, 158, 11, 0.22); text-decoration: none;">
-                    <div class="stat-card-header">
-                        <div class="stat-icon stat-icon-amber">⏳</div>
-                        <span class="stat-mini-badge badge-pending">Active</span>
-                    </div>
-                    <div class="stat-value" id="pendingTasks">0</div>
-                    <div class="stat-label">Pending Tasks</div>
-                    <div class="stat-subtext">In queue or working →</div>
-                </a>
-
-                <a href="tasks.html" class="card stat-card stat-card-completed" style="--stat-glow: rgba(16, 185, 129, 0.22); text-decoration: none;">
-                    <div class="stat-card-header">
-                        <div class="stat-icon stat-icon-green">✅</div>
-                        <span class="stat-mini-badge badge-success">Done</span>
-                    </div>
-                    <div class="stat-value" id="completedTasks">0</div>
-                    <div class="stat-label">Completed Tasks</div>
-                    <div class="stat-subtext">Archived in history →</div>
-                </a>
-
-                <a href="tasks.html" class="card stat-card stat-card-overdue" style="--stat-glow: rgba(244, 63, 94, 0.22); text-decoration: none;">
-                    <div class="stat-card-header">
-                        <div class="stat-icon stat-icon-red">⚠️</div>
-                        <span class="stat-mini-badge badge-danger">Needs Action</span>
-                    </div>
-                    <div class="stat-value" id="overdueTasks">0</div>
-                    <div class="stat-label">Overdue Tasks</div>
-                    <div class="stat-subtext">Past target due dates →</div>
-                </a>
-            </section>
-
-            <!-- Workspace Quick Hubs Strip -->
-            <section class="hubs-strip" aria-label="Workspace feature quick hubs">
-                <a href="tasks.html" class="card hub-strip-card">
-                    <div class="hub-strip-icon hub-icon-tasks">📋</div>
-                    <div class="hub-strip-info">
-                        <strong>Tasks &amp; Import Hub</strong>
-                        <span id="dashHubTaskInfo">Manage and batch-import tasks</span>
-                    </div>
-                    <div class="hub-strip-arrow">→</div>
-                </a>
-
-                <a href="companies.html" class="card hub-strip-card">
-                    <div class="hub-strip-icon hub-icon-tracker">🏢</div>
-                    <div class="hub-strip-info">
-                        <strong>Company &amp; Tracker</strong>
-                        <span id="dashHubCompanyInfo">Track roles &amp; prep workbooks</span>
-                    </div>
-                    <div class="hub-strip-arrow">→</div>
-                </a>
-
-                <a href="career-focus.html" class="card hub-strip-card">
-                    <div class="hub-strip-icon hub-icon-career">🎯</div>
-                    <div class="hub-strip-info">
-                        <strong>Goal Career Portals</strong>
-                        <span>75+ direct MNC &amp; startup links</span>
-                    </div>
-                    <div class="hub-strip-arrow">→</div>
-                </a>
-
-                <a href="payments.html" class="card hub-strip-card">
-                    <div class="hub-strip-icon hub-icon-finance">💰</div>
-                    <div class="hub-strip-info">
-                        <strong>Money Manager Hub</strong>
-                        <span>Track budgets, goals &amp; cashflow</span>
-                    </div>
-                    <div class="hub-strip-arrow">→</div>
-                </a>
-            </section>
-
-            <!-- 3D Rotating Layer Stack Workspace Card -->
-            <section class="card 3d-workspace-card" style="margin-bottom: 28px; padding: 24px 30px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
-                <div style="max-width: 520px;">
-                    <span class="summary-pill" style="margin-bottom: 12px; display: inline-block;">Interactive 3D Workspace</span>
-                    <h2 style="font-size: 22px; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.025em;">3-Layer Productivity System</h2>
-                    <p style="color: var(--text-muted); font-size: 14px; margin: 0 0 16px; line-height: 1.55;">
-                        Tasks, career tracking, and money management structured in 3 synchronized layers stored locally in your browser.
+            <!-- Wide Violet Banner with Heading, 2 Action Buttons & Rotating 3D Stack -->
+            <section class="card violet-banner-card" style="margin-bottom: 28px;">
+                <div style="max-width: 540px;">
+                    <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px; display: inline-block; margin-bottom: 12px;">Unified Workspace</div>
+                    <h2>Tasks, Career &amp; Personal Finance</h2>
+                    <p>
+                        Track your daily priorities, job application pipeline, and financial ledger seamlessly in 3D synchronized layers.
                     </p>
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                        <a href="tasks.html" class="btn btn-sm btn-primary">📋 Task Layer</a>
-                        <a href="companies.html" class="btn btn-sm btn-outline">🎯 Career Layer</a>
-                        <a href="payments.html" class="btn btn-sm btn-outline">💰 Money Layer</a>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button type="button" class="btn btn-secondary" id="quickAddTask" style="background: #FFFFFF; color: #5B2BD9 !important; font-weight: 800;">
+                            <span>⚡</span> Quick Add Task
+                        </button>
+                        <a href="tasks.html#import" class="btn btn-outline" id="quickImportBtn" style="border-color: rgba(255,255,255,0.4); color: #FFFFFF !important;">
+                            <span>📥</span> Batch Import
+                        </a>
                     </div>
                 </div>
                 <div class="layer-stack-container" aria-label="3D Productivity Layers Visualization">
                     <div class="layer-stack-3d">
                         <div class="stack-layer layer-tasks">
-                            <div class="layer-icon" style="background: rgba(37, 99, 235, 0.15); color: #2563EB;">📋</div>
+                            <div class="layer-icon" style="background: rgba(91, 43, 217, 0.15); color: #5B2BD9;">📋</div>
                             <div class="layer-info">
                                 <strong>Tasks &amp; Workflow</strong>
                                 <span>Priority queue &amp; batch import</span>
                             </div>
                         </div>
                         <div class="stack-layer layer-career">
-                            <div class="layer-icon" style="background: rgba(15, 118, 110, 0.15); color: #0F766E;">🎯</div>
+                            <div class="layer-icon" style="background: rgba(3, 105, 161, 0.15); color: #0369A1;">🎯</div>
                             <div class="layer-info">
                                 <strong>Career &amp; Applications</strong>
                                 <span>Pipeline &amp; 75+ tech portals</span>
                             </div>
                         </div>
                         <div class="stack-layer layer-money">
-                            <div class="layer-icon" style="background: rgba(217, 85, 58, 0.15); color: #D9553A;">💰</div>
+                            <div class="layer-icon" style="background: rgba(190, 24, 93, 0.15); color: #BE185D;">💰</div>
                             <div class="layer-info">
                                 <strong>Money &amp; Finances</strong>
                                 <span>Budgets, goals &amp; cashflow</span>
@@ -165,38 +77,59 @@
                 </div>
             </section>
 
-            <!-- Optional Workbook / Sheet Summary section -->
-            <section class="card dashboard-summary" id="dashboardSummary" style="display: none; margin-bottom: 28px;">
-                <div class="summary-header">
-                    <div>
-                        <h2>Workbook &amp; Task Aggregates</h2>
-                        <p>Aggregated metrics from your task list and imported spreadsheets.</p>
+            <!-- 4 Solid-Colour Stat Tiles -->
+            <section class="stats-grid" aria-label="Task metrics summary">
+                <a href="tasks.html" class="stat-tile stat-tile-violet">
+                    <div class="stat-tile-header">
+                        <div class="stat-tile-icon">📊</div>
+                        <span class="stat-tile-badge">All Items</span>
                     </div>
-                    <span class="summary-pill" id="summaryPill">Live Overview</span>
-                </div>
-                <div class="summary-cards" id="summaryCards"></div>
-                <div class="summary-panels">
-                    <div class="summary-panel">
-                        <h3>Category Breakdown</h3>
-                        <div id="categoryBreakdown" class="category-breakdown"></div>
+                    <div class="stat-tile-value" id="totalTasks">0</div>
+                    <div class="stat-tile-label">Total Tasks</div>
+                    <div class="stat-tile-subtext">View all tasks →</div>
+                </a>
+
+                <a href="tasks.html" class="stat-tile stat-tile-tangerine">
+                    <div class="stat-tile-header">
+                        <div class="stat-tile-icon">⏳</div>
+                        <span class="stat-tile-badge">Active</span>
                     </div>
-                    <div class="summary-panel">
-                        <h3>Priority Mix</h3>
-                        <div id="priorityBreakdown" class="priority-breakdown"></div>
+                    <div class="stat-tile-value" id="pendingTasks">0</div>
+                    <div class="stat-tile-label">Pending Tasks</div>
+                    <div class="stat-tile-subtext">In queue or active →</div>
+                </a>
+
+                <a href="tasks.html" class="stat-tile stat-tile-blue">
+                    <div class="stat-tile-header">
+                        <div class="stat-tile-icon">✅</div>
+                        <span class="stat-tile-badge">Done</span>
                     </div>
-                </div>
+                    <div class="stat-tile-value" id="completedTasks">0</div>
+                    <div class="stat-tile-label">Completed Tasks</div>
+                    <div class="stat-tile-subtext">Archived history →</div>
+                </a>
+
+                <a href="tasks.html" class="stat-tile stat-tile-pink">
+                    <div class="stat-tile-header">
+                        <div class="stat-tile-icon">⚠️</div>
+                        <span class="stat-tile-badge">Needs Action</span>
+                    </div>
+                    <div class="stat-tile-value" id="overdueTasks">0</div>
+                    <div class="stat-tile-label">Overdue Tasks</div>
+                    <div class="stat-tile-subtext">Past target due dates →</div>
+                </a>
             </section>
 
-            <!-- Main Working Grid: Recent Tasks & Progress -->
-            <div class="dashboard-grid">
-                <!-- Left: Recent Tasks + Career Pipeline -->
-                <div class="dashboard-main-col">
+            <!-- Dashboard Tile Grid with Tall "Due Next" Column -->
+            <div class="dashboard-tile-grid">
+                <!-- Left Main Column: Recent Tasks, Career Pipeline, & Progress -->
+                <div style="display: flex; flex-direction: column; gap: 28px;">
                     <!-- Recent Tasks Section -->
                     <section class="card recent-tasks-card">
                         <div class="section-card-header">
                             <div>
-                                <h2 style="font-size: 18px; font-weight: 800; margin: 0 0 4px;">Recent Tasks</h2>
-                                <p style="font-size: 13px; color: var(--text-muted); margin: 0;">Quick overview of your latest priorities and due dates.</p>
+                                <h2 style="font-size: 18px; font-weight: 800; margin: 0 0 4px;">Recent Priorities</h2>
+                                <p style="font-size: 13px; color: var(--text-muted); margin: 0;">Quick overview of your latest tasks and target completion status.</p>
                             </div>
                             <a href="tasks.html" class="btn btn-outline btn-sm">View All Tasks →</a>
                         </div>
@@ -206,7 +139,7 @@
                     </section>
 
                     <!-- Career & Application Pipeline Snapshot -->
-                    <section class="card dashboard-career-widget" id="dashCareerWidget" style="margin-top: 24px;">
+                    <section class="card dashboard-career-widget" id="dashCareerWidget">
                         <div class="section-card-header">
                             <div style="display: flex; align-items: center; gap: 12px;">
                                 <div class="stat-icon stat-icon-blue" style="width: 42px; height: 42px; font-size: 20px;">🏢</div>
@@ -238,9 +171,23 @@
                     </section>
                 </div>
 
-                <!-- Right: Circular Progress & Shortcuts -->
-                <div class="dashboard-side-col">
-                    <!-- Completion Rate Widget -->
+                <!-- Right Side: Tall "Due Next" Column & Completion Rate Ring -->
+                <div style="display: flex; flex-direction: column; gap: 28px;">
+                    <!-- Tall "Due Next" Column -->
+                    <section class="due-next-column">
+                        <div class="due-next-header">
+                            <div>
+                                <h2>Due Next</h2>
+                                <p style="font-size: 12px; color: var(--text-muted); margin: 0;">Upcoming deadlines</p>
+                            </div>
+                            <span class="summary-pill" style="font-size: 11px;">Timeline</span>
+                        </div>
+                        <div id="dueNextList" style="display: flex; flex-direction: column; gap: 10px;">
+                            <div style="font-size: 13px; color: var(--text-muted); padding: 12px; text-align: center;">No upcoming deadlines.</div>
+                        </div>
+                    </section>
+
+                    <!-- Task Completion Rate Ring -->
                     <section class="card progress-card">
                         <div class="section-card-header" style="width: 100%; border: none; padding: 0; margin-bottom: 8px;">
                             <h2 style="font-size: 18px; font-weight: 800;">Completion Rate</h2>
@@ -250,8 +197,8 @@
                             <svg class="progress-ring" width="140" height="140">
                                 <defs>
                                     <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#2563eb" />
-                                        <stop offset="100%" stop-color="#10b981" />
+                                        <stop offset="0%" stop-color="#5B2BD9" />
+                                        <stop offset="100%" stop-color="#047857" />
                                     </linearGradient>
                                 </defs>
                                 <circle class="progress-ring__circle-bg" stroke-width="12" fill="transparent" r="56" cx="70" cy="70" />
@@ -266,57 +213,6 @@
                         <p class="progress-footnote" id="progressFootnote">
                             Completed 0 of 0 tasks
                         </p>
-                    </section>
-
-                    <!-- Quick Shortcuts Action Card -->
-                    <section class="card shortcuts-card" style="margin-top: 24px;">
-                        <h2 style="font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 14px;">
-                            Quick Actions
-                        </h2>
-                        <div class="shortcuts-grid">
-                            <a href="tasks.html?action=new" class="shortcut-btn">
-                                <span>✨</span>
-                                <div>
-                                    <strong>Create Task</strong>
-                                    <small>Add new item</small>
-                                </div>
-                            </a>
-                            <a href="tasks.html#import" class="shortcut-btn">
-                                <span>📥</span>
-                                <div>
-                                    <strong>Import File</strong>
-                                    <small>Excel, CSV, TXT</small>
-                                </div>
-                            </a>
-                            <a href="companies.html" class="shortcut-btn">
-                                <span>🏢</span>
-                                <div>
-                                    <strong>Track Company</strong>
-                                    <small>Role &amp; stage</small>
-                                </div>
-                            </a>
-                            <a href="career-focus.html" class="shortcut-btn">
-                                <span>🎯</span>
-                                <div>
-                                    <strong>Career Portals</strong>
-                                    <small>75+ top links</small>
-                                </div>
-                            </a>
-                            <a href="payments.html" class="shortcut-btn">
-                                <span>💰</span>
-                                <div>
-                                    <strong>Record Money</strong>
-                                    <small>Income / Expense</small>
-                                </div>
-                            </a>
-                            <a href="calendar.html" class="shortcut-btn">
-                                <span>📅</span>
-                                <div>
-                                    <strong>Calendar View</strong>
-                                    <small>Date schedule</small>
-                                </div>
-                            </a>
-                        </div>
                     </section>
                 </div>
             </div>
@@ -356,6 +252,6 @@
         </main>
     </div>
 
-    <script type="module" src="js/dashboard.js?v=4"></script>
+    <script type="module" src="js/dashboard.js?v=5"></script>
 </body>
 </html>
