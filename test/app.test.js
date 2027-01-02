@@ -23,6 +23,14 @@ class MemoryLocalStorage {
 
 globalThis.localStorage = new MemoryLocalStorage();
 
+test('Shared icon helper renders known SVG icons and normalizes legacy values', () => {
+  assert.match(Utils.icon('house'), /assets\/icons\.svg#house/);
+  assert.equal(Utils.iconNameFor('🏠'), 'house');
+  assert.equal(Utils.iconNameFor('⌂'), 'house');
+  assert.match(Utils.iconFor('unknown-icon', 'repeat'), /assets\/icons\.svg#repeat/);
+  assert.throws(() => Utils.icon('unknown-icon'), RangeError);
+});
+
 test('Guest user is properly recognized and guest detection works', () => {
   const guest = Storage.getGuestUser();
   assert.equal(guest.id, 'guest');
@@ -350,7 +358,7 @@ test('Company applications persist per user and support update and delete', () =
   assert.equal(Storage.getCompanyApplications(secondUser).length, 1);
 });
 
-test('Goal carrer Focus Company: curated MNC and top startups, and synchronizes user pasted URLs from company tracker', () => {
+test('Career Focus: curated companies and user-pasted company URLs stay synchronized', () => {
   assert.ok(Array.isArray(CURATED_COMPANIES));
   assert.ok(CURATED_COMPANIES.length >= 50, `Expected 50+ companies, got ${CURATED_COMPANIES.length}`);
 
@@ -404,7 +412,7 @@ test('Goal carrer Focus Company: curated MNC and top startups, and synchronizes 
 
   // Custom company pasted into company tracker should appear in unified list!
   const custom = unified.find(c => c.name === 'Custom Unicorn Labs');
-  assert.ok(custom, 'Custom company from Company Tracker must show in Goal carrer Focus Company');
+  assert.ok(custom, 'Custom company from Company Tracker must show in Career Focus');
   assert.equal(custom.isTracked, true);
   assert.equal(custom.type, 'Top startup');
   assert.equal(custom.status, 'Applied');

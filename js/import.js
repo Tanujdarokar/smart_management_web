@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </td>
             <td><input type="date" value="${newTask.dueDate}" class="form-control edit-date" data-index="${index}"></td>
             <td>
-                <button class="btn btn-icon-action delete" onclick="removePreviewRow(this, ${index})">🗑️</button>
+                <button class="btn btn-icon-action delete" aria-label="Remove imported task" onclick="removePreviewRow(this, ${index})">${Utils.icon('trash-2')}</button>
             </td>
         `;
         previewBody.appendChild(row);
@@ -145,8 +145,8 @@ function loadImportedTasks() {
             <td><span class="status-badge" style="background: rgba(var(--${t.status.toLowerCase().replace(' ', '-')}-rgb, 99, 102, 241), 0.1); color: var(--${t.status.toLowerCase().replace(' ', '-')});">${Utils.escapeHtml(t.status)}</span></td>
             <td>${Utils.formatDate(t.dueDate)}</td>
             <td>
-                <button class="btn btn-icon-action" onclick="editImportedTask('${t.id}')" title="Edit">✏️</button>
-                <button class="btn btn-icon-action delete" onclick="deleteImportedTask('${t.id}')" title="Delete">🗑️</button>
+                <button class="btn btn-icon-action" onclick="editImportedTask('${t.id}')" title="Edit">${Utils.icon('pencil')}</button>
+                <button class="btn btn-icon-action delete" onclick="deleteImportedTask('${t.id}')" title="Delete">${Utils.icon('trash-2')}</button>
             </td>
         </tr>
     `).join('');
@@ -272,7 +272,7 @@ function renderPreview(fileName, tasks) {
             </td>
             <td><input type="date" value="${task.dueDate}" class="form-control edit-date" data-index="${index}"></td>
             <td>
-                <button class="btn btn-icon" onclick="removePreviewRow(this, ${index})">🗑️</button>
+                <button class="btn btn-icon" aria-label="Remove imported task" onclick="removePreviewRow(this, ${index})">${Utils.icon('trash-2')}</button>
             </td>
         </tr>
     `).join('');

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore direct MNC and top startup career pages, paste and organize career links, and sync job applications directly with your Company Tracker in SmartTask.">
     <meta name="robots" content="noindex, nofollow">
-    <title>Goal carrer Focus Company | SmartTask Manager</title>
+    <title>Career Focus | SmartTask Manager</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/tasks.css">
@@ -24,7 +24,7 @@
             <header class="career-hero">
                 <div class="career-hero-title">
                     <h1>
-                        <span>🎯</span> Goal carrer Focus Company
+                        <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#target"></use></svg> Goal Career Focus Company
                         <span class="career-hero-badge">Direct Career Portals</span>
                     </h1>
                     <p class="career-hero-desc">
@@ -33,7 +33,7 @@
                 </div>
                 <div class="career-hero-actions">
                     <a href="companies.html" class="btn btn-outline" id="gotoCompanyTrackerBtn">
-                        🏢 Open Company Tracker
+                        <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#briefcase-business"></use></svg> Open Company Tracker
                     </a>
                     <button class="btn btn-primary" id="openAddCareerModalBtn">
                         ＋ Add Goal Company
@@ -44,7 +44,7 @@
             <!-- Quick URL Paste Banner -->
             <section class="url-paste-banner" aria-label="Quick career page URL importer">
                 <div class="url-paste-left">
-                    <span class="url-paste-icon" aria-hidden="true">⚡</span>
+                    <span class="url-paste-icon" aria-hidden="true"><svg class="ui-icon"><use href="assets/icons.svg#zap"></use></svg></span>
                     <div class="url-paste-text">
                         <h2>Paste Any Career Portal URL</h2>
                         <p>Paste a company career-page link to add it here and sync it with your Company Tracker.</p>
@@ -62,28 +62,28 @@
             <!-- Metrics Overview -->
             <section class="career-stats-grid" aria-label="Focus company statistics">
                 <article class="career-stat-card">
-                    <div class="career-stat-icon stat-icon-all" aria-hidden="true">🌐</div>
+                    <div class="career-stat-icon stat-icon-all" aria-hidden="true"><svg class="ui-icon"><use href="assets/icons.svg#globe"></use></svg></div>
                     <div class="career-stat-info">
                         <p>Total Career Portals</p>
                         <strong id="statTotalCompanies">0</strong>
                     </div>
                 </article>
                 <article class="career-stat-card">
-                    <div class="career-stat-icon stat-icon-mnc" aria-hidden="true">🏢</div>
+                    <div class="career-stat-icon stat-icon-mnc" aria-hidden="true"><svg class="ui-icon"><use href="assets/icons.svg#building-2"></use></svg></div>
                     <div class="career-stat-info">
                         <p>MNC Career Pages</p>
                         <strong id="statMncCount">0</strong>
                     </div>
                 </article>
                 <article class="career-stat-card">
-                    <div class="career-stat-icon stat-icon-startup" aria-hidden="true">🚀</div>
+                    <div class="career-stat-icon stat-icon-startup" aria-hidden="true"><svg class="ui-icon"><use href="assets/icons.svg#rocket"></use></svg></div>
                     <div class="career-stat-info">
                         <p>Top Startup Portals</p>
                         <strong id="statStartupCount">0</strong>
                     </div>
                 </article>
                 <article class="career-stat-card">
-                    <div class="career-stat-icon stat-icon-tracker" aria-hidden="true">📋</div>
+                    <div class="career-stat-icon stat-icon-tracker" aria-hidden="true"><svg class="ui-icon"><use href="assets/icons.svg#clipboard-list"></use></svg></div>
                     <div class="career-stat-info">
                         <p>Tracked in Tracker</p>
                         <strong id="statTrackedCount">0</strong>
@@ -95,7 +95,7 @@
             <section class="career-controls" aria-label="Filter and search focus companies">
                 <div class="career-filter-row">
                     <div class="career-search-box">
-                        <span class="career-search-icon" aria-hidden="true">🔍</span>
+                        <span class="career-search-icon" aria-hidden="true"><svg class="ui-icon"><use href="assets/icons.svg#search"></use></svg></span>
                         <label for="careerSearch" class="visually-hidden">Search focus companies</label>
                         <input type="search" id="careerSearch" class="form-control career-search-input" placeholder="Search company name, domain, tags, or role...">
                     </div>
@@ -117,23 +117,23 @@
                         <span class="career-chip-count">0</span>
                     </button>
                     <button type="button" class="career-chip" data-tag="mnc" id="filterMnc">
-                        <span>🏢 MNC</span>
+                        <span><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#building-2"></use></svg> MNC</span>
                         <span class="career-chip-count">0</span>
                     </button>
                     <button type="button" class="career-chip" data-tag="startup" id="filterStartup">
-                        <span>🚀 Top startup</span>
+                        <span><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#rocket"></use></svg> Top startup</span>
                         <span class="career-chip-count">0</span>
                     </button>
                     <button type="button" class="career-chip" data-tag="faang" id="filterFaang">
-                        <span>⭐ FAANG</span>
+                        <span><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#star"></use></svg> FAANG</span>
                         <span class="career-chip-count">0</span>
                     </button>
                     <button type="button" class="career-chip" data-tag="tracker" id="filterTracker">
-                        <span>📋 From Company Tracker</span>
+                        <span><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#clipboard-list"></use></svg> From Company Tracker</span>
                         <span class="career-chip-count">0</span>
                     </button>
                     <button type="button" class="career-chip" data-tag="pinned" id="filterPinned">
-                        <span>📌 Pinned Goals</span>
+                        <span><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#pin"></use></svg> Pinned Goals</span>
                         <span class="career-chip-count">0</span>
                     </button>
                 </nav>

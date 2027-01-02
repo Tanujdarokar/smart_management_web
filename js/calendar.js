@@ -120,7 +120,7 @@ function showDayTasks(dateStr, tasks) {
 
     if (tasks.length === 0) {
         Utils.renderEmptyState(list, {
-            icon: '📅',
+            icon: 'calendar-days',
             title: 'No tasks scheduled',
             description: 'Enjoy your free day or schedule a new task for this date.',
             actionText: '+ Schedule Task',

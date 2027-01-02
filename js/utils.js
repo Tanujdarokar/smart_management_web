@@ -4,7 +4,110 @@
 
 import Storage from './storage.js';
 
+const ICON_IDS = new Set([
+    'layers-3', 'layout-dashboard', 'kanban-square', 'briefcase-business', 'wallet-cards',
+    'calendar-days', 'settings-2', 'sparkles', 'ellipsis', 'menu', 'search', 'calendar-clock',
+    'bell', 'plus', 'arrow-up-right', 'check-check', 'send', 'circle-gauge', 'chevron-left',
+    'chevron-right', 'save', 'credit-card', 'message-square', 'git-branch', 'x', 'house',
+    'palette', 'repeat-2', 'landmark', 'receipt', 'repeat', 'trash-2', 'tag', 'pencil',
+    'check', 'circle-check', 'circle-x', 'triangle-alert', 'info', 'package', 'clipboard-list',
+    'folder-open', 'calendar-check', 'undo-2', 'upload', 'download', 'arrow-down-left', 'minus',
+    'target', 'rocket', 'building-2', 'globe', 'map-pin', 'pin', 'bookmark', 'link', 'book-open',
+    'laptop', 'shield', 'cloud', 'file-text', 'utensils', 'smartphone', 'lightbulb', 'plane',
+    'shopping-bag', 'popcorn', 'pill', 'scale', 'star', 'zap', 'thumbs-up', 'smile', 'meh',
+    'frown', 'bug', 'circle-dollar-sign', 'briefcase', 'car', 'graduation-cap', 'gem', 'wallet',
+    'chart-no-axes-column-increasing', 'printer', 'file-spreadsheet', 'message-circle', 'mail', 'clock',
+    'user-round', 'log-in', 'log-out', 'sun', 'moon', 'monitor'
+]);
+
+const LEGACY_ICON_NAMES = {
+    '\u{1F3E0}': 'house',
+    '\u{1F354}': 'utensils',
+    '\u{1F4F1}': 'smartphone',
+    '\u{1F4A1}': 'lightbulb',
+    '\u{2708}': 'plane',
+    '\u{1F6CD}': 'shopping-bag',
+    '\u{1F3E2}': 'building-2',
+    '\u{1F4CB}': 'clipboard-list',
+    '\u{1F6E1}': 'shield',
+    '\u{1F4BB}': 'laptop',
+    '\u{1F4D1}': 'receipt',
+    '\u{2601}': 'cloud',
+    '\u{1F3A8}': 'palette',
+    '\u{1F310}': 'globe',
+    '\u{1F37F}': 'popcorn',
+    '\u{1F48A}': 'pill',
+    '\u{1F4E6}': 'package',
+    '\u{1F3AF}': 'target',
+    '\u{1F504}': 'repeat',
+    '\u{1F3F7}': 'tag',
+    '\u{1F4BC}': 'briefcase',
+    '\u{1F697}': 'car',
+    '\u{1F393}': 'graduation-cap',
+    '\u{1F48E}': 'gem',
+    '\u{1F4B3}': 'credit-card',
+    '\u{1F4CA}': 'chart-no-axes-column-increasing',
+    '\u{1F4C5}': 'calendar-days',
+    '\u{1F4C4}': 'file-text',
+    '\u{1F4C6}': 'calendar-days',
+    '\u{1F4CC}': 'pin',
+    '\u{1F4CD}': 'map-pin',
+    '\u{2302}': 'house',
+    '\u{2733}': 'sparkles',
+    '\u{21BB}': 'repeat',
+    '\u{1F517}': 'link',
+    '\u{1F4DA}': 'book-open',
+    '\u{1F4B0}': 'circle-dollar-sign',
+    '\u{1F4AC}': 'message-circle',
+    '\u{1F4E8}': 'mail',
+    '\u{1F680}': 'rocket',
+    '\u{1F41E}': 'bug',
+    '\u{1F389}': 'sparkles',
+    '\u{2728}': 'sparkles',
+    '\u{1F31F}': 'star',
+    '\u{26A1}': 'zap',
+    '\u{1F6E0}': 'settings-2',
+    '\u{1F4C8}': 'chart-no-axes-column-increasing',
+    '\u{1F4E5}': 'download',
+    '\u{1F4E4}': 'upload',
+    '\u{1F4DD}': 'file-text',
+    '\u{1F4C1}': 'folder-open',
+    '\u{1F5D1}': 'trash-2',
+    '\u{1F4C3}': 'file-text',
+    '\u{1F50D}': 'search',
+    '\u{1F514}': 'bell'
+};
+
 const Utils = {
+    icon(name, className = '') {
+        if (!ICON_IDS.has(name)) {
+            throw new RangeError(`Unknown SmartTask icon: ${name}`);
+        }
+        const extraClasses = String(className).trim();
+        if (extraClasses && !extraClasses.split(/\s+/).every(token => /^[a-z][a-z0-9_-]*$/i.test(token))) {
+            throw new TypeError('Icon classes must be valid CSS class names.');
+        }
+        const classes = extraClasses ? `ui-icon ${extraClasses}` : 'ui-icon';
+        return `<svg class="${classes}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons.svg#${name}"></use></svg>`;
+    },
+
+    iconNameFor(value, fallback = 'package') {
+        const normalized = String(value || '').replace(/\uFE0F/g, '');
+        const name = ICON_IDS.has(normalized) ? normalized : LEGACY_ICON_NAMES[normalized];
+        return name || fallback;
+    },
+
+    iconFor(value, fallback = 'package', className = '') {
+        return this.icon(this.iconNameFor(value, fallback), className);
+    },
+
+    renderIcons(root = document) {
+        root.querySelectorAll('[data-lucide]').forEach((placeholder) => {
+            const name = placeholder.getAttribute('data-lucide');
+            placeholder.outerHTML = this.icon(name, placeholder.className);
+        });
+    },
+
     // Generate Unique ID
     generateId() {
         return '_' + Math.random().toString(36).substr(2, 9);
@@ -35,7 +138,7 @@ const Utils = {
 
     setupGuestProtection() {
         const page = window.location.pathname.split('/').pop();
-        if (page === 'login.html' || page === 'register.html') {
+        if (page === 'auth.html' || page === 'login.html' || page === 'register.html') {
             return;
         }
 
@@ -61,9 +164,9 @@ const Utils = {
         modal.innerHTML = `
             <div class="modal-card" style="width:min(460px, calc(100vw - 40px)); text-align:center; padding: 32px;">
                 <div style="display:flex; justify-content:flex-end;">
-                    <button id="guest-login-modal-close" type="button" aria-label="Close" style="border:none; background: transparent; font-size: 20px; cursor:pointer; color: var(--text-muted); line-height: 1;">✕</button>
+                    <button id="guest-login-modal-close" type="button" aria-label="Close" style="border:none; background: transparent; font-size: 20px; cursor:pointer; color: var(--text-muted); line-height: 1;">${this.icon('x')}</button>
                 </div>
-                <div style="font-size:48px; margin-bottom:12px;">✨</div>
+                <div class="guest-login-icon">${this.icon('sparkles')}</div>
                 <h2 style="margin:0 0 8px; font-size:22px; font-weight:700;">Account Required</h2>
                 <p style="margin:0 0 24px; color: var(--text-muted); font-size:14px; line-height: 1.5;">Create an account to save tasks and transactions in this browser. Data does not sync to other devices.</p>
                 <div style="display:flex; justify-content:center; gap:12px; flex-wrap: wrap;">
@@ -180,13 +283,13 @@ const Utils = {
         toast.className = `toast toast-${type}`;
 
         const iconMap = {
-            success: '✅',
-            error: '❌',
-            info: 'ℹ️',
-            warning: '⚠️',
-            undo: '🗑️'
+            success: 'circle-check',
+            error: 'circle-x',
+            info: 'info',
+            warning: 'triangle-alert',
+            undo: 'undo-2'
         };
-        const icon = iconMap[type] || 'ℹ️';
+        const icon = this.icon(iconMap[type] || 'info');
 
         let actionHtml = '';
         if (action && typeof action.callback === 'function') {
@@ -199,7 +302,7 @@ const Utils = {
                 <span class="toast-message">${this.escapeHtml(message)}</span>
             </div>
             ${actionHtml}
-            <button type="button" class="toast-close-btn" aria-label="Close notification">✕</button>
+            <button type="button" class="toast-close-btn" aria-label="Close notification">${this.icon('x')}</button>
         `;
 
         toastContainer.appendChild(toast);
@@ -233,7 +336,7 @@ const Utils = {
         if (!container) return;
 
         const {
-            icon = '📦',
+            icon = 'package',
             title = 'No items found',
             description = 'There is no data to display right now.',
             actionText = null,
@@ -253,7 +356,7 @@ const Utils = {
 
         container.innerHTML = `
             <div class="empty-state-card">
-                <div class="empty-state-icon">${icon}</div>
+                <div class="empty-state-icon">${this.iconFor(icon)}</div>
                 <h3 class="empty-state-title">${this.escapeHtml(title)}</h3>
                 <p class="empty-state-desc">${this.escapeHtml(description)}</p>
                 ${actionHtml}
@@ -343,26 +446,26 @@ const Utils = {
 
         modal.innerHTML = `
             <div class="modal-card onboarding-card" style="max-width: 480px; text-align: center; padding: 32px;">
-                <div style="font-size: 48px; margin-bottom: 16px;">🚀</div>
+                <div class="onboarding-icon">${this.icon('rocket')}</div>
                 <h2 style="margin-bottom: 8px;">Welcome to SmartTask!</h2>
                 <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 14px; line-height: 1.5;">
                     Your workspace is ready. Here's a quick preview to get you started:
                 </p>
                 <div style="text-align: left; display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px;">
                     <div style="display: flex; gap: 12px; align-items: flex-start;">
-                        <span style="font-size: 20px;">📋</span>
+                        ${this.icon('clipboard-list')}
                         <div><strong>Tasks & Goals:</strong> Organize subtasks, priorities, and set due dates easily.</div>
                     </div>
                     <div style="display: flex; gap: 12px; align-items: flex-start;">
-                        <span style="font-size: 20px;">🏢</span>
+                        ${this.icon('building-2')}
                         <div><strong>Career & Kanban:</strong> Track job applications, skills, and focus time.</div>
                     </div>
                     <div style="display: flex; gap: 12px; align-items: flex-start;">
-                        <span style="font-size: 20px;">💾</span>
+                        ${this.icon('save')}
                         <div><strong>Local Browser Storage:</strong> Data is saved in this browser. Backup anytime via Settings.</div>
                     </div>
                 </div>
-                <button type="button" id="closeOnboardingBtn" class="btn btn-primary" style="width: 100%;">Get Started 🎉</button>
+                <button type="button" id="closeOnboardingBtn" class="btn btn-primary" style="width: 100%;">Get Started</button>
             </div>
         `;
 
@@ -391,7 +494,7 @@ const Utils = {
             <div class="modal-card" style="max-width: 440px; padding: 28px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                     <h2 style="margin: 0; font-size: 20px;">Reset Password</h2>
-                    <button type="button" id="closeForgotModalBtn" style="border:none; background:none; font-size:20px; cursor:pointer; color: var(--text-muted);">✕</button>
+                    <button type="button" id="closeForgotModalBtn" style="border:none; background:none; font-size:20px; cursor:pointer; color: var(--text-muted);">${this.icon('x')}</button>
                 </div>
                 <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">
                     Enter your registered email address. Password resets update your local browser credentials.
@@ -555,16 +658,16 @@ const Utils = {
 
         dockNav.innerHTML = `
             <a href="dashboard.html" class="dock-item ${activePage === 'dashboard' ? 'active' : ''}" title="Dashboard">
-                <span class="dock-icon">📊</span> <span class="dock-label">Dashboard</span>
+                <span class="dock-icon">${this.icon('layout-dashboard')}</span> <span class="dock-label">Dashboard</span>
             </a>
             <a href="tasks.html" class="dock-item ${activePage === 'tasks' || activePage === 'import' ? 'active' : ''}" title="Tasks">
-                <span class="dock-icon">📋</span> <span class="dock-label">Tasks</span>
+                <span class="dock-icon">${this.icon('kanban-square')}</span> <span class="dock-label">Tasks</span>
             </a>
             <a href="companies.html" class="dock-item ${activePage === 'companies' || activePage === 'tracker' ? 'active' : ''}" title="Companies">
-                <span class="dock-icon">🏢</span> <span class="dock-label">Companies</span>
+                <span class="dock-icon">${this.icon('briefcase-business')}</span> <span class="dock-label">Companies</span>
             </a>
             <a href="payments.html" class="dock-item ${activePage === 'payments' ? 'active' : ''}" title="Money">
-                <span class="dock-icon">💰</span> <span class="dock-label">Money</span>
+                <span class="dock-icon">${this.icon('wallet-cards')}</span> <span class="dock-label">Money</span>
             </a>
             <button type="button" id="dockMoreBtn" class="dock-item ${isMoreActive ? 'active' : ''}" title="More Menu" aria-expanded="false" aria-haspopup="true">
                 <span class="dock-icon">⋯</span> <span class="dock-label">More</span>
@@ -581,16 +684,16 @@ const Utils = {
 
         moreMenu.innerHTML = `
             <a href="career-focus.html" class="dock-menu-item ${activePage === 'career-focus' ? 'active' : ''}">
-                <span>🎯</span> Career Focus
+                ${this.icon('target')} Career Focus
             </a>
             <a href="calendar.html" class="dock-menu-item ${activePage === 'calendar' ? 'active' : ''}">
-                <span>📅</span> Calendar View
+                ${this.icon('calendar-days')} Calendar View
             </a>
             <a href="settings.html" class="dock-menu-item ${activePage === 'settings' ? 'active' : ''}">
-                <span>⚙️</span> Settings &amp; Preferences
+                ${this.icon('settings-2')} Settings &amp; Preferences
             </a>
             <button type="button" id="dockLogoutBtn" class="dock-menu-item" style="color: var(--overdue); background: transparent; border: none; width: 100%; text-align: left; cursor: pointer;">
-                <span>🚪</span> Sign Out
+                ${this.icon('arrow-up-right')} Sign Out
             </button>
         `;
 

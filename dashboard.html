@@ -3,255 +3,248 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Review your SmartTask tasks, career applications, financial health, and workspace progress in one intuitive dashboard.">
+    <meta name="description" content="Your SmartTask overview for tasks, applications, and recurring payments.">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0B0B14">
     <title>Dashboard | SmartTask Manager</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css?v=5">
-    <link rel="stylesheet" href="css/dashboard.css?v=5">
+    <link rel="stylesheet" href="css/style.css?v=6">
+    <link rel="stylesheet" href="css/dashboard.css?v=6">
     <script type="module" src="js/privacy.js"></script>
 </head>
-<body>
+<body class="dashboard-page">
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <div class="app-container">
-        <main class="main-content" id="main-content" tabindex="-1">
-            <!-- Modernized Welcome Header -->
-            <header class="header dashboard-header">
-                <div class="header-welcome-info">
-                    <div class="header-date-badge" id="currentDateDisplay">
-                        <span>📅</span> Loading date...
-                    </div>
-                    <h1 id="welcomeMessage">Welcome back, User!</h1>
-                    <p style="color: var(--text-muted);">
-                        Here is your unified productivity overview: tasks, job applications, and finances at a glance.
-                    </p>
+    <aside class="dashboard-sidebar" id="dashboardSidebar" aria-label="Main navigation">
+        <a class="brand" href="dashboard.html" aria-label="SmartTask Manager home">
+            <span class="brand-mark">S</span>
+            <span class="brand-copy"><strong>smarttask</strong><small>MANAGER</small></span>
+        </a>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="sidebar-nav">
+            <a class="nav-link is-active" href="dashboard.html" aria-current="page"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#layout-dashboard"></use></svg></span><span>Dashboard</span></a>
+            <a class="nav-link" href="tasks.html"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#kanban-square"></use></svg></span><span>Tasks</span></a>
+            <a class="nav-link" href="companies.html"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#briefcase-business"></use></svg></span><span>Applications</span></a>
+            <a class="nav-link" href="payments.html"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#wallet-cards"></use></svg></span><span>Finances</span></a>
+            <a class="nav-link" href="#overview"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#chart-no-axes-column-increasing"></use></svg></span><span>Analytics</span></a>
+        </nav>
+        <div class="sidebar-label sidebar-label-secondary">PREFERENCES</div>
+        <nav class="sidebar-nav">
+            <a class="nav-link" href="settings.html"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#settings-2"></use></svg></span><span>Settings</span></a>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-tip">
+            <span class="tip-sparkle"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#sparkles"></use></svg></span>
+            <strong>Small steps add up.</strong>
+            <span>Keep your momentum going today.</span>
+        </div>
+        <a class="sidebar-profile" href="settings.html">
+            <span class="avatar" id="profileAvatar">U</span>
+            <span class="profile-copy"><strong id="profileName">Your workspace</strong><small>Personal workspace</small></span>
+            <span class="profile-more"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#ellipsis"></use></svg></span>
+        </a>
+    </aside>
+
+    <main class="dashboard-main" id="main-content" tabindex="-1">
+        <header class="topbar">
+            <button class="mobile-menu-button icon-button" id="mobileMenuButton" type="button" aria-label="Open navigation" aria-expanded="false">
+                <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg>
+            </button>
+            <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-divider">/</span><strong>Dashboard</strong></div>
+            <div class="topbar-actions">
+                <label class="search-box" for="globalSearch">
+                    <span class="search-icon" aria-hidden="true"><svg class="ui-icon"><use href="assets/icons.svg#search"></use></svg></span>
+                    <input id="globalSearch" type="search" placeholder="Search anything..." autocomplete="off" aria-label="Search tasks, applications, and payments">
+                    <kbd>⌘ K</kbd>
+                </label>
+                <div class="search-results" id="searchResults" role="listbox" aria-label="Search results" hidden></div>
+                <div class="notification-wrap">
+                    <button class="icon-button notification-button" id="notificationButton" type="button" aria-label="Notifications" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                        <span class="notification-dot" id="notificationDot" hidden></span>
+                    </button>
+                    <div class="notification-popover" id="notificationPopover" hidden></div>
                 </div>
-                <div class="header-actions">
-                    <span class="dashboard-status-pill" id="statusSummaryPill">
-                        <span class="status-pulse-dot"></span> Loading status...
-                    </span>
-                </div>
-            </header>
-
-            <!-- Wide Violet Banner with Heading, 2 Action Buttons & Rotating 3D Stack -->
-            <section class="card violet-banner-card" style="margin-bottom: 28px;">
-                <div style="max-width: 540px;">
-                    <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px; display: inline-block; margin-bottom: 12px;">Unified Workspace</div>
-                    <h2>Tasks, Career &amp; Personal Finance</h2>
-                    <p>
-                        Track your daily priorities, job application pipeline, and financial ledger seamlessly in 3D synchronized layers.
-                    </p>
-                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                        <button type="button" class="btn btn-secondary" id="quickAddTask" style="background: #FFFFFF; color: #5B2BD9 !important; font-weight: 800;">
-                            <span>⚡</span> Quick Add Task
-                        </button>
-                        <a href="tasks.html#import" class="btn btn-outline" id="quickImportBtn" style="border-color: rgba(255,255,255,0.4); color: #FFFFFF !important;">
-                            <span>📥</span> Batch Import
-                        </a>
-                    </div>
-                </div>
-                <div class="layer-stack-container" aria-label="3D Productivity Layers Visualization">
-                    <div class="layer-stack-3d">
-                        <div class="stack-layer layer-tasks">
-                            <div class="layer-icon" style="background: rgba(91, 43, 217, 0.15); color: #5B2BD9;">📋</div>
-                            <div class="layer-info">
-                                <strong>Tasks &amp; Workflow</strong>
-                                <span>Priority queue &amp; batch import</span>
-                            </div>
-                        </div>
-                        <div class="stack-layer layer-career">
-                            <div class="layer-icon" style="background: rgba(3, 105, 161, 0.15); color: #0369A1;">🎯</div>
-                            <div class="layer-info">
-                                <strong>Career &amp; Applications</strong>
-                                <span>Pipeline &amp; 75+ tech portals</span>
-                            </div>
-                        </div>
-                        <div class="stack-layer layer-money">
-                            <div class="layer-icon" style="background: rgba(190, 24, 93, 0.15); color: #BE185D;">💰</div>
-                            <div class="layer-info">
-                                <strong>Money &amp; Finances</strong>
-                                <span>Budgets, goals &amp; cashflow</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 4 Solid-Colour Stat Tiles -->
-            <section class="stats-grid" aria-label="Task metrics summary">
-                <a href="tasks.html" class="stat-tile stat-tile-violet">
-                    <div class="stat-tile-header">
-                        <div class="stat-tile-icon">📊</div>
-                        <span class="stat-tile-badge">All Items</span>
-                    </div>
-                    <div class="stat-tile-value" id="totalTasks">0</div>
-                    <div class="stat-tile-label">Total Tasks</div>
-                    <div class="stat-tile-subtext">View all tasks →</div>
-                </a>
-
-                <a href="tasks.html" class="stat-tile stat-tile-tangerine">
-                    <div class="stat-tile-header">
-                        <div class="stat-tile-icon">⏳</div>
-                        <span class="stat-tile-badge">Active</span>
-                    </div>
-                    <div class="stat-tile-value" id="pendingTasks">0</div>
-                    <div class="stat-tile-label">Pending Tasks</div>
-                    <div class="stat-tile-subtext">In queue or active →</div>
-                </a>
-
-                <a href="tasks.html" class="stat-tile stat-tile-blue">
-                    <div class="stat-tile-header">
-                        <div class="stat-tile-icon">✅</div>
-                        <span class="stat-tile-badge">Done</span>
-                    </div>
-                    <div class="stat-tile-value" id="completedTasks">0</div>
-                    <div class="stat-tile-label">Completed Tasks</div>
-                    <div class="stat-tile-subtext">Archived history →</div>
-                </a>
-
-                <a href="tasks.html" class="stat-tile stat-tile-pink">
-                    <div class="stat-tile-header">
-                        <div class="stat-tile-icon">⚠️</div>
-                        <span class="stat-tile-badge">Needs Action</span>
-                    </div>
-                    <div class="stat-tile-value" id="overdueTasks">0</div>
-                    <div class="stat-tile-label">Overdue Tasks</div>
-                    <div class="stat-tile-subtext">Past target due dates →</div>
-                </a>
-            </section>
-
-            <!-- Dashboard Tile Grid with Tall "Due Next" Column -->
-            <div class="dashboard-tile-grid">
-                <!-- Left Main Column: Recent Tasks, Career Pipeline, & Progress -->
-                <div style="display: flex; flex-direction: column; gap: 28px;">
-                    <!-- Recent Tasks Section -->
-                    <section class="card recent-tasks-card">
-                        <div class="section-card-header">
-                            <div>
-                                <h2 style="font-size: 18px; font-weight: 800; margin: 0 0 4px;">Recent Priorities</h2>
-                                <p style="font-size: 13px; color: var(--text-muted); margin: 0;">Quick overview of your latest tasks and target completion status.</p>
-                            </div>
-                            <a href="tasks.html" class="btn btn-outline btn-sm">View All Tasks →</a>
-                        </div>
-                        <div id="recentTasksList" class="task-mini-list">
-                            <div class="empty-state">No recent tasks found.</div>
-                        </div>
-                    </section>
-
-                    <!-- Career & Application Pipeline Snapshot -->
-                    <section class="card dashboard-career-widget" id="dashCareerWidget">
-                        <div class="section-card-header">
-                            <div style="display: flex; align-items: center; gap: 12px;">
-                                <div class="stat-icon stat-icon-blue" style="width: 42px; height: 42px; font-size: 20px;">🏢</div>
-                                <div>
-                                    <h2 style="font-size: 17px; font-weight: 800; margin: 0 0 2px;">Job Application Pipeline</h2>
-                                    <p style="font-size: 13px; color: var(--text-muted); margin: 0;">Live tracking from your Company &amp; Interview Tracker.</p>
-                                </div>
-                            </div>
-                            <a href="companies.html" class="btn btn-outline btn-sm">Company Tracker →</a>
-                        </div>
-                        <div class="career-pipeline-stats">
-                            <div class="pipeline-item">
-                                <span class="pipeline-lbl">Tracked</span>
-                                <strong id="dashPipelineTracked">0</strong>
-                            </div>
-                            <div class="pipeline-item">
-                                <span class="pipeline-lbl">Applied</span>
-                                <strong id="dashPipelineApplied">0</strong>
-                            </div>
-                            <div class="pipeline-item">
-                                <span class="pipeline-lbl">Interviewing</span>
-                                <strong id="dashPipelineInterviewing" style="color: var(--primary-color);">0</strong>
-                            </div>
-                            <div class="pipeline-item">
-                                <span class="pipeline-lbl">Offers</span>
-                                <strong id="dashPipelineOffers" style="color: var(--success);">0</strong>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-
-                <!-- Right Side: Tall "Due Next" Column & Completion Rate Ring -->
-                <div style="display: flex; flex-direction: column; gap: 28px;">
-                    <!-- Tall "Due Next" Column -->
-                    <section class="due-next-column">
-                        <div class="due-next-header">
-                            <div>
-                                <h2>Due Next</h2>
-                                <p style="font-size: 12px; color: var(--text-muted); margin: 0;">Upcoming deadlines</p>
-                            </div>
-                            <span class="summary-pill" style="font-size: 11px;">Timeline</span>
-                        </div>
-                        <div id="dueNextList" style="display: flex; flex-direction: column; gap: 10px;">
-                            <div style="font-size: 13px; color: var(--text-muted); padding: 12px; text-align: center;">No upcoming deadlines.</div>
-                        </div>
-                    </section>
-
-                    <!-- Task Completion Rate Ring -->
-                    <section class="card progress-card">
-                        <div class="section-card-header" style="width: 100%; border: none; padding: 0; margin-bottom: 8px;">
-                            <h2 style="font-size: 18px; font-weight: 800;">Completion Rate</h2>
-                            <span class="progress-status-badge" id="progressStatusBadge">On Track</span>
-                        </div>
-                        <div class="progress-container">
-                            <svg class="progress-ring" width="140" height="140">
-                                <defs>
-                                    <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#5B2BD9" />
-                                        <stop offset="100%" stop-color="#047857" />
-                                    </linearGradient>
-                                </defs>
-                                <circle class="progress-ring__circle-bg" stroke-width="12" fill="transparent" r="56" cx="70" cy="70" />
-                                <circle class="progress-ring__circle" stroke="url(#progressGradient)" stroke-width="12"
-                                    stroke-linecap="round" fill="transparent" r="56" cx="70" cy="70" id="progressCircle" />
-                            </svg>
-                            <div class="progress-text-wrap">
-                                <div class="progress-text" id="progressPercentage">0%</div>
-                                <span class="progress-sub-text">Completed</span>
-                            </div>
-                        </div>
-                        <p class="progress-footnote" id="progressFootnote">
-                            Completed 0 of 0 tasks
-                        </p>
-                    </section>
-                </div>
+                <span class="topbar-date" id="topbarDate"></span>
+                <button class="button-primary new-entry-button" id="newEntryButton" type="button"><span aria-hidden="true">+</span> New Entry</button>
             </div>
+        </header>
 
-            <!-- Financial Health Snapshot Widget -->
-            <section class="card dashboard-finance-widget" style="margin-top: 28px;">
-                <div class="finance-widget-header">
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <div class="stat-icon stat-icon-blue" style="width: 44px; height: 44px; font-size: 20px;">💰</div>
-                        <div>
-                            <h2 style="font-size: 18px; font-weight: 800; margin: 0 0 2px;">Monthly Finance &amp; Cashflow Overview</h2>
-                            <p style="color: var(--text-muted); font-size: 13px; margin: 0;">Live tracking of income, expenses, and savings goals from Money Hub.</p>
-                        </div>
-                    </div>
-                    <a href="payments.html" class="btn btn-outline btn-sm">Open Money Hub →</a>
-                </div>
+        <section class="welcome-row" aria-labelledby="welcomeHeading">
+            <div>
+                <p class="eyebrow" id="welcomeDate"></p>
+                <h1 id="welcomeHeading">Your workspace, in focus<span class="heading-period">.</span></h1>
+                <p class="welcome-subtitle">A little clarity goes a long way. Here's your progress at a glance.</p>
+            </div>
+            <div class="welcome-status" id="welcomeStatus"><span class="status-live-dot"></span><span>Looking good</span></div>
+        </section>
 
-                <div class="finance-widget-metrics">
-                    <div class="finance-mini-stat">
-                        <span class="finance-stat-lbl">This Month Income</span>
-                        <strong class="finance-stat-val text-success" id="dashMonthIncome">$0.00</strong>
+        <section class="kpi-grid" aria-label="Workspace summary">
+            <article class="kpi-card">
+                <div class="kpi-topline"><span class="kpi-label">Total payments</span><span class="kpi-icon kpi-icon-violet">＄</span></div>
+                <strong class="kpi-value" id="kpiPayments">$0</strong>
+                <span class="kpi-caption"><span class="caption-dot violet-dot"></span><span id="kpiPaymentsCaption">Across your payment history</span></span>
+            </article>
+            <article class="kpi-card">
+                <div class="kpi-topline"><span class="kpi-label">Tasks completed</span><span class="kpi-icon kpi-icon-cyan"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg></span></div>
+                <strong class="kpi-value" id="kpiTasks">0</strong>
+                <span class="kpi-caption"><span class="caption-dot cyan-dot"></span><span id="kpiTasksCaption">0 tasks in your workspace</span></span>
+            </article>
+            <article class="kpi-card">
+                <div class="kpi-topline"><span class="kpi-label">Applications</span><span class="kpi-icon kpi-icon-amber">↗</span></div>
+                <strong class="kpi-value" id="kpiApplications">0</strong>
+                <span class="kpi-caption"><span class="caption-dot amber-dot"></span><span id="kpiApplicationsCaption">Across your career pipeline</span></span>
+            </article>
+            <article class="kpi-card kpi-card-accent">
+                <div class="kpi-topline"><span class="kpi-label">Completion rate</span><span class="kpi-icon kpi-icon-green">◎</span></div>
+                <strong class="kpi-value" id="kpiCompletion">0%</strong>
+                <span class="kpi-caption"><span class="caption-dot green-dot"></span><span id="kpiCompletionCaption">Keep up the great work</span></span>
+            </article>
+        </section>
+
+        <div class="dashboard-grid">
+            <section class="glass-card overview-card" id="overview" aria-labelledby="overviewTitle">
+                <div class="card-heading">
+                    <div>
+                        <span class="card-kicker">YOUR ACTIVITY</span>
+                        <h2 id="overviewTitle">Overall overview</h2>
                     </div>
-                    <div class="finance-mini-stat">
-                        <span class="finance-stat-lbl">This Month Expenses</span>
-                        <strong class="finance-stat-val text-danger" id="dashMonthExpense">$0.00</strong>
-                    </div>
-                    <div class="finance-mini-stat">
-                        <span class="finance-stat-lbl">Net Cashflow</span>
-                        <strong class="finance-stat-val" id="dashMonthNet">$0.00</strong>
-                    </div>
-                    <div class="finance-mini-stat">
-                        <span class="finance-stat-lbl">Savings Goals Buffer</span>
-                        <strong class="finance-stat-val text-purple" id="dashSavingsBuffer">$0.00</strong>
-                    </div>
+                    <label class="select-wrap">
+                        <span class="sr-only">Chart timeframe</span>
+                        <select id="timeframeSelect">
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="sixMonths" selected>6 Months</option>
+                        </select>
+                        <span aria-hidden="true">⌄</span>
+                    </label>
                 </div>
+                <div class="chart-legend" aria-label="Chart series">
+                    <span><i class="legend-swatch swatch-payments"></i>Payments</span>
+                    <span><i class="legend-swatch swatch-tasks"></i>Tasks completed</span>
+                    <span><i class="legend-swatch swatch-applications"></i>Applications</span>
+                </div>
+                <div class="overview-chart-wrap">
+                    <canvas id="overviewChart" role="img" aria-label="Grouped bar chart comparing payments, completed tasks, and company applications"></canvas>
+                </div>
+                <p class="chart-footnote"><span class="chart-footnote-dot"></span> Your activity is up to date</p>
             </section>
-        </main>
+
+            <section class="glass-card applications-card" aria-labelledby="applicationsTitle">
+                <div class="card-heading">
+                    <div>
+                        <span class="card-kicker">CAREER PIPELINE</span>
+                        <h2 id="applicationsTitle">Application status</h2>
+                    </div>
+                    <a class="text-link" href="companies.html">View all <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="donut-area">
+                    <div class="donut-wrap">
+                        <canvas id="applicationsChart" role="img" aria-label="Donut chart showing company application status"></canvas>
+                        <div class="donut-center"><strong id="donutTotal">0</strong><span>applications</span></div>
+                    </div>
+                </div>
+                <div class="application-legend" id="applicationLegend" aria-label="Filter applications by status"></div>
+                <div class="application-focus" id="applicationFocus" aria-live="polite"></div>
+            </section>
+
+            <section class="glass-card progress-card" aria-labelledby="progressTitle">
+                <div class="card-heading">
+                    <div>
+                        <span class="card-kicker">TASK MANAGEMENT</span>
+                        <h2 id="progressTitle">Task progress</h2>
+                    </div>
+                    <a class="text-link" href="tasks.html">All tasks <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="overall-progress-copy">
+                    <span>Overall completion</span>
+                    <strong id="overallProgressPercent">0%</strong>
+                </div>
+                <div class="progress-track overall-track" role="progressbar" id="overallProgressBar" aria-label="Overall task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <span class="progress-fill overall-fill" id="overallProgressFill"></span>
+                </div>
+                <div class="progress-status-list">
+                    <div class="progress-status-row">
+                        <div class="progress-status-heading"><span class="status-name"><i class="status-dot completed-dot"></i>Completed</span><strong id="completedCount">0</strong></div>
+                        <div class="progress-track"><span class="progress-fill completed-fill" id="completedFill"></span></div>
+                    </div>
+                    <div class="progress-status-row">
+                        <div class="progress-status-heading"><span class="status-name"><i class="status-dot pending-dot"></i>Pending <small id="overdueCount"></small></span><strong id="pendingCount">0</strong></div>
+                        <div class="progress-track"><span class="progress-fill pending-fill" id="pendingFill"></span></div>
+                    </div>
+                    <div class="progress-status-row">
+                        <div class="progress-status-heading"><span class="status-name"><i class="status-dot inprogress-dot"></i>In progress</span><strong id="inProgressCount">0</strong></div>
+                        <div class="progress-track"><span class="progress-fill inprogress-fill" id="inProgressFill"></span></div>
+                    </div>
+                </div>
+                <div class="progress-footer"><span class="progress-footer-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#sparkles"></use></svg></span><span id="progressFooterText">Every completed task is a win.</span><a href="tasks.html">Open tasks <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a></div>
+            </section>
+
+            <section class="glass-card finance-card" aria-labelledby="financeTitle">
+                <div class="card-heading finance-heading">
+                    <div>
+                        <span class="card-kicker">RECURRING &amp; FIXED</span>
+                        <h2 id="financeTitle">Payment schedule</h2>
+                    </div>
+                    <a class="text-link" href="payments.html">Finance hub <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="finance-summary"><span><i class="status-dot violet-dot"></i><span id="financeSummaryText">Your upcoming payments</span></span><span id="financeTotal"></span></div>
+                <div class="recurring-list" id="recurringList"></div>
+            </section>
+        </div>
+        <footer class="dashboard-footer"><span>Made for a more focused you <span class="footer-sparkle"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#sparkles"></use></svg></span></span><span>SmartTask Manager <span id="footerYear"></span></span></footer>
+    </main>
+
+    <div class="modal-backdrop" id="entryModal" hidden>
+        <section class="entry-modal" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle" aria-describedby="entryModalDescription">
+            <div class="modal-heading">
+                <div><span class="card-kicker">WORKSPACE</span><h2 id="entryModalTitle">Create a new entry</h2></div>
+                <button class="icon-button modal-close" id="closeEntryModal" type="button" aria-label="Close dialog">×</button>
+            </div>
+            <p id="entryModalDescription">Add something to your workspace and keep everything moving.</p>
+            <form id="entryForm">
+                <label class="form-label" for="entryType">Entry type</label>
+                <select class="form-control" id="entryType">
+                    <option value="task">Task</option>
+                    <option value="application">Company application</option>
+                    <option value="payment">Recurring payment</option>
+                </select>
+                <div class="entry-fields" data-entry-fields="task">
+                    <label class="form-label" for="taskTitle">Task name</label>
+                    <input class="form-control" id="taskTitle" name="taskTitle" maxlength="120" placeholder="e.g. Prepare product launch brief" required>
+                    <div class="form-row">
+                        <div><label class="form-label" for="taskDueDate">Due date</label><input class="form-control" id="taskDueDate" name="taskDueDate" type="date" required></div>
+                        <div><label class="form-label" for="taskPriority">Priority</label><select class="form-control" id="taskPriority"><option>Medium</option><option>Low</option><option>High</option><option>Critical</option></select></div>
+                    </div>
+                    <label class="form-label" for="taskStatus">Status</label>
+                    <select class="form-control" id="taskStatus"><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+                </div>
+                <div class="entry-fields" data-entry-fields="application" hidden>
+                    <label class="form-label" for="applicationCompany">Company</label>
+                    <input class="form-control" id="applicationCompany" maxlength="100" placeholder="e.g. Northstar Studio">
+                    <label class="form-label" for="applicationRole">Role</label>
+                    <input class="form-control" id="applicationRole" maxlength="120" placeholder="e.g. Product Designer">
+                    <label class="form-label" for="applicationStatus">Status</label>
+                    <select class="form-control" id="applicationStatus"><option>Applied</option><option>Interviewing</option><option>Offer</option><option>Rejected</option></select>
+                </div>
+                <div class="entry-fields" data-entry-fields="payment" hidden>
+                    <label class="form-label" for="paymentTitle">Payment name</label>
+                    <input class="form-control" id="paymentTitle" maxlength="100" placeholder="e.g. Studio rent">
+                    <div class="form-row">
+                        <div><label class="form-label" for="paymentAmount">Amount (USD)</label><input class="form-control" id="paymentAmount" type="number" min="0.01" step="0.01" placeholder="1250"></div>
+                        <div><label class="form-label" for="paymentFrequency">Frequency</label><select class="form-control" id="paymentFrequency"><option value="Monthly">Monthly</option><option value="Weekly">Weekly</option><option value="Quarterly">Quarterly</option></select></div>
+                    </div>
+                    <label class="form-label" for="paymentDueDate">Next due date</label>
+                    <input class="form-control" id="paymentDueDate" type="date">
+                </div>
+                <div class="modal-actions">
+                    <button class="button-quiet" id="cancelEntry" type="button">Cancel</button>
+                    <button class="button-primary" type="submit">Add entry <span aria-hidden="true">→</span></button>
+                </div>
+            </form>
+        </section>
     </div>
 
-    <script type="module" src="js/dashboard.js?v=5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script type="module" src="js/dashboard.js?v=6"></script>
 </body>
 </html>

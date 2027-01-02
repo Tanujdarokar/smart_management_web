@@ -23,14 +23,14 @@
             <header class="header money-header">
                 <div>
                     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
-                        <span class="header-icon-badge">💰</span>
+                        <span class="header-icon-badge"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#wallet-cards"></use></svg></span>
                         <h1>Money Management Hub</h1>
                     </div>
                     <p style="color: var(--text-muted);">Track cashflow, set category budgets, grow savings goals, and manage recurring bills.</p>
                 </div>
                 <div class="header-actions money-header-actions">
                     <div class="currency-selector-wrap" title="Change display currency">
-                        <span class="currency-globe-icon">🌐</span>
+                        <span class="currency-globe-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#globe"></use></svg></span>
                         <select id="currencySelector" class="currency-select" aria-label="Select Currency">
                             <option value="USD">USD ($)</option>
                             <option value="EUR">EUR (€)</option>
@@ -42,19 +42,19 @@
                         </select>
                     </div>
                     <button class="btn btn-outline btn-sm" id="btnExportStatement" title="Export CSV or Generate Statement">
-                        <span>📑</span> Statement / Export
+                        <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#file-text"></use></svg> Statement / Export
                     </button>
                     <button class="btn btn-outline" id="btnReceive" style="border-color: rgba(16, 185, 129, 0.4); color: var(--success);">
-                        <span>📥</span> + Income
+                        <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#arrow-down-left"></use></svg> + Income
                     </button>
                     <button class="btn btn-primary" id="btnSend">
-                        <span>📤</span> + Expense
+                        <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg> + Expense
                     </button>
                 </div>
             </header>
 
             <div class="storage-info-banner">
-                <span>💡 <strong>Demo Mode:</strong> All transaction records and budgets are stored locally in your browser. No real payment processing or banking credentials required.</span>
+                <span><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#lightbulb"></use></svg> <strong>Demo Mode:</strong> All transaction records and budgets are stored locally in your browser. No real payment processing or banking credentials required.</span>
                 <a href="settings.html" class="btn btn-outline btn-sm">Backup JSON</a>
             </div>
 
@@ -67,14 +67,14 @@
                     <button class="timeframe-btn" data-period="this-year">This Year</button>
                 </div>
                 <div class="quick-summary-pill" id="timeframeLabel">
-                    📅 Showing: <strong>All Time Overview</strong>
+                    <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#calendar-days"></use></svg> Showing: <strong>All Time Overview</strong>
                 </div>
             </div>
 
             <!-- 5 Dynamic Financial Stats -->
             <div class="payment-stats money-stats-grid">
                 <div class="card pay-stat-card pay-stat-income">
-                    <div class="pay-stat-icon">📥</div>
+                    <div class="pay-stat-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#arrow-down-left"></use></svg></div>
                     <div class="pay-stat-body">
                         <div class="pay-stat-label">Total Income</div>
                         <div class="pay-stat-value" id="totalReceived">$0.00</div>
@@ -82,7 +82,7 @@
                     </div>
                 </div>
                 <div class="card pay-stat-card pay-stat-expense">
-                    <div class="pay-stat-icon">📤</div>
+                    <div class="pay-stat-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></div>
                     <div class="pay-stat-body">
                         <div class="pay-stat-label">Total Expenses</div>
                         <div class="pay-stat-value" id="totalSent">$0.00</div>
@@ -90,7 +90,7 @@
                     </div>
                 </div>
                 <div class="card pay-stat-card pay-stat-balance">
-                    <div class="pay-stat-icon">⚖️</div>
+                    <div class="pay-stat-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#scale"></use></svg></div>
                     <div class="pay-stat-body">
                         <div class="pay-stat-label">Net Cash Flow</div>
                         <div class="pay-stat-value" id="netBalance">$0.00</div>
@@ -98,7 +98,7 @@
                     </div>
                 </div>
                 <div class="card pay-stat-card pay-stat-goals">
-                    <div class="pay-stat-icon">🎯</div>
+                    <div class="pay-stat-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#target"></use></svg></div>
                     <div class="pay-stat-body">
                         <div class="pay-stat-label">Savings In Goals</div>
                         <div class="pay-stat-value" id="totalSavingsValue">$0.00</div>
@@ -106,7 +106,7 @@
                     </div>
                 </div>
                 <div class="card pay-stat-card pay-stat-recurring">
-                    <div class="pay-stat-icon">🔄</div>
+                    <div class="pay-stat-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#repeat"></use></svg></div>
                     <div class="pay-stat-body">
                         <div class="pay-stat-label">Monthly Commitments</div>
                         <div class="pay-stat-value" id="totalRecurringValue">$0.00</div>
@@ -118,19 +118,19 @@
             <!-- Primary Navigation Tabs -->
             <div class="money-nav-tabs">
                 <button class="money-tab active" data-section="transactions">
-                    <span>📜</span> Transactions & Ledger
+                    <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#receipt"></use></svg> Transactions &amp; Ledger
                 </button>
                 <button class="money-tab" data-section="budgets">
-                    <span>📊</span> Budgets & Limits
+                    <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#chart-no-axes-column-increasing"></use></svg> Budgets &amp; Limits
                 </button>
                 <button class="money-tab" data-section="goals">
-                    <span>🎯</span> Savings Goals
+                    <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#target"></use></svg> Savings Goals
                 </button>
                 <button class="money-tab" data-section="recurring">
-                    <span>🔄</span> Subscriptions & Bills
+                    <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#repeat"></use></svg> Subscriptions &amp; Bills
                 </button>
                 <button class="money-tab" data-section="analytics">
-                    <span>📈</span> Visual Analytics & Insights
+                    <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#chart-no-axes-column-increasing"></use></svg> Visual Analytics &amp; Insights
                 </button>
             </div>
 
@@ -144,7 +144,7 @@
                             <button class="pay-tab" data-tab="sent" id="tabSent">Expenses (0)</button>
                         </div>
                         <div class="pay-filters">
-                            <input type="text" id="searchPayment" placeholder="🔍 Search description, party, notes..." class="pay-search">
+                            <input type="text" id="searchPayment" placeholder="Search description, party, notes..." class="pay-search">
                             <select id="filterCategory" class="pay-filter-select">
                                 <option value="all">All Categories</option>
                                 <option value="Salary">Salary</option>
@@ -166,10 +166,10 @@
                                 <option value="failed">Failed</option>
                             </select>
                             <select id="sortBy" class="pay-filter-select">
-                                <option value="date-desc">📅 Date (Newest)</option>
-                                <option value="date-asc">📅 Date (Oldest)</option>
-                                <option value="amount-desc">💰 Amount (High to Low)</option>
-                                <option value="amount-asc">💰 Amount (Low to High)</option>
+                                <option value="date-desc">Date (Newest)</option>
+                                <option value="date-asc">Date (Oldest)</option>
+                                <option value="amount-desc">Amount (High to Low)</option>
+                                <option value="amount-asc">Amount (Low to High)</option>
                             </select>
                         </div>
                     </div>
@@ -198,7 +198,7 @@
                             </tbody>
                         </table>
                         <div id="paymentEmptyState" class="pay-empty" style="display:none;">
-                            <div class="pay-empty-icon">💸</div>
+                            <div class="pay-empty-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#circle-dollar-sign"></use></svg></div>
                             <h3>No transactions match your criteria</h3>
                             <p>Click <strong>+ Income</strong> or <strong>+ Expense</strong> to add your entry, or clear your search filters.</p>
                         </div>
@@ -214,7 +214,7 @@
                         <p style="color: var(--text-muted); font-size: 14px;">Set and track monthly spending ceilings per category to stay financially disciplined.</p>
                     </div>
                     <button class="btn btn-primary" id="btnNewBudget">
-                        <span>➕</span> Add / Edit Category Budget
+                        <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg> Add / Edit Category Budget
                     </button>
                 </div>
 
@@ -222,7 +222,7 @@
                 <div class="card budget-overall-card" id="budgetOverallCard">
                     <div class="budget-overall-header">
                         <div>
-                            <span class="budget-pill" id="overallBudgetStatusPill">🟢 On Track</span>
+                            <span class="budget-pill" id="overallBudgetStatusPill"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg> On Track</span>
                             <h3 style="margin: 8px 0 4px; font-size: 20px;">Total Monthly Spending vs Budget Limit</h3>
                             <p style="color: var(--text-muted); font-size: 13.5px; margin: 0;">Calculated from all expenses recorded for this month.</p>
                         </div>
@@ -254,7 +254,7 @@
                         <p style="color: var(--text-muted); font-size: 14px;">Define financial targets, deposit towards your goals, and track your milestone progress.</p>
                     </div>
                     <button class="btn btn-primary" id="btnNewGoal">
-                        <span>🎯</span> Create New Goal
+                        <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#target"></use></svg> Create New Goal
                     </button>
                 </div>
 
@@ -271,7 +271,7 @@
                         <p style="color: var(--text-muted); font-size: 14px;">Keep track of upcoming renewals, monthly subscriptions, and fixed bills.</p>
                     </div>
                     <button class="btn btn-primary" id="btnNewRecurring">
-                        <span>🔄</span> Add Recurring Bill
+                        <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#repeat"></use></svg> Add Recurring Bill
                     </button>
                 </div>
 
@@ -322,7 +322,7 @@
                     <div class="card analytics-card">
                         <div class="analytics-card-header">
                             <div>
-                                <h3>📊 Expense Breakdown by Category</h3>
+                                <h3><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#chart-no-axes-column-increasing"></use></svg> Expense Breakdown by Category</h3>
                                 <p style="color: var(--text-muted); font-size: 13px;">Spending distribution across all active categories.</p>
                             </div>
                             <span class="badge" style="background: var(--primary-gradient-subtle); color: var(--primary-color);">Category Mix</span>
@@ -336,7 +336,7 @@
                     <div class="card analytics-card">
                         <div class="analytics-card-header">
                             <div>
-                                <h3>⚖️ Income vs Expense Ratio</h3>
+                                <h3><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#scale"></use></svg> Income vs Expense Ratio</h3>
                                 <p style="color: var(--text-muted); font-size: 13px;">Net cash flow generation efficiency.</p>
                             </div>
                             <span class="badge" id="cashflowHealthBadge" style="background: var(--success-bg); color: var(--success);">Healthy</span>
@@ -346,7 +346,7 @@
                         </div>
 
                         <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-color);">
-                            <h4 style="font-size: 14px; margin-bottom: 12px; font-weight: 700;">💳 Payment Method Distribution</h4>
+                            <h4 style="font-size: 14px; margin-bottom: 12px; font-weight: 700;"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#credit-card"></use></svg> Payment Method Distribution</h4>
                             <div id="paymentMethodBars" class="category-analytics-list">
                                 <!-- Injected by JS -->
                             </div>
@@ -357,7 +357,7 @@
                     <div class="card analytics-card full-span-card">
                         <div class="analytics-card-header">
                             <div>
-                                <h3>💡 Smart Financial Health & Tips</h3>
+                                <h3><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#lightbulb"></use></svg> Smart Financial Health &amp; Tips</h3>
                                 <p style="color: var(--text-muted); font-size: 13px;">Automated intelligence based on your spending habits and savings rate.</p>
                             </div>
                             <span class="badge" id="financialScoreBadge" style="background: var(--primary-gradient-subtle); color: var(--primary-color); font-weight: 800;">
@@ -388,10 +388,10 @@
                     <label class="form-label">Transaction Type</label>
                     <div class="type-toggle">
                         <button type="button" class="type-btn" id="typeReceive" data-value="received">
-                            📥 + Income
+                            <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#arrow-down-left"></use></svg> + Income
                         </button>
                         <button type="button" class="type-btn active" id="typeSend" data-value="sent">
-                            📤 − Expense
+                            <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg> − Expense
                         </button>
                     </div>
                     <input type="hidden" id="paymentType" value="sent">
@@ -476,7 +476,7 @@
                 <div class="modal-actions">
                     <button type="button" class="btn btn-outline" id="cancelPayment">Cancel</button>
                     <button type="submit" class="btn btn-primary" id="submitPayment">
-                        <span id="submitIcon">&#128228;</span> <span id="submitLabel">Save Transaction</span>
+                        <span id="submitIcon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#save"></use></svg></span> <span id="submitLabel">Save Transaction</span>
                     </button>
                 </div>
             </form>
@@ -494,15 +494,15 @@
                 <div class="form-group">
                     <label class="form-label" for="budgetCategory">Category</label>
                     <select id="budgetCategory" required>
-                        <option value="Rent">Rent / Housing (🏠)</option>
-                        <option value="Food">Food & Dining (🍔)</option>
-                        <option value="Subscription">Subscriptions (📱)</option>
-                        <option value="Utilities">Utilities (💡)</option>
-                        <option value="Travel">Travel (✈️)</option>
-                        <option value="Shopping">Shopping (🛍️)</option>
-                        <option value="Entertainment">Entertainment (🍿)</option>
-                        <option value="Healthcare">Healthcare (💊)</option>
-                        <option value="General">General (📦)</option>
+                        <option value="Rent">Rent / Housing</option>
+                        <option value="Food">Food &amp; Dining</option>
+                        <option value="Subscription">Subscriptions</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="General">General</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -537,14 +537,14 @@
                     <div class="form-group">
                         <label class="form-label" for="goalIcon">Icon</label>
                         <select id="goalIcon">
-                            <option value="🛡️">🛡️ Shield / Safety</option>
-                            <option value="💻">💻 Tech / Gear</option>
-                            <option value="✈️">✈️ Vacation / Travel</option>
-                            <option value="🚗">🚗 Vehicle / Auto</option>
-                            <option value="🏠">🏠 House / Real Estate</option>
-                            <option value="📑">📑 Taxes / Provision</option>
-                            <option value="🎓">🎓 Education / Course</option>
-                            <option value="💎">💎 Investment / Wealth</option>
+                            <option value="shield">Shield / Safety</option>
+                            <option value="laptop">Tech / Gear</option>
+                            <option value="plane">Vacation / Travel</option>
+                            <option value="car">Vehicle / Auto</option>
+                            <option value="house">House / Real Estate</option>
+                            <option value="file-text">Taxes / Provision</option>
+                            <option value="graduation-cap">Education / Course</option>
+                            <option value="gem">Investment / Wealth</option>
                         </select>
                     </div>
                 </div>
@@ -599,10 +599,10 @@
                     <label class="form-label">Action</label>
                     <div class="type-toggle">
                         <button type="button" class="type-btn active" id="adjustDepositBtn" data-mode="deposit">
-                            ➕ Deposit Funds
+                            <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg> Deposit Funds
                         </button>
                         <button type="button" class="type-btn" id="adjustWithdrawBtn" data-mode="withdraw">
-                            ➖ Withdraw Funds
+                            <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#minus"></use></svg> Withdraw Funds
                         </button>
                     </div>
                     <input type="hidden" id="adjustMode" value="deposit">
@@ -680,13 +680,13 @@
     <div class="modal-overlay" id="statementModal" role="dialog" aria-modal="true">
         <div class="modal-box">
             <div class="modal-header">
-                <h2>📑 Financial Statement & Export Center</h2>
+                <h2><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#file-text"></use></svg> Financial Statement &amp; Export Center</h2>
                 <button class="modal-close" id="closeStatementModal">&#x2715;</button>
             </div>
             <div class="statement-preview-card" id="printableStatement">
                 <div class="statement-banner">
                     <div style="display:flex; align-items:center; gap:10px;">
-                        <span style="font-size:28px;">✨</span>
+                        <span style="font-size:28px;"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#sparkles"></use></svg></span>
                         <div>
                             <h3 style="margin:0; font-size:18px;">SmartTask Money Statement</h3>
                             <span id="statementGeneratedDate" style="font-size:12px; color:var(--text-muted);">Generated on ...</span>
@@ -720,13 +720,13 @@
 
             <div class="export-options-grid">
                 <button class="btn btn-outline" id="btnPrintStatement" style="justify-content:center;">
-                    🖨️ Print Statement
+                    <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#printer"></use></svg> Print Statement
                 </button>
                 <button class="btn btn-outline" id="btnDownloadCsv" style="justify-content:center;">
-                    📥 Download CSV Spreadsheet
+                    <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#file-spreadsheet"></use></svg> Download CSV Spreadsheet
                 </button>
                 <button class="btn btn-outline" id="btnDownloadJson" style="justify-content:center;">
-                    💾 Download JSON Backup
+                    <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#download"></use></svg> Download JSON Backup
                 </button>
             </div>
         </div>

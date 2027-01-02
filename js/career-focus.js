@@ -1792,7 +1792,7 @@ function renderCompanyGrid() {
     if (filtered.length === 0) {
         grid.innerHTML = `
             <div class="career-empty">
-                <div class="career-empty-icon" aria-hidden="true">🎯</div>
+                <div class="career-empty-icon" aria-hidden="true">${Utils.icon('target')}</div>
                 <h3>No focus companies found</h3>
                 <p>No companies match your current search or tag filters. Try clearing filters or paste a career URL above.</p>
                 <button class="btn btn-primary" onclick="window.clearCareerFilters()">Clear All Filters</button>
@@ -1834,7 +1834,7 @@ function renderCompanyCard(company) {
     // Tags rendering
     const tagsHtml = [];
     if (company.source === 'tracker-only' || company.isTracked) {
-        tagsHtml.push(`<span class="career-tag tag-tracker">📋 In Tracker</span>`);
+        tagsHtml.push(`<span class="career-tag tag-tracker">${Utils.icon('clipboard-list')} In Tracker</span>`);
     }
     if (isFaang) {
         tagsHtml.push(`<span class="career-tag tag-faang">FAANG</span>`);
@@ -1866,7 +1866,7 @@ function renderCompanyCard(company) {
                     ${Utils.escapeHtml(company.name.slice(0, 2).toUpperCase())}
                 </div>
                 <div class="career-card-tags">
-                    ${company.pinned ? '<span class="company-pin-badge">📌 Pinned</span>' : ''}
+                    ${company.pinned ? `<span class="company-pin-badge">${Utils.icon('pin')} Pinned</span>` : ''}
                     ${tagsHtml.join('')}
                 </div>
             </div>
@@ -1876,9 +1876,9 @@ function renderCompanyCard(company) {
             </h2>
 
             <div class="career-card-subtitle">
-                <span>🏷️ ${Utils.escapeHtml(company.type)}</span>
+                <span>${Utils.icon('tag')} ${Utils.escapeHtml(company.type)}</span>
                 <span>•</span>
-                <span>📍 ${Utils.escapeHtml(company.domain || 'Global')}</span>
+                <span>${Utils.icon('map-pin')} ${Utils.escapeHtml(company.domain || 'Global')}</span>
             </div>
 
             <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.45;">
@@ -1887,14 +1887,14 @@ function renderCompanyCard(company) {
 
             ${company.isTracked ? (company.applications || [company]).map(application => `
                 <div class="career-tracked-note">
-                    <strong>🎯 Role: ${Utils.escapeHtml(application.role || 'Not set')}</strong>
+                    <strong>${Utils.icon('target')} Role: ${Utils.escapeHtml(application.role || 'Not set')}</strong>
                     ${application.location ? `<span>Location: ${Utils.escapeHtml(application.location)}</span>` : ''}
-                    <span>📅 Applied: ${application.appliedDate ? Utils.escapeHtml(Utils.formatDate(application.appliedDate)) : 'Date not set'}</span>
+                    <span>${Utils.icon('calendar-days')} Applied: ${application.appliedDate ? Utils.escapeHtml(Utils.formatDate(application.appliedDate)) : 'Date not set'}</span>
                     ${application.status ? `<span>Stage: ${Utils.escapeHtml(application.status)}</span>` : ''}
                     ${application.id ? `
                         <button class="btn btn-outline btn-sm career-application-edit" type="button"
                             data-action="edit-application" data-application-id="${Utils.escapeHtml(application.id)}">
-                            ✏️ Edit role & date
+                            ${Utils.icon('pencil')} Edit role &amp; date
                         </button>
                     ` : ''}
                 </div>
@@ -1902,24 +1902,24 @@ function renderCompanyCard(company) {
 
             ${safeCareerUrl ? `
                 <div class="career-url-snippet" title="${Utils.escapeHtml(safeCareerUrl)}">
-                    <span>🌐 ${Utils.escapeHtml(safeCareerUrl)}</span>
+                    <span>${Utils.icon('globe')} ${Utils.escapeHtml(safeCareerUrl)}</span>
                 </div>
             ` : ''}
 
             <div class="career-card-actions">
                 ${safeCareerUrl ? `
                     <a href="${Utils.escapeHtml(safeCareerUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-visit-career" id="visit_${Utils.escapeHtml(company.name.replace(/\s+/g, '_'))}">
-                        🌐 Visit Career Page ↗
+                        ${Utils.icon('globe')} Visit Career Page ↗
                     </a>
                 ` : `
                     <button class="btn btn-outline" type="button" data-action="add-url" data-company="${Utils.escapeHtml(company.name)}">
-                        🔗 Add Career URL
+                        ${Utils.icon('link')} Add Career URL
                     </button>
                 `}
 
                 ${safeJobUrl ? `
                     <a href="${Utils.escapeHtml(safeJobUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" title="View specific job posting">
-                        💼 Job Posting ↗
+                        ${Utils.icon('briefcase-business')} Job Posting ↗
                     </a>
                 ` : ''}
 

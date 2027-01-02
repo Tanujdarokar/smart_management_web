@@ -8,6 +8,7 @@ const Storage = {
     KEYS: {
         USERS: 'smarttask_users',
         CURRENT_USER: 'smarttask_current_user',
+        SESSION: 'stm_session',
         TASKS: 'smarttask_tasks',
         SETTINGS: 'smarttask_settings',
         NOTIFICATIONS: 'smarttask_notifications',
@@ -91,6 +92,7 @@ const Storage = {
 
     logout() {
         this.remove(this.KEYS.CURRENT_USER);
+        this.remove(this.KEYS.SESSION);
     },
 
     // Task Methods
@@ -351,12 +353,12 @@ const Storage = {
 
         if (!userBudgets && userId === 'guest') {
             userBudgets = [
-                { id: '_b1', category: 'Rent', monthlyLimit: 1400, icon: '🏠' },
-                { id: '_b2', category: 'Food', monthlyLimit: 500, icon: '🍔' },
-                { id: '_b3', category: 'Subscription', monthlyLimit: 150, icon: '📱' },
-                { id: '_b4', category: 'Utilities', monthlyLimit: 200, icon: '💡' },
-                { id: '_b5', category: 'Travel', monthlyLimit: 250, icon: '✈️' },
-                { id: '_b6', category: 'General', monthlyLimit: 300, icon: '🛍️' }
+                { id: '_b1', category: 'Rent', monthlyLimit: 1400, icon: 'house' },
+                { id: '_b2', category: 'Food', monthlyLimit: 500, icon: 'utensils' },
+                { id: '_b3', category: 'Subscription', monthlyLimit: 150, icon: 'smartphone' },
+                { id: '_b4', category: 'Utilities', monthlyLimit: 200, icon: 'lightbulb' },
+                { id: '_b5', category: 'Travel', monthlyLimit: 250, icon: 'plane' },
+                { id: '_b6', category: 'General', monthlyLimit: 300, icon: 'shopping-bag' }
             ];
             allBudgets[userId] = userBudgets;
             this.set(this.KEYS.BUDGETS, allBudgets);
@@ -408,7 +410,7 @@ const Storage = {
                     currentAmount: 3450,
                     targetDate: targetDateStr,
                     category: 'Safety',
-                    icon: '🛡️',
+                    icon: 'shield',
                     note: '6 months emergency buffer'
                 },
                 {
@@ -418,7 +420,7 @@ const Storage = {
                     currentAmount: 1850,
                     targetDate: targetDateStr,
                     category: 'Tech',
-                    icon: '💻',
+                    icon: 'laptop',
                     note: 'Upgrade development workstation'
                 },
                 {
@@ -428,7 +430,7 @@ const Storage = {
                     currentAmount: 1500,
                     targetDate: targetDateStr,
                     category: 'Taxes',
-                    icon: '📑',
+                    icon: 'receipt',
                     note: 'Set aside for Q4 estimated tax'
                 }
             ];
@@ -494,7 +496,7 @@ const Storage = {
                     frequency: 'Monthly',
                     category: 'Subscription',
                     nextDueDate: in3Days,
-                    icon: '☁️',
+                    icon: 'cloud',
                     autoLog: true
                 },
                 {
@@ -504,7 +506,7 @@ const Storage = {
                     frequency: 'Monthly',
                     category: 'Subscription',
                     nextDueDate: in10Days,
-                    icon: '🎨',
+                    icon: 'palette',
                     autoLog: true
                 },
                 {
@@ -514,7 +516,7 @@ const Storage = {
                     frequency: 'Monthly',
                     category: 'Utilities',
                     nextDueDate: in18Days,
-                    icon: '🌐',
+                    icon: 'globe',
                     autoLog: false
                 }
             ];

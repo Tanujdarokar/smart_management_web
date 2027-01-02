@@ -144,15 +144,15 @@ function filterByTimeframe(dateStr) {
 function getTimeframeLabel() {
     if (activeTimeframe === 'this-month') {
         const monthName = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' });
-        return `📅 Showing: <strong>This Month (${monthName})</strong>`;
+        return `${Utils.icon('calendar-days')} Showing: <strong>This Month (${monthName})</strong>`;
     } else if (activeTimeframe === 'last-month') {
         const lastMonth = new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1);
         const monthName = lastMonth.toLocaleString('en-US', { month: 'long', year: 'numeric' });
-        return `📅 Showing: <strong>Last Month (${monthName})</strong>`;
+        return `${Utils.icon('calendar-days')} Showing: <strong>Last Month (${monthName})</strong>`;
     } else if (activeTimeframe === 'this-year') {
-        return `📅 Showing: <strong>This Year (${new Date().getFullYear()})</strong>`;
+        return `${Utils.icon('calendar-days')} Showing: <strong>This Year (${new Date().getFullYear()})</strong>`;
     }
-    return `📅 Showing: <strong>All Time Overview</strong>`;
+    return `${Utils.icon('calendar-days')} Showing: <strong>All Time Overview</strong>`;
 }
 
 // ─── Hero Summary Stats ────────────────────────────────────────────────────
@@ -282,7 +282,7 @@ function renderTransactions() {
         tr.innerHTML = `
             <td>
                 <span class="type-badge ${p.type}">
-                    ${p.type === 'sent' ? '📤' : '📥'} ${p.type === 'sent' ? 'Expense' : 'Income'}
+                    ${Utils.icon(p.type === 'sent' ? 'arrow-up-right' : 'arrow-down-left')} ${p.type === 'sent' ? 'Expense' : 'Income'}
                 </span>
             </td>
             <td style="font-weight:700;">${Utils.escapeHtml(p.party)}</td>
@@ -307,7 +307,7 @@ function renderTransactions() {
             <td>
                 ${linkedTaskTitle ? `
                     <span class="task-tag-pill" title="Linked to task: ${Utils.escapeHtml(linkedTaskTitle)}">
-                        📋 ${Utils.escapeHtml(linkedTaskTitle)}
+                        ${Utils.icon('clipboard-list')} ${Utils.escapeHtml(linkedTaskTitle)}
                     </span>
                 ` : `<span style="color:var(--text-subtle); font-size:12px;">—</span>`}
             </td>
@@ -323,9 +323,9 @@ function renderTransactions() {
             </td>
             <td>
                 <div class="tbl-actions">
-                    <button class="tbl-btn edit-btn" data-id="${p.id}" title="Edit Transaction">✏️</button>
-                    <button class="tbl-btn duplicate-btn" data-id="${p.id}" title="Duplicate Transaction">📋</button>
-                    <button class="tbl-btn delete tbl-delete" data-id="${p.id}" title="Delete Transaction">🗑️</button>
+                    <button class="tbl-btn edit-btn" data-id="${p.id}" title="Edit Transaction" aria-label="Edit transaction">${Utils.icon('pencil')}</button>
+                    <button class="tbl-btn duplicate-btn" data-id="${p.id}" title="Duplicate Transaction" aria-label="Duplicate transaction">${Utils.icon('clipboard-list')}</button>
+                    <button class="tbl-btn delete tbl-delete" data-id="${p.id}" title="Delete Transaction" aria-label="Delete transaction">${Utils.icon('trash-2')}</button>
                 </div>
             </td>
         `;
@@ -342,28 +342,32 @@ function renderTransactions() {
     });
 }
 
-function getCategoryIcon(cat = '') {
+function getCategoryIconName(cat = '') {
     const icons = {
-        salary: '💼',
-        freelance: '💻',
-        invoice: '📑',
-        rent: '🏠',
-        food: '🍔',
-        subscription: '📱',
-        utilities: '💡',
-        travel: '✈️',
-        shopping: '🛍️',
-        entertainment: '🍿',
-        healthcare: '💊',
-        general: '📦'
+        salary: 'briefcase',
+        freelance: 'laptop',
+        invoice: 'receipt',
+        rent: 'house',
+        food: 'utensils',
+        subscription: 'smartphone',
+        utilities: 'lightbulb',
+        travel: 'plane',
+        shopping: 'shopping-bag',
+        entertainment: 'popcorn',
+        healthcare: 'pill',
+        general: 'package'
     };
-    return icons[cat.toLowerCase()] || '🏷️';
+    return icons[String(cat).toLowerCase()] || 'tag';
+}
+
+function getCategoryIcon(cat = '') {
+    return Utils.icon(getCategoryIconName(cat));
 }
 
 function getStatusIcon(status = 'completed') {
-    if (status === 'completed') return '🟢';
-    if (status === 'pending') return '🟡';
-    return '🔴';
+    if (status === 'completed') return Utils.icon('circle-check');
+    if (status === 'pending') return Utils.icon('triangle-alert');
+    return Utils.icon('circle-x');
 }
 
 function capitalize(str) {
@@ -401,7 +405,7 @@ function renderBudgets() {
     document.getElementById('overallSpentVal').textContent = formatMoney(totalSpentThisMonth);
     document.getElementById('overallLimitVal').textContent = `of ${formatMoney(totalBudgetLimit)} allocated`;
     document.getElementById('overallRemainingText').textContent = totalSpentThisMonth > totalBudgetLimit
-        ? `⚠️ Over Budget by ${formatMoney(totalSpentThisMonth - totalBudgetLimit)}`
+        ? `Over budget by ${formatMoney(totalSpentThisMonth - totalBudgetLimit)}`
         : `Remaining: ${formatMoney(overallRemaining)}`;
     document.getElementById('overallPercentText').textContent = `${overallPercent}% utilized`;
 
@@ -412,15 +416,15 @@ function renderBudgets() {
     if (overallPercent >= 100) {
         overallBar.className = 'budget-bar-large danger';
         statusPill.className = 'budget-pill danger';
-        statusPill.textContent = '🔴 Budget Exceeded';
+        statusPill.innerHTML = `${Utils.icon('circle-x')} Budget Exceeded`;
     } else if (overallPercent >= 80) {
         overallBar.className = 'budget-bar-large warning';
         statusPill.className = 'budget-pill warning';
-        statusPill.textContent = '🟡 Approaching Limit';
+        statusPill.innerHTML = `${Utils.icon('triangle-alert')} Approaching Limit`;
     } else {
         overallBar.className = 'budget-bar-large';
         statusPill.className = 'budget-pill';
-        statusPill.textContent = '🟢 On Track';
+        statusPill.innerHTML = `${Utils.icon('circle-check')} On Track`;
     }
 
     // Render Category Budgets Grid
@@ -459,7 +463,7 @@ function renderBudgets() {
         card.innerHTML = `
             <div class="budget-card-header">
                 <div class="budget-cat-name">
-                    <span>${b.icon || getCategoryIcon(b.category)}</span>
+                    <span>${Utils.iconFor(b.icon || getCategoryIconName(b.category), 'package')}</span>
                     <span>${Utils.escapeHtml(b.category)}</span>
                 </div>
                 ${statusBadge}
@@ -476,8 +480,8 @@ function renderBudgets() {
             <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--text-muted); border-top:1px solid var(--border-color); padding-top:10px;">
                 <span>${remaining >= 0 ? `Left: <strong style="color:var(--success);">${formatMoney(remaining)}</strong>` : `<strong style="color:var(--overdue);">Exceeded ${formatMoney(Math.abs(remaining))}</strong>`}</span>
                 <div style="display:flex; gap:6px;">
-                    <button class="tbl-btn edit-budget-btn" data-cat="${b.category}" data-limit="${b.monthlyLimit}" title="Edit Budget">✏️</button>
-                    <button class="tbl-btn delete delete-budget-btn" data-cat="${b.category}" title="Remove Budget">🗑️</button>
+                    <button class="tbl-btn edit-budget-btn" data-cat="${b.category}" data-limit="${b.monthlyLimit}" title="Edit Budget" aria-label="Edit ${Utils.escapeHtml(b.category)} budget">${Utils.icon('pencil')}</button>
+                    <button class="tbl-btn delete delete-budget-btn" data-cat="${b.category}" title="Remove Budget" aria-label="Remove ${Utils.escapeHtml(b.category)} budget">${Utils.icon('trash-2')}</button>
                 </div>
             </div>
         `;
@@ -502,10 +506,10 @@ function renderSavingsGoals() {
         clearBatchedList(grid);
         grid.innerHTML = `
             <div class="empty-state" style="grid-column: 1 / -1; padding: 40px; text-align:center;">
-                <div style="font-size:44px; margin-bottom:12px;">🎯</div>
+                <div class="empty-state-icon">${Utils.icon('target')}</div>
                 <h3 style="margin-bottom:6px;">No Savings Goals Set Yet</h3>
                 <p style="color:var(--text-muted); margin-bottom:16px;">Create a savings target to build emergency buffers or save for milestones.</p>
-                <button class="btn btn-primary btn-sm" id="btnEmptyAddGoal">✨ Create Your First Goal</button>
+                <button class="btn btn-primary btn-sm" id="btnEmptyAddGoal">${Utils.icon('sparkles')} Create Your First Goal</button>
             </div>
         `;
         document.getElementById('btnEmptyAddGoal')?.addEventListener('click', openAddGoalModal);
@@ -524,15 +528,15 @@ function renderSavingsGoals() {
         card.innerHTML = `
             <div class="goal-card-top">
                 <div class="goal-title-wrap">
-                    <div class="goal-icon-badge">${g.icon || '🎯'}</div>
+                    <div class="goal-icon-badge">${Utils.iconFor(g.icon, 'target')}</div>
                     <div>
                         <div class="goal-name">${Utils.escapeHtml(g.name)}</div>
                         <div class="goal-target-sub">${Utils.escapeHtml(g.category || 'Savings')} • ${g.targetDate ? `Target: ${Utils.formatDate(g.targetDate)}` : 'Ongoing'}</div>
                     </div>
                 </div>
                 <div class="tbl-actions">
-                    <button class="tbl-btn edit-goal-btn" data-id="${g.id}" title="Edit Goal">✏️</button>
-                    <button class="tbl-btn delete delete-goal-btn" data-id="${g.id}" title="Delete Goal">🗑️</button>
+                    <button class="tbl-btn edit-goal-btn" data-id="${g.id}" title="Edit Goal">${Utils.icon('pencil')}</button>
+                    <button class="tbl-btn delete delete-goal-btn" data-id="${g.id}" title="Delete Goal">${Utils.icon('trash-2')}</button>
                 </div>
             </div>
 
@@ -546,7 +550,7 @@ function renderSavingsGoals() {
                 </div>
                 <div class="goal-meta-row">
                     <span>${percent}% achieved</span>
-                    <span>${isCompleted ? '🎉 Goal Reached!' : `Remaining: ${formatMoney(remaining)}`}</span>
+                    <span>${isCompleted ? `${Utils.icon('circle-check')} Goal Reached!` : `Remaining: ${formatMoney(remaining)}`}</span>
                 </div>
             </div>
 
@@ -554,10 +558,10 @@ function renderSavingsGoals() {
 
             <div class="goal-actions-row">
                 <button class="goal-btn-deposit" data-id="${g.id}" data-name="${Utils.escapeHtml(g.name)}">
-                    ➕ Deposit
+                    ${Utils.icon('plus')} Deposit
                 </button>
                 <button class="goal-btn-withdraw" data-id="${g.id}" data-name="${Utils.escapeHtml(g.name)}">
-                    ➖ Withdraw
+                    ${Utils.icon('minus')} Withdraw
                 </button>
             </div>
         `;
@@ -636,7 +640,7 @@ function renderRecurringBills() {
         tr.innerHTML = `
             <td>
                 <div style="display:flex; align-items:center; gap:8px; font-weight:700;">
-                    <span>${b.icon || '🔄'}</span>
+                    <span>${Utils.iconFor(b.icon, 'repeat')}</span>
                     <span>${Utils.escapeHtml(b.name)}</span>
                 </div>
             </td>
@@ -647,13 +651,13 @@ function renderRecurringBills() {
             <td>${urgencyPill}</td>
             <td>
                 <button class="btn-pay-now" data-id="${b.id}" title="Record payment and advance due date">
-                    ⚡ Record Paid
+                    ${Utils.icon('zap')} Record Paid
                 </button>
             </td>
             <td>
                 <div class="tbl-actions">
-                    <button class="tbl-btn edit-rec-btn" data-id="${b.id}" title="Edit">✏️</button>
-                    <button class="tbl-btn delete delete-rec-btn" data-id="${b.id}" title="Delete">🗑️</button>
+                    <button class="tbl-btn edit-rec-btn" data-id="${b.id}" title="Edit">${Utils.icon('pencil')}</button>
+                    <button class="tbl-btn delete delete-rec-btn" data-id="${b.id}" title="Delete">${Utils.icon('trash-2')}</button>
                 </div>
             </td>
         `;
@@ -769,8 +773,8 @@ function renderAnalytics() {
             <div class="cf-bar-expense" style="width: ${expensePercent}%;" title="Expenses ${expensePercent}%"></div>
         </div>
         <div class="cashflow-ratio-legend">
-            <span style="color:var(--success);">📥 Income: ${formatMoney(totalIncome)} (${incomePercent}%)</span>
-            <span style="color:var(--overdue);">📤 Expenses: ${formatMoney(totalExpense)} (${expensePercent}%)</span>
+            <span style="color:var(--success);">${Utils.icon('arrow-down-left')} Income: ${formatMoney(totalIncome)} (${incomePercent}%)</span>
+            <span style="color:var(--overdue);">${Utils.icon('arrow-up-right')} Expenses: ${formatMoney(totalExpense)} (${expensePercent}%)</span>
         </div>
     `;
 
@@ -778,15 +782,15 @@ function renderAnalytics() {
     if (totalIncome > totalExpense * 1.3) {
         healthBadge.style.background = 'var(--success-bg)';
         healthBadge.style.color = 'var(--success)';
-        healthBadge.textContent = '🌟 Strong Cashflow';
+        healthBadge.innerHTML = `${Utils.icon('star')} Strong Cashflow`;
     } else if (totalIncome >= totalExpense) {
         healthBadge.style.background = 'var(--pending-bg)';
         healthBadge.style.color = 'var(--pending)';
-        healthBadge.textContent = '⚖️ Balanced';
+        healthBadge.innerHTML = `${Utils.icon('scale')} Balanced`;
     } else {
         healthBadge.style.background = 'var(--overdue-bg)';
         healthBadge.style.color = 'var(--overdue)';
-        healthBadge.textContent = '⚠️ Cashflow Deficit';
+        healthBadge.innerHTML = `${Utils.icon('triangle-alert')} Cashflow Deficit`;
     }
 
     // 3. Payment Methods
@@ -806,7 +810,7 @@ function renderAnalytics() {
         row.className = 'cat-analytics-row';
         row.innerHTML = `
             <div class="cat-analytics-info">
-                <span>💳 ${Utils.escapeHtml(method)}</span>
+                <span>${Utils.icon('credit-card')} ${Utils.escapeHtml(method)}</span>
                 <span><strong>${formatMoney(amt)}</strong> <span style="color:var(--text-muted);">(${percent}%)</span></span>
             </div>
             <div class="cat-analytics-track">
@@ -828,21 +832,21 @@ function renderAnalytics() {
     const tipsGrid = document.getElementById('financialTipsGrid');
     tipsGrid.innerHTML = `
         <div class="tip-card">
-            <div class="tip-icon">🛡️</div>
+            <div class="tip-icon">${Utils.icon('shield')}</div>
             <div>
                 <div class="tip-title">Emergency Fund Readiness</div>
                 <div class="tip-desc">Aim to keep 3 to 6 months of fixed recurring expenses saved in your liquid goals buffer.</div>
             </div>
         </div>
         <div class="tip-card">
-            <div class="tip-icon">📊</div>
+            <div class="tip-icon">${Utils.icon('chart-no-axes-column-increasing')}</div>
             <div>
                 <div class="tip-title">Category Limits Discipline</div>
                 <div class="tip-desc">Keep dining and discretionary subscriptions under 20% of your total net monthly income.</div>
             </div>
         </div>
         <div class="tip-card">
-            <div class="tip-icon">🚀</div>
+            <div class="tip-icon">${Utils.icon('rocket')}</div>
             <div>
                 <div class="tip-title">Smart Invoice Collection</div>
                 <div class="tip-desc">Follow up on pending client milestone invoices promptly to maintain steady cash velocity.</div>
@@ -914,15 +918,15 @@ function updateTransactionModalLabels(type, isEdit = false) {
 
     if (isEdit) {
         title.textContent = 'Edit Transaction';
-        submitIcon.textContent = '💾';
+        submitIcon.innerHTML = Utils.icon('save');
         submitLabel.textContent = 'Save Changes';
     } else if (type === 'sent') {
         title.textContent = 'Record Expense';
-        submitIcon.textContent = '📤';
+        submitIcon.innerHTML = Utils.icon('arrow-up-right');
         submitLabel.textContent = 'Record Expense';
     } else {
         title.textContent = 'Record Income';
-        submitIcon.textContent = '📥';
+        submitIcon.innerHTML = Utils.icon('arrow-down-left');
         submitLabel.textContent = 'Record Income';
     }
 }
@@ -936,7 +940,7 @@ function populateTaskSelect(selectedTaskId = '') {
     tasks.forEach(t => {
         const opt = document.createElement('option');
         opt.value = t.id;
-        opt.textContent = `📋 ${t.title} (${t.status})`;
+        opt.textContent = `${t.title} (${t.status})`;
         if (t.id === selectedTaskId) opt.selected = true;
         select.appendChild(opt);
     });
@@ -1038,7 +1042,7 @@ function handleBudgetSubmit(e) {
     Storage.setBudget(userId, {
         category,
         monthlyLimit: limit,
-        icon: getCategoryIcon(category)
+        icon: getCategoryIconName(category)
     });
 
     document.getElementById('budgetModal').classList.remove('open');
@@ -1065,7 +1069,7 @@ function openEditGoalModal(goalId) {
     const modal = document.getElementById('goalModal');
     document.getElementById('editGoalId').value = goal.id;
     document.getElementById('goalName').value = goal.name;
-    document.getElementById('goalIcon').value = goal.icon || '🛡️';
+    document.getElementById('goalIcon').value = Utils.iconNameFor(goal.icon, 'shield');
     document.getElementById('goalTargetAmount').value = goal.targetAmount;
     document.getElementById('goalCurrentAmount').value = goal.currentAmount || 0;
     document.getElementById('goalTargetDate').value = goal.targetDate || '';
@@ -1222,7 +1226,7 @@ function handleRecurringSubmit(e) {
         frequency: document.getElementById('recFrequency').value,
         category: document.getElementById('recCategory').value,
         nextDueDate,
-        icon: getCategoryIcon(document.getElementById('recCategory').value)
+        icon: getCategoryIconName(document.getElementById('recCategory').value)
     };
 
     Storage.upsertRecurringBill(userId, bill);

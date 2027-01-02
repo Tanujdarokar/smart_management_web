@@ -28,12 +28,12 @@
             <div style="max-width: 840px; width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); display: grid; gap: 32px;">
                 <!-- Profile Section -->
                 <section class="card">
-                    <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 24px;">👤 Profile Details</h2>
+                    <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 24px;"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#user-round"></use></svg> Profile Details</h2>
                     <form id="profileForm">
                         <div class="profile-avatar-row" style="display: flex; align-items: center; gap: 24px; margin-bottom: 28px;">
                             <div class="avatar" id="settingsAvatar" style="width: 72px; height: 72px; font-size: 28px; border-radius: 20px;">JD</div>
                             <div>
-                                <button type="button" class="btn btn-outline btn-sm">📷 Change Profile Photo</button>
+                                <button type="button" class="btn btn-outline btn-sm"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#upload"></use></svg> Change Profile Photo</button>
                                 <p style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">JPG, PNG or GIF. Maximum filesize 800 KB</p>
                             </div>
                         </div>
@@ -45,32 +45,32 @@
                             <label for="settingsEmail">Email Address</label>
                             <input type="email" id="settingsEmail" class="form-control" readonly style="opacity: 0.8; cursor: not-allowed;">
                         </div>
-                        <button type="submit" class="btn btn-primary" style="margin-top: 8px;">💾 Save Profile Changes</button>
+                        <button type="submit" class="btn btn-primary" style="margin-top: 8px;"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#save"></use></svg> Save Profile Changes</button>
                     </form>
                 </section>
 
                 <!-- Appearance Section -->
                 <section class="card">
-                    <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 24px;">🎨 Appearance & Theme</h2>
+                    <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 24px;"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#palette"></use></svg> Appearance &amp; Theme</h2>
                     <div class="theme-options">
                         <div class="theme-option" data-theme="light">
                             <div class="theme-preview light"></div>
-                            <p style="font-weight: 700; font-size: 14px;">☀️ Light Theme</p>
+                            <p style="font-weight: 700; font-size: 14px;"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#sun"></use></svg> Light Theme</p>
                         </div>
                         <div class="theme-option" data-theme="dark">
                             <div class="theme-preview dark"></div>
-                            <p style="font-weight: 700; font-size: 14px;">🌙 Dark Theme</p>
+                            <p style="font-weight: 700; font-size: 14px;"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg> Dark Theme</p>
                         </div>
                         <div class="theme-option" data-theme="system">
                             <div class="theme-preview system"></div>
-                            <p style="font-weight: 700; font-size: 14px;">💻 System Mode</p>
+                            <p style="font-weight: 700; font-size: 14px;"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#monitor"></use></svg> System Mode</p>
                         </div>
                     </div>
                 </section>
 
                 <!-- Financial & Currency Preferences -->
                 <section class="card">
-                    <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 24px;">💰 Financial & Currency Preferences</h2>
+                    <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 24px;"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#wallet"></use></svg> Financial &amp; Currency Preferences</h2>
                     <form id="financeSettingsForm">
                         <div class="form-group">
                             <label for="settingsCurrency">Default Display Currency</label>
@@ -89,7 +89,7 @@
                             <input type="number" id="settingsBudgetAlert" class="form-control" min="50" max="100" step="5" value="80">
                             <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">Receive warning indicators when category spend crosses this percentage of limit.</p>
                         </div>
-                        <button type="submit" class="btn btn-primary" style="margin-top: 8px;">💾 Save Finance Preferences</button>
+                        <button type="submit" class="btn btn-primary" style="margin-top: 8px;"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#save"></use></svg> Save Finance Preferences</button>
                     </form>
                 </section>
 
@@ -97,7 +97,7 @@
                 <section class="card feedback-card" id="feedbackSection">
                     <div class="feedback-card-header" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px;">
                         <div>
-                            <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 6px;">💡 Feature Request & Feedback</h2>
+                            <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 6px;"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#lightbulb"></use></svg> Feature Request &amp; Feedback</h2>
                             <p style="color: var(--text-muted); font-size: 13.5px; margin: 0;">Have an idea or need an enhancement? Help us make SmartTask even better!</p>
                         </div>
                         <span class="feedback-badge-pill">Community Driven</span>
@@ -109,16 +109,16 @@
                             <label>Feedback Category</label>
                             <div class="feedback-types">
                                 <button type="button" class="feedback-type-btn active" data-type="Feature Request">
-                                    <span>✨</span> Feature Request
+                                    <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#sparkles"></use></svg> Feature Request
                                 </button>
                                 <button type="button" class="feedback-type-btn" data-type="Bug Report">
-                                    <span>🐞</span> Bug Report
+                                    <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#bug"></use></svg> Bug Report
                                 </button>
                                 <button type="button" class="feedback-type-btn" data-type="Improvement">
-                                    <span>🚀</span> Improvement
+                                    <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#rocket"></use></svg> Improvement
                                 </button>
                                 <button type="button" class="feedback-type-btn" data-type="General">
-                                    <span>💬</span> General Note
+                                    <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#message-circle"></use></svg> General Note
                                 </button>
                             </div>
                             <input type="hidden" id="feedbackType" value="Feature Request">
@@ -129,19 +129,19 @@
                             <label>How is your experience with SmartTask?</label>
                             <div class="feedback-ratings">
                                 <button type="button" class="rating-btn active" data-rating="Love it">
-                                    <span class="rating-emoji">😍</span>
+                                    <span class="rating-emoji"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#thumbs-up"></use></svg></span>
                                     <span class="rating-label">Love it</span>
                                 </button>
                                 <button type="button" class="rating-btn" data-rating="Good">
-                                    <span class="rating-emoji">😊</span>
+                                    <span class="rating-emoji"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#smile"></use></svg></span>
                                     <span class="rating-label">Good</span>
                                 </button>
                                 <button type="button" class="rating-btn" data-rating="Neutral">
-                                    <span class="rating-emoji">😐</span>
+                                    <span class="rating-emoji"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#meh"></use></svg></span>
                                     <span class="rating-label">Neutral</span>
                                 </button>
                                 <button type="button" class="rating-btn" data-rating="Needs Work">
-                                    <span class="rating-emoji">😕</span>
+                                    <span class="rating-emoji"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#frown"></use></svg></span>
                                     <span class="rating-label">Needs Work</span>
                                 </button>
                             </div>
@@ -156,13 +156,13 @@
                             <div class="form-group">
                                 <label for="feedbackModule">Related Area</label>
                                 <select id="feedbackModule" class="form-control">
-                                    <option value="General App">🌐 General App</option>
-                                    <option value="Dashboard">📊 Dashboard & Analytics</option>
-                                    <option value="Tasks">📋 Tasks Management</option>
-                                    <option value="Calendar">📅 Calendar Schedule</option>
-                                    <option value="Payments">💳 Payments & Financials</option>
-                                    <option value="Import / Export">📥 File Import / Excel</option>
-                                    <option value="Mobile & UI">📱 Mobile & UI Design</option>
+                                    <option value="General App">General App</option>
+                                    <option value="Dashboard">Dashboard &amp; Analytics</option>
+                                    <option value="Tasks">Tasks Management</option>
+                                    <option value="Calendar">Calendar Schedule</option>
+                                    <option value="Payments">Payments &amp; Financials</option>
+                                    <option value="Import / Export">File Import / Excel</option>
+                                    <option value="Mobile & UI">Mobile &amp; UI Design</option>
                                 </select>
                             </div>
                         </div>
@@ -174,7 +174,7 @@
 
                         <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
                             <button type="submit" class="btn btn-primary" id="submitFeedbackBtn">
-                                <span>🚀</span> Submit Feedback
+                                <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#rocket"></use></svg> Submit Feedback
                             </button>
                         </div>
                     </form>
@@ -182,7 +182,7 @@
                     <!-- Feedback Submissions List -->
                     <div id="feedbackHistorySection" style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border-color); display: none;">
                         <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 14px; color: var(--text-main); display: flex; align-items: center; gap: 8px;">
-                            <span>📬</span> Your Submitted Feedback & Requests
+                            <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg> Your Submitted Feedback &amp; Requests
                         </h3>
                         <div id="feedbackHistoryList" class="feedback-history-list">
                             <!-- Injected by JS -->
@@ -192,12 +192,12 @@
 
                 <!-- Account Section -->
                 <section class="card" style="border-color: rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.02);">
-                    <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 12px; color: var(--overdue);">⚠️ Danger Zone</h2>
+                    <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 12px; color: var(--overdue);"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#triangle-alert"></use></svg> Danger Zone</h2>
                     <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px; line-height: 1.5;">
                         Deleting your account will permanently remove all tasks, preferences, and stored data. This action cannot be undone.
                     </p>
                     <button class="btn btn-outline" style="color: var(--overdue); border-color: var(--overdue);" id="deleteAccountBtn">
-                        🗑️ Delete Account & Data
+                        <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#trash-2"></use></svg> Delete Account &amp; Data
                     </button>
                 </section>
             </div>

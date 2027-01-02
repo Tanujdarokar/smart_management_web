@@ -26,10 +26,10 @@
                 </div>
                 <div class="header-actions">
                     <button class="btn btn-outline" id="headerImportTabBtn">
-                        <span>📥</span> Import Spreadsheet / File
+                        <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#download"></use></svg> Import Spreadsheet / File
                     </button>
                     <button class="btn btn-primary" id="addNewTask">
-                        <span>✨</span> Create Task
+                        <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#sparkles"></use></svg> Create Task
                     </button>
                 </div>
             </header>
@@ -37,14 +37,14 @@
             <!-- Segmented Hub Tabs -->
             <nav class="segmented-tabs" aria-label="Tasks and import views">
                 <button class="segmented-tab active" data-tab="taskListTab" id="tabBtnTasks">
-                    <span>📋 My Tasks</span>
+                    <span><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#clipboard-list"></use></svg> My Tasks</span>
                     <span class="tab-badge" id="myTasksCountBadge">0</span>
                 </button>
                 <button class="segmented-tab" data-tab="taskImportTab" id="tabBtnImport">
-                    <span>📥 Batch Import (Excel/CSV/TXT)</span>
+                    <span><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#download"></use></svg> Batch Import (Excel/CSV/TXT)</span>
                 </button>
                 <button class="segmented-tab" data-tab="taskImportedTab" id="tabBtnImported">
-                    <span>📦 Imported History</span>
+                    <span><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#package"></use></svg> Imported History</span>
                     <span class="tab-badge" id="importedHistoryBadge">0</span>
                 </button>
             </nav>
@@ -53,7 +53,7 @@
             <section id="taskListTab" class="tab-view active" aria-label="My tasks list">
                 <div class="hub-tip-banner">
                     <div>
-                        <strong>💡 How to use:</strong> Organize tasks by priority and due date. Need to bring in many items at once? Switch to <strong>Batch Import</strong> to drag &amp; drop your <code>.xlsx</code>, <code>.csv</code>, or <code>.txt</code> files.
+                        <strong><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#lightbulb"></use></svg> How to use:</strong> Organize tasks by priority and due date. Need to bring in many items at once? Switch to <strong>Batch Import</strong> to drag &amp; drop your <code>.xlsx</code>, <code>.csv</code>, or <code>.txt</code> files.
                     </div>
                 </div>
 
@@ -62,12 +62,12 @@
                     <div class="filters-grid">
                         <div class="filter-group">
                             <label for="taskSearch" class="visually-hidden">Search tasks</label>
-                            <input type="text" id="taskSearch" placeholder="🔍 Search tasks by title or description..." class="form-control">
+                            <input type="text" id="taskSearch" placeholder="Search tasks by title or description..." class="form-control">
                         </div>
                         <div class="filter-group">
                             <label for="statusFilter" class="visually-hidden">Filter by status</label>
                             <select id="statusFilter" class="form-control">
-                                <option value="all">⚡ All Statuses</option>
+                                <option value="all">All Statuses</option>
                                 <option value="Pending">Pending</option>
                                 <option value="In Progress">In Progress</option>
                                 <option value="Completed">Completed</option>
@@ -77,7 +77,7 @@
                         <div class="filter-group">
                             <label for="priorityFilter" class="visually-hidden">Filter by priority</label>
                             <select id="priorityFilter" class="form-control">
-                                <option value="all">🎯 All Priorities</option>
+                                <option value="all">All Priorities</option>
                                 <option value="Low">Low</option>
                                 <option value="Medium">Medium</option>
                                 <option value="High">High</option>
@@ -87,9 +87,9 @@
                         <div class="filter-group">
                             <label for="sortBy" class="visually-hidden">Sort tasks</label>
                             <select id="sortBy" class="form-control">
-                                <option value="newest">📅 Newest First</option>
-                                <option value="dueDate">⏳ Due Date</option>
-                                <option value="priority">🔥 Priority Level</option>
+                                <option value="newest">Newest First</option>
+                                <option value="dueDate">Due Date</option>
+                                <option value="priority">Priority Level</option>
                             </select>
                         </div>
                     </div>
@@ -119,21 +119,21 @@
                     </div>
                     <div id="overdueTasksContainer" style="display: none; margin-bottom: 32px;">
                         <h2 style="font-size: 18px; font-weight: 800; color: var(--overdue); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
-                            ⚠️ Overdue Tasks
+                            <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#triangle-alert"></use></svg> Overdue Tasks
                         </h2>
                         <div id="overdueTaskList" class="task-grid"></div>
                     </div>
 
                     <div id="todayTasksContainer" style="display: none; margin-bottom: 32px;">
                         <h2 style="font-size: 18px; font-weight: 800; color: var(--primary-color); margin-bottom: 16px;">
-                            📅 Today's Focus
+                            <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#calendar-days"></use></svg> Today's Focus
                         </h2>
                         <div id="todayTaskList" class="task-grid"></div>
                     </div>
 
                     <div id="upcomingTasksContainer" style="display: none; margin-bottom: 32px;">
                         <h2 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 16px;">
-                            🚀 Upcoming Tasks
+                            <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#rocket"></use></svg> Upcoming Tasks
                         </h2>
                         <div id="upcomingTaskList" class="task-grid"></div>
                     </div>
@@ -141,22 +141,22 @@
 
                 <div id="historyTasksSection" style="margin-top: 48px; border-top: 2px dashed var(--border-color); padding-top: 32px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                        <h2 style="font-size: 18px; font-weight: 800; color: var(--text-muted);">📜 Completed History</h2>
+                        <h2 style="font-size: 18px; font-weight: 800; color: var(--text-muted);"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#book-open"></use></svg> Completed History</h2>
                         <button id="toggleHistory" class="btn btn-secondary btn-sm">Show History</button>
                     </div>
                     <div id="historyTaskList" class="task-grid" style="display: none; opacity: 0.7;"></div>
                 </div>
 
                 <div id="emptyTasks" class="empty-state card" style="display: none; margin-top: 24px;">
-                    <div style="font-size: 54px; margin-bottom: 12px; opacity: 0.8;">📂</div>
+                    <div class="empty-state-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#folder-open"></use></svg></div>
                     <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 6px; color: var(--text-main);">No tasks found</h3>
                     <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Create a new task manually or import a batch from your spreadsheets.</p>
                     <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
                         <button class="btn btn-primary" onclick="document.getElementById('addNewTask').click()">
-                            <span>✨</span> Create First Task
+                            <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#sparkles"></use></svg> Create First Task
                         </button>
                         <button class="btn btn-secondary" id="emptyImportBtn">
-                            <span>📥</span> Batch Import Tasks
+                            <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#download"></use></svg> Batch Import Tasks
                         </button>
                     </div>
                 </div>
@@ -166,18 +166,18 @@
             <section id="taskImportTab" class="tab-view" aria-label="Batch import tasks">
                 <div class="hub-tip-banner">
                     <div>
-                        <strong>📥 Spreadsheet Importer:</strong> Drag and drop any <code>.xlsx</code>, <code>.xls</code>, <code>.csv</code>, <code>.json</code>, or <code>.txt</code> file below. You will be able to review, edit, and select tasks before importing them into your task list.
+                        <strong><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#file-spreadsheet"></use></svg> Spreadsheet Importer:</strong> Drag and drop any <code>.xlsx</code>, <code>.xls</code>, <code>.csv</code>, <code>.json</code>, or <code>.txt</code> file below. You will be able to review, edit, and select tasks before importing them into your task list.
                     </div>
                 </div>
 
                 <div class="import-area" id="dropZone">
-                    <div class="import-icon">📥</div>
+                    <div class="import-icon"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#upload"></use></svg></div>
                     <h2>Drag &amp; Drop Spreadsheet or Text Files Here</h2>
                     <p>Supports <code>.xlsx</code>, <code>.xls</code>, <code>.csv</code>, <code>.json</code>, and smart <code>.txt</code> formats</p>
                     <input type="file" id="fileInput" hidden accept=".txt,.csv,.json,.xlsx,.xls">
                     <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-                        <button class="btn btn-primary" id="browseBtn">📂 Browse Computer Files</button>
-                        <button class="btn btn-secondary" id="addManualPreviewBtn">➕ Add Manual Row</button>
+                        <button class="btn btn-primary" id="browseBtn"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#folder-open"></use></svg> Browse Computer Files</button>
+                        <button class="btn btn-secondary" id="addManualPreviewBtn"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg> Add Manual Row</button>
                     </div>
                 </div>
 
@@ -190,7 +190,7 @@
                         </div>
                         <div class="preview-actions">
                             <button class="btn btn-outline" id="cancelImport">Cancel</button>
-                            <button class="btn btn-primary" id="confirmImport">✨ Import Selected Tasks</button>
+                            <button class="btn btn-primary" id="confirmImport"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#sparkles"></use></svg> Import Selected Tasks</button>
                         </div>
                     </div>
 
@@ -218,7 +218,7 @@
                 <div class="guide-grid" style="margin-top: 40px;">
                     <div class="card">
                         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-                            <span style="font-size: 20px;">📄</span>
+                            <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#file-text"></use></svg>
                             <h3 style="font-size: 16px; font-weight: 700;">Smart TXT Format</h3>
                         </div>
                         <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
@@ -229,7 +229,7 @@
                     </div>
                     <div class="card">
                         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-                            <span style="font-size: 20px;">📊</span>
+                            <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#file-spreadsheet"></use></svg>
                             <h3 style="font-size: 16px; font-weight: 700;">Excel / CSV / JSON Structure</h3>
                         </div>
                         <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
@@ -244,11 +244,11 @@
             <section id="taskImportedTab" class="tab-view" aria-label="Imported tasks history">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
                     <div>
-                        <h2 style="font-size: 20px; font-weight: 800;">📦 Imported Batch Tasks</h2>
+                        <h2 style="font-size: 20px; font-weight: 800;"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#package"></use></svg> Imported Batch Tasks</h2>
                         <p id="importedCount" style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Tasks brought in via spreadsheet import.</p>
                     </div>
                     <button class="btn btn-outline" id="clearImportedBtn" style="border-color: #ef4444; color: #ef4444;">
-                        🗑️ Clear All Imported
+                        <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#trash-2"></use></svg> Clear All Imported
                     </button>
                 </div>
                 <div class="card" style="overflow-x: auto;">
@@ -301,19 +301,19 @@
                     <div class="form-group">
                         <label for="priority">Priority</label>
                         <select id="priority">
-                            <option value="Low">🟢 Low</option>
-                            <option value="Medium" selected>🔵 Medium</option>
-                            <option value="High">🟠 High</option>
-                            <option value="Critical">🔴 Critical</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label for="status">Status</label>
                         <select id="status">
-                            <option value="Pending">⏳ Pending</option>
-                            <option value="In Progress">🔄 In Progress</option>
-                            <option value="Completed">✅ Completed</option>
-                            <option value="Cancelled">🚫 Cancelled</option>
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
                         </select>
                     </div>
                 </div>

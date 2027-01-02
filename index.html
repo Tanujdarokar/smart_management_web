@@ -3,87 +3,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Plan tasks, track job applications, and manage finances with SmartTask Manager. A simple productivity workspace that keeps your data in your browser.">
-    <meta name="theme-color" content="#0F766E">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="SmartTask Manager — Make room for your best work">
-    <meta property="og:description" content="Plan tasks, track career applications, and manage personal finances in one simple workspace.">
-    <meta property="og:image" content="assets/social-preview.svg">
-    <meta property="og:image:alt" content="SmartTask Manager: tasks, career, and money in one clear workspace.">
-    <title>SmartTask Manager — Productivity, Career &amp; Personal Finance</title>
+    <meta name="description" content="A focused workspace for tasks, company applications, and personal finance.">
+    <meta name="theme-color" content="#0b0816">
+    <meta name="robots" content="noindex, nofollow">
+    <title>SmartTask Manager</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/spa.css">
     <script type="module" src="js/privacy.js"></script>
 </head>
-<body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-    <main class="landing" id="main-content" tabindex="-1">
-        <nav class="landing-nav" aria-label="Main navigation">
-            <a class="landing-brand" href="index.html"><span aria-hidden="true">✓</span> SmartTask</a>
-            <div style="display: flex; gap: 10px; align-items: center;">
-                <a class="btn btn-outline btn-sm" href="login.html">Sign in</a>
-                <a class="btn btn-primary btn-sm" href="register.html">Get Started</a>
-            </div>
-        </nav>
-
-        <section class="landing-hero" aria-labelledby="hero-title">
-            <div class="landing-copy">
-                <p class="landing-eyebrow">A calmer way to get things done</p>
-                <h1 id="hero-title">Tasks, Career &amp; Money in <span>3D Harmony.</span></h1>
-                <p class="landing-description">Bring your daily tasks, job application pipeline, and personal financial budgets together in one unified workspace. Your information stays 100% private in this browser.</p>
-                <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-                    <a class="btn btn-primary landing-cta" href="register.html">Start organizing — it’s free <span aria-hidden="true">→</span></a>
-                    <a class="btn btn-secondary" href="login.html?guest=true">Try Guest Mode</a>
+<body class="spa-page dark">
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+    <div class="app-shell" id="appShell">
+        <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+        <aside class="app-sidebar" id="appSidebar" aria-label="Main navigation">
+            <a class="brand" href="#dashboard" aria-label="SmartTask Manager dashboard">
+                <span class="brand-logo"><i data-lucide="layers-3"></i></span>
+                <span class="brand-name">SmartTask <small>MANAGER</small></span>
+            </a>
+            <div class="workspace-label">WORKSPACE</div>
+            <nav class="primary-nav">
+                <button type="button" class="nav-item is-active" data-view="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></button>
+                <button type="button" class="nav-item" data-view="tasks"><i data-lucide="kanban-square"></i><span>Task Board</span><span class="nav-count" id="navTaskCount">0</span></button>
+                <button type="button" class="nav-item" data-view="applications"><i data-lucide="briefcase-business"></i><span>Company Applications</span></button>
+                <button type="button" class="nav-item" data-view="finance"><i data-lucide="wallet-cards"></i><span>Payment &amp; Finance</span></button>
+                <button type="button" class="nav-item" data-view="calendar"><i data-lucide="calendar-days"></i><span>Calendar</span></button>
+            </nav>
+            <div class="workspace-label settings-label">PREFERENCES</div>
+            <nav class="primary-nav">
+                <button type="button" class="nav-item" data-view="settings"><i data-lucide="settings-2"></i><span>Settings</span></button>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="focus-card">
+                    <span class="focus-icon"><i data-lucide="sparkles"></i></span>
+                    <strong>One thing at a time.</strong>
+                    <span>Make space for meaningful work.</span>
                 </div>
-                <p class="landing-note">No credit card. All data stored locally in your browser.</p>
-            </div>
-
-            <!-- 3D Rotating Layer Stack Visualization -->
-            <div class="layer-stack-container" aria-label="3D Productivity Layers Visualization">
-                <div class="layer-stack-3d">
-                    <div class="stack-layer layer-tasks">
-                        <div class="layer-icon" style="background: rgba(37, 99, 235, 0.15); color: #2563EB;">📋</div>
-                        <div class="layer-info">
-                            <strong>Tasks &amp; Workflow</strong>
-                            <span>Priority queue &amp; batch import</span>
-                        </div>
-                    </div>
-                    <div class="stack-layer layer-career">
-                        <div class="layer-icon" style="background: rgba(15, 118, 110, 0.15); color: #0F766E;">🎯</div>
-                        <div class="layer-info">
-                            <strong>Career &amp; Applications</strong>
-                            <span>Pipeline &amp; 75+ tech portals</span>
-                        </div>
-                    </div>
-                    <div class="stack-layer layer-money">
-                        <div class="layer-icon" style="background: rgba(217, 85, 58, 0.15); color: #D9553A;">💰</div>
-                        <div class="layer-info">
-                            <strong>Money &amp; Finances</strong>
-                            <span>Budgets, goals &amp; cashflow</span>
-                        </div>
-                    </div>
+                <div class="sidebar-user">
+                    <span class="user-avatar" id="sidebarAvatar">U</span>
+                    <span class="user-info"><strong id="sidebarUserName">Your workspace</strong><small>Personal workspace</small></span>
+                    <button class="sidebar-more" id="sidebarMoreButton" type="button" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu"><i data-lucide="ellipsis"></i></button>
+                    <div class="profile-menu" id="profileMenu" role="group" aria-label="Account options" hidden></div>
                 </div>
             </div>
-        </section>
+        </aside>
 
-        <section class="landing-features" aria-label="What you can do">
-            <article>
-                <span aria-hidden="true">📋</span>
-                <h2>Tasks &amp; Import Hub</h2>
-                <p>Manage daily tasks with priority tags, status boards, and drag &amp; drop file parser (.xlsx, .csv, .txt).</p>
-            </article>
-            <article>
-                <span aria-hidden="true">🏢</span>
-                <h2>Company &amp; Career Tracker</h2>
-                <p>Track job applications, salaries, stages, interview prep workbooks, and access 75+ tech company portals.</p>
-            </article>
-            <article>
-                <span aria-hidden="true">💰</span>
-                <h2>Money Management Hub</h2>
-                <p>Record transactions, set category budgets with warning alerts, track savings goals, and manage recurring bills.</p>
-            </article>
+        <section class="app-content">
+            <header class="topbar">
+                <div class="topbar-leading">
+                    <button class="icon-button mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open navigation" aria-expanded="false"><i data-lucide="menu"></i></button>
+                    <div class="page-heading"><span class="topbar-kicker">YOUR WORKSPACE</span><h1 id="pageTitle">Dashboard</h1></div>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-wrap">
+                        <button class="search-toggle" id="mobileSearchButton" type="button" aria-label="Search" aria-controls="globalSearch"><i data-lucide="search" class="search-lucide"></i></button>
+                        <input type="search" id="globalSearch" placeholder="Search tasks, companies..." aria-label="Search your workspace" autocomplete="off">
+                        <kbd>⌘ K</kbd>
+                        <div class="search-popover" id="searchPopover" role="listbox" hidden></div>
+                    </div>
+                    <div class="current-date"><i data-lucide="calendar-clock"></i><span id="currentDate">Today</span></div>
+                    <div class="notification-wrap">
+                        <button class="icon-button notification-trigger" id="notificationButton" type="button" aria-label="Notifications" aria-expanded="false">
+                            <i data-lucide="bell"></i><span class="notification-badge" id="notificationBadge" hidden>0</span>
+                        </button>
+                        <div class="notification-popover" id="notificationPopover" hidden></div>
+                    </div>
+                    <button class="primary-button" id="newEntryButton" type="button"><i data-lucide="plus"></i><span>New Entry</span></button>
+                </div>
+            </header>
+
+            <main class="main-content" id="mainContent" tabindex="-1">
+                <section class="view-panel view-active" id="view-dashboard" data-view-panel="dashboard">
+                    <div class="welcome-row">
+                        <div><p class="eyebrow" id="welcomeDate"></p><h2>Make room for your <span>best work.</span></h2><p class="view-description">A little clarity goes a long way. Here's your progress at a glance.</p></div>
+                        <div class="welcome-pill"><span class="pulse-dot"></span><span id="welcomeStatus">All systems in sync</span></div>
+                    </div>
+                    <div class="metric-grid">
+                        <article class="metric-card"><div class="metric-head"><span>Monthly payments</span><i data-lucide="arrow-up-right" class="metric-icon violet-icon"></i></div><strong id="metricRevenue">$0</strong><div class="metric-foot"><span class="metric-indicator violet-indicator"></span><span id="metricRevenueNote">Income recorded this month</span></div></article>
+                        <article class="metric-card"><div class="metric-head"><span>Tasks</span><i data-lucide="check-check" class="metric-icon cyan-icon"></i></div><strong id="metricTasks">0</strong><div class="metric-foot"><span class="metric-indicator cyan-indicator"></span><span id="metricTasksNote">Across your workspace</span></div></article>
+                        <article class="metric-card"><div class="metric-head"><span>Applications</span><i data-lucide="send" class="metric-icon amber-icon"></i></div><strong id="metricApplications">0</strong><div class="metric-foot"><span class="metric-indicator amber-indicator"></span><span id="metricApplicationsNote">In your career pipeline</span></div></article>
+                        <article class="metric-card"><div class="metric-head"><span>Completion rate</span><i data-lucide="circle-gauge" class="metric-icon emerald-icon"></i></div><strong id="metricCompletion">0%</strong><div class="metric-foot"><span class="metric-indicator emerald-indicator"></span><span id="metricCompletionNote">Keep up the momentum</span></div></article>
+                    </div>
+                    <div class="dashboard-grid">
+                        <article class="glass-card activity-card">
+                            <div class="card-header"><div><span class="card-eyebrow">YOUR ACTIVITY</span><h3>Overall overview</h3></div><select class="dark-select" id="overviewRange" aria-label="Activity chart timeframe"><option value="month">This Month</option><option value="sixMonths" selected>6 Months</option></select></div>
+                            <div class="chart-legend"><span><i class="legend-dot pay-dot"></i>Payments</span><span><i class="legend-dot task-dot"></i>Tasks</span><span><i class="legend-dot app-dot"></i>Applications</span></div>
+                            <div class="chart-box"><canvas id="overviewChart" aria-label="Grouped bar chart of payments, tasks, and applications" role="img"></canvas></div>
+                            <p class="chart-caption"><span class="pulse-dot"></span> Activity across your workspace</p>
+                        </article>
+                        <article class="glass-card status-card">
+                            <div class="card-header"><div><span class="card-eyebrow">CAREER PIPELINE</span><h3>Company apply status</h3></div><button class="subtle-link" data-view="applications" type="button">View pipeline <i data-lucide="arrow-up-right"></i></button></div>
+                            <div class="donut-area"><div class="donut-wrap"><canvas id="applicationChart" aria-label="Company application status donut chart" role="img"></canvas><div class="donut-center"><strong id="applicationTotal">0</strong><span>Total applications</span></div></div></div>
+                            <div class="status-legend" id="applicationLegend"></div>
+                            <div class="status-filter-preview" id="applicationPreview" aria-live="polite"></div>
+                        </article>
+                        <article class="glass-card progress-card">
+                            <div class="card-header"><div><span class="card-eyebrow">STAY IN FLOW</span><h3>Task progress</h3></div><button class="subtle-link" data-view="tasks" type="button">Task board <i data-lucide="arrow-up-right"></i></button></div>
+                            <div class="overall-progress-label"><span>Overall completion</span><strong id="completionPercent">0%</strong></div>
+                            <div class="progress-track overall-track" id="overallProgress" role="progressbar" aria-label="Overall task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-fill overall-fill" id="overallProgressFill"></span></div>
+                            <div class="progress-breakdown">
+                                <div class="breakdown-item"><div class="breakdown-heading"><span><i class="legend-dot completed-dot"></i>Completed</span><strong id="completedTasksCount">0</strong></div><div class="progress-track"><span class="progress-fill completed-fill" id="completedTasksFill"></span></div><small id="completedTasksPercent">0%</small></div>
+                                <div class="breakdown-item"><div class="breakdown-heading"><span><i class="legend-dot pending-dot"></i>Pending <small id="overdueTasksCount"></small></span><strong id="pendingTasksCount">0</strong></div><div class="progress-track"><span class="progress-fill pending-fill" id="pendingTasksFill"></span></div><small id="pendingTasksPercent">0%</small></div>
+                                <div class="breakdown-item"><div class="breakdown-heading"><span><i class="legend-dot active-dot"></i>In Progress</span><strong id="inProgressTasksCount">0</strong></div><div class="progress-track"><span class="progress-fill active-fill" id="inProgressTasksFill"></span></div><small id="inProgressTasksPercent">0%</small></div>
+                            </div>
+                            <div class="progress-note"><i data-lucide="sparkles"></i><span id="progressNote">Every completed task is progress.</span></div>
+                        </article>
+                        <article class="glass-card schedule-card">
+                            <div class="card-header"><div><span class="card-eyebrow">RECURRING &amp; FIXED</span><h3>Finance track</h3></div><button class="subtle-link" data-view="finance" type="button">Open finance <i data-lucide="arrow-up-right"></i></button></div>
+                            <div class="schedule-summary"><span id="scheduleSummary">Upcoming payments</span><strong id="scheduleTotal">$0</strong></div>
+                            <div class="schedule-list" id="dashboardSchedule"></div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="view-panel" id="view-tasks" data-view-panel="tasks" hidden>
+                    <div class="section-intro"><div><p class="eyebrow">YOUR WORKFLOW</p><h2>Task board</h2><p class="view-description">Move work forward, one clear next step at a time.</p></div><button class="primary-button" data-new-entry="task" type="button"><i data-lucide="plus"></i><span>Add Task</span></button></div>
+                    <div class="toolbar-card task-toolbar"><div class="filter-tabs" id="taskFilters"><button class="filter-chip is-active" data-task-filter="all" type="button">All tasks</button><button class="filter-chip" data-task-filter="high" type="button">High priority</button><button class="filter-chip" data-task-filter="due" type="button">Due soon</button></div><span class="toolbar-count" id="taskBoardCount"></span></div>
+                    <div class="kanban-board" id="kanbanBoard"></div>
+                </section>
+
+                <section class="view-panel" id="view-applications" data-view-panel="applications" hidden>
+                    <div class="section-intro"><div><p class="eyebrow">CAREER PIPELINE</p><h2>Company applications</h2><p class="view-description">Keep every opportunity, follow-up, and next step in view.</p></div><button class="primary-button" data-new-entry="application" type="button"><i data-lucide="plus"></i><span>Add application</span></button></div>
+                    <div class="application-metrics" id="applicationMetrics"></div>
+                    <div class="toolbar-card application-toolbar"><label class="table-search"><i data-lucide="search"></i><input id="applicationSearch" type="search" placeholder="Search companies or roles..." aria-label="Search applications"></label><select class="dark-select" id="applicationStatusFilter" aria-label="Filter application status"><option value="all">All statuses</option><option value="Applied">Applied</option><option value="Interview">Interview</option><option value="Offer">Offer</option><option value="Rejected">Rejected</option></select></div>
+                    <div class="glass-card table-card"><div class="table-scroll"><table class="data-table"><thead><tr><th>Company</th><th>Role</th><th>Applied</th><th>Status</th><th>Expected salary</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="applicationRows"></tbody></table></div><div class="table-footer"><span id="applicationTableCount"></span><button class="text-button" id="loadMoreApplications" type="button" hidden>Load more</button></div></div>
+                </section>
+
+                <section class="view-panel" id="view-finance" data-view-panel="finance" hidden>
+                    <div class="section-intro"><div><p class="eyebrow">MONEY, MADE CLEAR</p><h2>Payment &amp; finance</h2><p class="view-description">Track recurring commitments and see what is coming in.</p></div><button class="primary-button" data-new-entry="payment" type="button"><i data-lucide="plus"></i><span>Log payment</span></button></div>
+                    <div class="finance-metrics" id="financeMetrics"></div>
+                    <div class="finance-frequency" id="financeFrequency"></div>
+                    <div class="finance-grid">
+                        <article class="glass-card revenue-card"><div class="card-header"><div><span class="card-eyebrow">CASH FLOW</span><h3>Monthly revenue trend</h3></div><span class="chart-period-label">Last 6 months</span></div><div class="finance-chart-box"><canvas id="financeChart" aria-label="Monthly revenue line chart" role="img"></canvas></div></article>
+                        <article class="glass-card recurring-card"><div class="card-header"><div><span class="card-eyebrow">AUTOMATIC SCHEDULE</span><h3>Recurring payments</h3></div><button class="text-button" data-new-entry="payment" type="button">+ Add</button></div><div id="recurringRows" class="recurring-rows"></div></article>
+                    </div>
+                    <article class="glass-card transaction-card"><div class="card-header"><div><span class="card-eyebrow">YOUR ACTIVITY</span><h3>Transaction history</h3></div><span class="table-count" id="transactionCount"></span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Date</th><th>Invoice ID</th><th>Details</th><th>Type</th><th>Amount</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="transactionRows"></tbody></table></div></article>
+                </section>
+
+                <section class="view-panel" id="view-calendar" data-view-panel="calendar" hidden>
+                    <div class="section-intro"><div><p class="eyebrow">MAKE TIME FOR WHAT MATTERS</p><h2>Calendar</h2><p class="view-description">Tasks, interviews, and payment dates in one monthly view.</p></div></div>
+                    <div class="calendar-layout">
+                        <article class="glass-card calendar-card"><div class="calendar-heading"><div><span class="card-eyebrow">MONTHLY VIEW</span><h3 id="calendarMonthTitle">Month Year</h3></div><div class="calendar-controls"><button class="icon-button" type="button" id="calendarPrevious" aria-label="Previous month"><i data-lucide="chevron-left"></i></button><button class="icon-button" type="button" id="calendarNext" aria-label="Next month"><i data-lucide="chevron-right"></i></button><button class="text-button" type="button" id="calendarToday">Today</button></div></div><div class="calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="calendar-grid" id="calendarGrid"></div><div class="calendar-legend"><span><i class="legend-dot interview-dot"></i>Interview</span><span><i class="legend-dot due-payment-dot"></i>Payment due</span><span><i class="legend-dot due-task-dot"></i>Task deadline</span></div></article>
+                        <aside class="glass-card upcoming-card"><div class="card-header"><div><span class="card-eyebrow">NEXT UP</span><h3>Upcoming schedule</h3></div><span class="upcoming-count" id="upcomingCount">0</span></div><div id="upcomingTimeline" class="upcoming-timeline"></div></aside>
+                    </div>
+                </section>
+
+                <section class="view-panel" id="view-settings" data-view-panel="settings" hidden>
+                    <div class="section-intro"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Settings</h2><p class="view-description">Tune your workspace to fit the way you work.</p></div></div>
+                    <div class="settings-layout">
+                        <article class="glass-card settings-card profile-settings"><div class="card-header"><div><span class="card-eyebrow">YOUR ACCOUNT</span><h3>Profile</h3></div></div><form id="profileForm"><div class="profile-photo-row"><div class="large-avatar" id="settingsAvatar">U</div><div><label class="secondary-button" for="avatarUpload">Upload avatar</label><input type="file" id="avatarUpload" accept="image/png,image/jpeg,image/webp" hidden><p class="help-text">PNG, JPG, or WEBP · up to 1 MB</p></div></div><label class="field-label" for="profileName">Full name</label><input class="field-input" id="profileName" name="profileName" maxlength="80" required><label class="field-label" for="profileEmail">Email address</label><input class="field-input" id="profileEmail" name="profileEmail" type="email" maxlength="150"><label class="field-label" for="profileRole">Workspace role</label><input class="field-input" id="profileRole" value="Workspace owner" disabled><div class="form-footer"><span id="profileSaveStatus" class="help-text"></span><button class="primary-button" type="submit"><i data-lucide="save"></i><span>Save profile</span></button></div></form></article>
+                        <div class="settings-stack">
+                            <article class="glass-card settings-card"><div class="card-header"><div><span class="card-eyebrow">PREFERENCES</span><h3>Notifications &amp; display</h3></div></div><div class="setting-list">
+                                <label class="setting-row"><span><strong>Email notifications</strong><small>Receive a summary of upcoming work.</small></span><input type="checkbox" data-setting="emailNotifications" class="switch-input"><span class="switch-ui"></span></label>
+                                <label class="setting-row"><span><strong>Push alerts</strong><small>Show alerts for due dates and payments.</small></span><input type="checkbox" data-setting="pushAlerts" class="switch-input"><span class="switch-ui"></span></label>
+                                <label class="setting-row"><span><strong>Dark mode</strong><small>Use the low-glare dark appearance.</small></span><input type="checkbox" data-setting="darkMode" class="switch-input"><span class="switch-ui"></span></label>
+                                <label class="setting-row"><span><strong>Auto-save</strong><small>Save workspace changes as you make them.</small></span><input type="checkbox" data-setting="autoSave" class="switch-input"><span class="switch-ui"></span></label>
+                            </div></article>
+                            <article class="glass-card settings-card billing-settings"><div class="card-header"><div><span class="card-eyebrow">BILLING</span><h3>Workspace plan</h3></div><span class="plan-badge">PRO</span></div><div class="plan-card"><span class="plan-icon"><i data-lucide="sparkles"></i></span><div><strong>Pro Workspace</strong><small>More room for your best work</small></div><strong class="plan-price">$29<small>/mo</small></strong></div><button class="secondary-button payment-method" type="button" id="paymentMethodButton"><i data-lucide="credit-card"></i><span>Manage payment method</span><i data-lucide="arrow-up-right"></i></button></article>
+                            <article class="glass-card settings-card"><div class="card-header"><div><span class="card-eyebrow">CONNECTED TOOLS</span><h3>Integrations</h3></div></div><div class="setting-list integration-list">
+                                <label class="setting-row"><span class="integration-label"><i data-lucide="message-square"></i><span><strong>Slack</strong><small>Team notifications</small></span></span><input type="checkbox" data-integration="slack" class="switch-input"><span class="switch-ui"></span></label>
+                                <label class="setting-row"><span class="integration-label"><i data-lucide="credit-card"></i><span><strong>Stripe</strong><small>Payment updates</small></span></span><input type="checkbox" data-integration="stripe" class="switch-input"><span class="switch-ui"></span></label>
+                                <label class="setting-row"><span class="integration-label"><i data-lucide="git-branch"></i><span><strong>GitHub</strong><small>Development activity</small></span></span><input type="checkbox" data-integration="github" class="switch-input"><span class="switch-ui"></span></label>
+                            </div></article>
+                        </div>
+                    </div>
+                </section>
+            </main>
         </section>
-    </main>
+    </div>
+
+    <div class="modal-overlay" id="entryModal" hidden>
+        <section class="entry-modal glass-card" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
+            <div class="modal-header"><div><span class="card-eyebrow">WORKSPACE ENTRY</span><h2 id="entryModalTitle">Create a new entry</h2></div><button class="icon-button" type="button" id="closeEntryModal" aria-label="Close dialog"><i data-lucide="x"></i></button></div>
+            <p class="modal-description" id="entryModalDescription">Add something to your workspace and keep things moving.</p>
+            <form id="entryForm">
+                <label class="field-label" for="entryType">Entry type</label><select class="field-input" id="entryType"><option value="task">Task</option><option value="application">Company application</option><option value="payment">Payment or recurring</option></select>
+                <div class="form-fields" data-form-fields="task"><label class="field-label" for="entryTaskTitle">Task title</label><input class="field-input" id="entryTaskTitle" maxlength="140" placeholder="e.g. Prepare the launch brief" required><div class="field-grid"><div><label class="field-label" for="entryTaskDue">Due date</label><input class="field-input" id="entryTaskDue" type="date" required></div><div><label class="field-label" for="entryTaskPriority">Priority</label><select class="field-input" id="entryTaskPriority"><option>Medium</option><option>High</option><option>Low</option></select></div></div><label class="field-label" for="entryTaskStatus">Status</label><select class="field-input" id="entryTaskStatus"><option>Pending</option><option>In Progress</option><option>In Review</option><option>Completed</option></select></div>
+                <div class="form-fields" data-form-fields="application" hidden><label class="field-label" for="entryCompany">Company</label><input class="field-input" id="entryCompany" maxlength="120" placeholder="Company name" required><label class="field-label" for="entryRole">Role title</label><input class="field-input" id="entryRole" maxlength="140" placeholder="Role you're applying for" required><div class="field-grid"><div><label class="field-label" for="entryAppliedDate">Applied date</label><input class="field-input" id="entryAppliedDate" type="date" required></div><div><label class="field-label" for="entryAppStatus">Status</label><select class="field-input" id="entryAppStatus"><option>Applied</option><option>Interviewing</option><option>Offer</option><option>Rejected</option></select></div></div><label class="field-label" for="entrySalary">Expected salary (optional)</label><input class="field-input" id="entrySalary" placeholder="$120,000 / year"></div>
+                <div class="form-fields" data-form-fields="payment" hidden><label class="field-label" for="entryPaymentName">Description</label><input class="field-input" id="entryPaymentName" maxlength="120" placeholder="e.g. Freelance milestone" required><div class="field-grid"><div><label class="field-label" for="entryPaymentAmount">Amount (USD)</label><input class="field-input" id="entryPaymentAmount" type="number" min="0.01" step="0.01" required></div><div><label class="field-label" for="entryPaymentDate">Date / next due</label><input class="field-input" id="entryPaymentDate" type="date" required></div></div><div class="field-grid"><div><label class="field-label" for="entryPaymentType">Record as</label><select class="field-input" id="entryPaymentType"><option value="received">Income</option><option value="sent">Expense</option></select></div><div><label class="field-label" for="entryPaymentStatus">Status</label><select class="field-input" id="entryPaymentStatus"><option value="completed">Paid</option><option value="pending">Pending</option><option value="scheduled">Scheduled</option></select></div></div><label class="field-label" for="entryPaymentFrequency">Frequency</label><select class="field-input" id="entryPaymentFrequency"><option value="once">One-time payment</option><option value="weekly">Weekly recurring</option><option value="monthly">Monthly recurring</option><option value="quarterly">Quarterly recurring</option></select></div>
+                <div class="modal-actions"><button class="secondary-button" type="button" id="cancelEntry">Cancel</button><button class="primary-button" type="submit" id="saveEntryButton"><i data-lucide="plus"></i><span>Add entry</span></button></div>
+            </form>
+        </section>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script type="module" src="js/spa.js"></script>
 </body>
 </html>

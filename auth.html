@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in or create a SmartTask Manager account to manage your tasks, applications, and finances.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Sign In or Create an Account | SmartTask Manager</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script type="module" src="js/privacy.js"></script>
+</head>
+<body class="auth-page">
+    <a class="auth-skip-link" href="#loginEmail">Skip to authentication form</a>
+    <main class="auth-page-shell">
+        <section class="auth-shell" id="authShell" aria-label="SmartTask Manager account access">
+            <div class="auth-mobile-tabs" role="tablist" aria-label="Choose sign in or registration">
+                <button class="auth-tab is-active" id="loginTab" type="button" role="tab" aria-selected="true" aria-controls="loginView" data-auth-mode="login">Log in</button>
+                <button class="auth-tab" id="registerTab" type="button" role="tab" aria-selected="false" aria-controls="registerView" data-auth-mode="register">Sign up</button>
+            </div>
+
+            <section class="auth-form-panel" aria-label="Account forms">
+                <div class="auth-view is-active" id="loginView" role="tabpanel" aria-labelledby="loginTab">
+                    <a class="auth-brand" href="index.html" aria-label="SmartTask Manager home">
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" fill="none"><path d="M16 3 28 9.5 16 16 4 9.5 16 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4 15.5 12 6.5 12-6.5M4 21.5 16 28l12-6.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span>SmartTask <small>MANAGER</small></span>
+                    </a>
+                    <div class="auth-heading">
+                        <p class="eyebrow">YOUR WORKSPACE, IN SYNC</p>
+                        <h1>Welcome Back</h1>
+                        <p>Enter your credentials to access your workspace.</p>
+                    </div>
+                    <form id="loginForm" novalidate>
+                        <div class="auth-field">
+                            <label for="loginEmail">Email address</label>
+                            <div class="input-shell">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+                                <input class="auth-input" id="loginEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" aria-describedby="loginEmailError" required>
+                            </div>
+                            <small class="field-error" id="loginEmailError"></small>
+                        </div>
+                        <div class="auth-field">
+                            <div class="label-row">
+                                <label for="loginPassword">Password</label>
+                                <button class="text-link" type="button" data-forgot-password>Forgot password?</button>
+                            </div>
+                            <div class="input-shell">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                                <input class="auth-input" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="loginPasswordError" required>
+                                <button class="password-toggle" type="button" data-toggle-password="loginPassword" aria-label="Show password" aria-pressed="false">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                                </button>
+                            </div>
+                            <small class="field-error" id="loginPasswordError"></small>
+                        </div>
+                        <div class="login-options">
+                            <label class="check-label"><input id="rememberMe" type="checkbox"><span>Remember me</span></label>
+                            <span class="secure-note"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Private &amp; secure</span>
+                        </div>
+                        <p class="form-message" id="loginFormError" role="alert" hidden></p>
+                        <button class="auth-submit" type="submit">
+                            <span>Sign In</span><span aria-hidden="true">→</span>
+                        </button>
+                    </form>
+                    <div class="auth-divider"><span>Or continue with</span></div>
+                    <div class="social-row">
+                        <button class="social-button" type="button" data-social="Google">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#4285F4" d="M21.35 12.23c0-.72-.06-1.42-.18-2.1H12v3.97h5.24a4.48 4.48 0 0 1-1.95 2.94v2.45h3.16c1.85-1.7 2.9-4.2 2.9-7.26Z"/><path fill="#34A853" d="M12 21.75c2.65 0 4.87-.88 6.49-2.37l-3.16-2.45c-.88.59-2 .94-3.33.94-2.56 0-4.72-1.73-5.5-4.05H3.23v2.53A9.8 9.8 0 0 0 12 21.75Z"/><path fill="#FBBC05" d="M6.5 13.82a5.9 5.9 0 0 1 0-3.64V7.65H3.23a9.8 9.8 0 0 0 0 8.7l3.27-2.53Z"/><path fill="#EA4335" d="M12 6.13c1.45 0 2.75.5 3.77 1.5l2.82-2.83C16.87 3.2 14.65 2.25 12 2.25a9.8 9.8 0 0 0-8.77 5.4L6.5 10.2c.78-2.32 2.94-4.07 5.5-4.07Z"/></svg>
+                            Google
+                        </button>
+                        <button class="social-button" type="button" data-social="GitHub">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 19c-4.2 1.3-4.2-2.1-5.9-2.5m11.8 5v-3.2a2.8 2.8 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.3 7a4.3 4.3 0 0 0-.1-3.2s-1-.3-3.3 1.2a11.5 11.5 0 0 0-6 0C6.6 3.5 5.6 3.8 5.6 3.8A4.3 4.3 0 0 0 5.5 7a4.7 4.7 0 0 0-1.3 3.2c0 4.7 2.8 5.7 5.5 6a2.8 2.8 0 0 0-.8 2.2v3.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            GitHub
+                        </button>
+                    </div>
+                    <button class="guest-link" id="guestLoginBtn" type="button">Explore a guest workspace</button>
+                    <p class="auth-switch-copy">Don't have an account? <button type="button" class="text-link" data-auth-mode="register">Sign up</button></p>
+                </div>
+
+                <div class="auth-view" id="registerView" role="tabpanel" aria-labelledby="registerTab" aria-hidden="true" inert>
+                    <a class="auth-brand" href="index.html" aria-label="SmartTask Manager home">
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" fill="none"><path d="M16 3 28 9.5 16 16 4 9.5 16 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4 15.5 12 6.5 12-6.5M4 21.5 16 28l12-6.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span>SmartTask <small>MANAGER</small></span>
+                    </a>
+                    <div class="auth-heading register-heading">
+                        <p class="eyebrow">A CALMER WAY TO GET IT DONE</p>
+                        <h1>Join SmartTask Manager</h1>
+                        <p>Start managing tasks, applications, and finances in one place.</p>
+                    </div>
+                    <button class="social-button social-google" type="button" data-social="Google">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#4285F4" d="M21.35 12.23c0-.72-.06-1.42-.18-2.1H12v3.97h5.24a4.48 4.48 0 0 1-1.95 2.94v2.45h3.16c1.85-1.7 2.9-4.2 2.9-7.26Z"/><path fill="#34A853" d="M12 21.75c2.65 0 4.87-.88 6.49-2.37l-3.16-2.45c-.88.59-2 .94-3.33.94-2.56 0-4.72-1.73-5.5-4.05H3.23v2.53A9.8 9.8 0 0 0 12 21.75Z"/><path fill="#FBBC05" d="M6.5 13.82a5.9 5.9 0 0 1 0-3.64V7.65H3.23a9.8 9.8 0 0 0 0 8.7l3.27-2.53Z"/><path fill="#EA4335" d="M12 6.13c1.45 0 2.75.5 3.77 1.5l2.82-2.83C16.87 3.2 14.65 2.25 12 2.25a9.8 9.8 0 0 0-8.77 5.4L6.5 10.2c.78-2.32 2.94-4.07 5.5-4.07Z"/></svg>
+                        Sign up with Google
+                    </button>
+                    <div class="auth-divider"><span>Or register with email</span></div>
+                    <form id="registerForm" novalidate>
+                        <div class="auth-field">
+                            <label for="fullName">Full name</label>
+                            <div class="input-shell">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                                <input class="auth-input" id="fullName" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Your name" aria-describedby="fullNameError" required>
+                            </div>
+                            <small class="field-error" id="fullNameError"></small>
+                        </div>
+                        <div class="auth-field">
+                            <label for="registerEmail">Email address</label>
+                            <div class="input-shell">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+                                <input class="auth-input" id="registerEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" aria-describedby="registerEmailError" required>
+                            </div>
+                            <small class="field-error" id="registerEmailError"></small>
+                        </div>
+                        <div class="auth-field">
+                            <label for="registerPassword">Password</label>
+                            <div class="input-shell">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                                <input class="auth-input" id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" aria-describedby="registerPasswordError" required>
+                                <button class="password-toggle" type="button" data-toggle-password="registerPassword" aria-label="Show password" aria-pressed="false">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                                </button>
+                            </div>
+                            <small class="field-error" id="registerPasswordError"></small>
+                        </div>
+                        <div class="auth-field">
+                            <label for="confirmPassword">Confirm password</label>
+                            <div class="input-shell">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                                <input class="auth-input" id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password" aria-describedby="confirmPasswordError" required>
+                                <button class="password-toggle" type="button" data-toggle-password="confirmPassword" aria-label="Show password" aria-pressed="false">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                                </button>
+                            </div>
+                            <small class="field-error" id="confirmPasswordError"></small>
+                            <small class="field-feedback" id="confirmFeedback" aria-live="polite"></small>
+                        </div>
+                        <div class="auth-field">
+                            <label for="primaryRole">Primary role</label>
+                            <div class="input-shell select-shell">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>
+                                <select class="auth-input" id="primaryRole" name="role" aria-describedby="primaryRoleError" required>
+                                    <option value="" selected disabled>Select your role</option>
+                                    <option>Developer / SDE</option>
+                                    <option>Freelancer / Contractor</option>
+                                    <option>Student</option>
+                                    <option>Product Manager</option>
+                                </select>
+                            </div>
+                            <small class="field-error" id="primaryRoleError"></small>
+                        </div>
+                        <div class="terms-field">
+                            <label class="check-label">
+                                <input id="agreeTerms" type="checkbox" aria-describedby="agreeTermsError">
+                                <span>I agree to the <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</span>
+                            </label>
+                            <small class="field-error" id="agreeTermsError"></small>
+                        </div>
+                        <p class="form-message" id="registerFormError" role="alert" hidden></p>
+                        <button class="auth-submit" type="submit">
+                            <span>Create Account</span><span aria-hidden="true">→</span>
+                        </button>
+                    </form>
+                    <p class="auth-switch-copy">Already have an account? <button type="button" class="text-link" data-auth-mode="login">Log in</button></p>
+                </div>
+            </section>
+
+            <aside class="auth-showcase" aria-label="SmartTask Manager features">
+                <div class="showcase-content login-showcase">
+                    <span class="showcase-orb showcase-orb-one"></span>
+                    <span class="showcase-orb showcase-orb-two"></span>
+                    <div class="showcase-copy">
+                        <span class="showcase-kicker"><span class="live-dot"></span> YOUR WORK, IN FLOW</span>
+                        <h2>Streamline Your Projects, Payments &amp; Pipeline.</h2>
+                        <p>One calm, clear place to see what matters and make your next move.</p>
+                    </div>
+                    <div class="mini-dashboard" aria-label="Dashboard preview">
+                        <div class="preview-topline">
+                            <div><span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span></div>
+                            <span>Workspace overview</span>
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                        </div>
+                        <div class="preview-content">
+                            <div class="preview-chart-block">
+                                <span class="preview-label">Activity overview</span>
+                                <div class="preview-chart" aria-hidden="true">
+                                    <i style="--bar-height:38%"></i><i style="--bar-height:56%"></i><i style="--bar-height:48%"></i><i style="--bar-height:78%"></i><i style="--bar-height:63%"></i><i style="--bar-height:92%"></i>
+                                </div>
+                                <div class="preview-months" aria-hidden="true"><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span></div>
+                            </div>
+                            <div class="preview-ring-wrap">
+                                <span class="preview-label">Tasks done</span>
+                                <div class="progress-ring"><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="ring-track" cx="36" cy="36" r="29"/><circle class="ring-value" cx="36" cy="36" r="29"/></svg><strong>94<small>%</small></strong></div>
+                                <span class="ring-caption">On track</span>
+                            </div>
+                        </div>
+                        <div class="finance-preview">
+                            <span class="finance-icon" aria-hidden="true">$</span>
+                            <span><strong>$12,450</strong><small>Monthly Finance Track</small></span>
+                            <span class="finance-trend">↗ 12%</span>
+                        </div>
+                    </div>
+                    <div class="showcase-footer"><span>Made for meaningful progress</span><span>01 <i></i> 03</span></div>
+                </div>
+
+                <div class="showcase-content register-showcase" aria-hidden="true">
+                    <span class="showcase-orb showcase-orb-one"></span>
+                    <span class="showcase-orb showcase-orb-two"></span>
+                    <div class="showcase-copy">
+                        <span class="showcase-kicker"><span class="live-dot"></span> A LITTLE MORE CLARITY</span>
+                        <h2>Everything important, moving forward.</h2>
+                        <p>Build a workspace that gives your goals the structure they deserve.</p>
+                    </div>
+                    <div class="feature-list">
+                        <div class="feature-row">
+                            <span class="feature-icon feature-violet"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h5M8 16h7"/></svg></span>
+                            <span><strong>Track Every Application</strong><small>Keep every opportunity and follow-up close.</small></span>
+                        </div>
+                        <div class="feature-row">
+                            <span class="feature-icon feature-amber"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4m8-4v4M3 9h18m-13 5 2 2 4-4"/></svg></span>
+                            <span><strong>Manage Tasks &amp; Deadlines</strong><small>Make your next step easy to see.</small></span>
+                        </div>
+                        <div class="feature-row">
+                            <span class="feature-icon feature-cyan"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM3 11h18M7 16h3"/><path d="M7 7V4h10v3"/></svg></span>
+                            <span><strong>Finance &amp; Payment Tracking</strong><small>Know what is paid and what comes next.</small></span>
+                        </div>
+                    </div>
+                    <div class="onboarding-step"><span class="step-number">01</span><span><strong>Step 1 of 3</strong><small>Create your account</small></span><span class="step-track"><i></i><i></i><i></i></span></div>
+                    <div class="showcase-footer"><span>Your next chapter starts here</span><span>02 <i></i> 03</span></div>
+                </div>
+            </aside>
+
+            <div class="auth-success" id="authSuccess" role="status" aria-live="polite" hidden>
+                <span class="success-mark" aria-hidden="true"><svg class="ui-icon"><use href="assets/icons.svg#circle-check"></use></svg></span>
+                <p class="eyebrow">YOU’RE ALL SET</p>
+                <h2 id="successHeading">Welcome to your workspace</h2>
+                <p id="successMessage">Taking you to your dashboard…</p>
+                <span class="success-loader" aria-hidden="true"></span>
+            </div>
+        </section>
+        <div class="auth-notice" id="authNotice" role="status" aria-live="polite" hidden></div>
+    </main>
+    <script type="module" src="js/auth.js"></script>
+</body>
+</html>

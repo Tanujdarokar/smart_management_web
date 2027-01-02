@@ -138,7 +138,7 @@ function renderApplications() {
     if (emptyContainer && applications.length === 0) {
         emptyContainer.hidden = false;
         Utils.renderEmptyState(emptyContainer, {
-            icon: '🏢',
+            icon: 'building-2',
             title: 'No companies tracked yet',
             description: 'Start tracking job applications, interviews, salary details, and follow-ups.',
             actionText: '+ Add Company',
@@ -167,10 +167,10 @@ function renderCard(application) {
     const companyUrl = getSafeJobUrl(application.companyUrl);
     const jobUrl = getSafeJobUrl(application.jobUrl);
     const followUp = application.followUpDate
-        ? `<p class="company-date"><span>🔔</span> Follow up ${Utils.escapeHtml(Utils.formatDate(application.followUpDate))}</p>`
+        ? `<p class="company-date">${Utils.icon('bell')} Follow up ${Utils.escapeHtml(Utils.formatDate(application.followUpDate))}</p>`
         : '';
     const applied = application.appliedDate
-        ? `<p class="company-date"><span>📅</span> Applied ${Utils.escapeHtml(Utils.formatDate(application.appliedDate))}</p>`
+        ? `<p class="company-date">${Utils.icon('calendar-days')} Applied ${Utils.escapeHtml(Utils.formatDate(application.appliedDate))}</p>`
         : '';
 
     return `
@@ -178,15 +178,15 @@ function renderCard(application) {
             <div class="company-card-top">
                 <div class="company-avatar" aria-hidden="true">${Utils.escapeHtml(application.company.slice(0, 1).toUpperCase())}</div>
                 <div class="company-card-badges">
-                    ${application.pinned ? '<span class="company-pin-badge">📌 Pinned</span>' : ''}
+                    ${application.pinned ? `<span class="company-pin-badge">${Utils.icon('pin')} Pinned</span>` : ''}
                     <span class="company-status status-${Utils.escapeHtml(statusClass)}">${Utils.escapeHtml(application.status)}</span>
                 </div>
             </div>
             <h2>${Utils.escapeHtml(application.company)}</h2>
             <p class="company-role">${Utils.escapeHtml(application.role)}</p>
-            ${application.companyType ? `<p class="company-location">🏷️ ${Utils.escapeHtml(application.companyType)}</p>` : ''}
-            ${application.location ? `<p class="company-location">📍 ${Utils.escapeHtml(application.location)}</p>` : ''}
-            ${application.expectedSalary ? `<p class="company-location">💵 Expected salary: ${Utils.escapeHtml(application.expectedSalary)}</p>` : ''}
+            ${application.companyType ? `<p class="company-location">${Utils.icon('tag')} ${Utils.escapeHtml(application.companyType)}</p>` : ''}
+            ${application.location ? `<p class="company-location">${Utils.icon('map-pin')} ${Utils.escapeHtml(application.location)}</p>` : ''}
+            ${application.expectedSalary ? `<p class="company-location">${Utils.icon('circle-dollar-sign')} Expected salary: ${Utils.escapeHtml(application.expectedSalary)}</p>` : ''}
             <div class="company-dates">${applied}${followUp}</div>
             ${application.notes ? `<p class="company-notes">${Utils.escapeHtml(application.notes)}</p>` : ''}
             <div class="company-card-actions">
@@ -275,7 +275,7 @@ function saveApplication(event) {
     Storage.upsertCompanyApplication(userId, application);
     closeCompanyModal();
     loadApplications();
-    Utils.showToast(existing ? 'Company updated (synced with Goal carrer Focus Company).' : 'Company added (synced with Goal carrer Focus Company).');
+    Utils.showToast(existing ? 'Company updated (synced with Career Focus).' : 'Company added (synced with Career Focus).');
 }
 
 function handleCardAction(event) {
@@ -485,7 +485,7 @@ function renderTrackerPreview(fileName, tasks) {
             </td>
             <td><input type="date" value="${task.dueDate}" class="form-control edit-tracker-date" data-index="${index}"></td>
             <td>
-                <button type="button" class="btn btn-icon delete" onclick="window.removeTrackerRow(this)">🗑️</button>
+                <button type="button" class="btn btn-icon delete" onclick="window.removeTrackerRow(this)" aria-label="Remove interview prep item">${Utils.icon('trash-2')}</button>
             </td>
         </tr>
     `).join('');
@@ -539,7 +539,7 @@ function addManualTrackerPreviewRow() {
         </td>
         <td><input type="date" value="${newTask.dueDate}" class="form-control edit-tracker-date" data-index="${index}"></td>
         <td>
-            <button type="button" class="btn btn-icon delete" onclick="window.removeTrackerRow(this)">🗑️</button>
+            <button type="button" class="btn btn-icon delete" onclick="window.removeTrackerRow(this)" aria-label="Remove interview prep item">${Utils.icon('trash-2')}</button>
         </td>
     `;
     previewBody.appendChild(row);
@@ -582,7 +582,7 @@ function confirmTrackerImport() {
     });
 
     if (importedCount > 0) {
-        Utils.showToast(`✨ Imported ${importedCount} interview items!`);
+        Utils.showToast(`Imported ${importedCount} interview items!`);
         document.getElementById('previewSectionTracker').style.display = 'none';
         document.getElementById('dropZoneTracker').style.display = 'block';
         loadPrepTasks();
@@ -615,13 +615,13 @@ function loadPrepTasks() {
     body.innerHTML = currentPrepTasks.map(t => `
         <tr>
             <td style="font-weight: 700;">${Utils.escapeHtml(t.title)}</td>
-            <td><span class="tag-badge">📚 ${Utils.escapeHtml(t.category || 'Interview Prep')}</span></td>
+            <td><span class="tag-badge">${Utils.icon('book-open')} ${Utils.escapeHtml(t.category || 'Interview Prep')}</span></td>
             <td><span class="status-badge priority-badge-${t.priority.toLowerCase()}">${Utils.escapeHtml(t.priority)}</span></td>
             <td><span class="status-badge status-${t.status.toLowerCase().replace(' ', '-')}">${Utils.escapeHtml(t.status)}</span></td>
             <td>${Utils.formatDate(t.dueDate)}</td>
             <td>
-                <button type="button" class="btn btn-icon-action" onclick="window.editPrepTask('${t.id}')" title="Edit">✏️</button>
-                <button type="button" class="btn btn-icon-action delete" onclick="window.deletePrepTask('${t.id}')" title="Delete">🗑️</button>
+                <button type="button" class="btn btn-icon-action" onclick="window.editPrepTask('${t.id}')" title="Edit">${Utils.icon('pencil')}</button>
+                <button type="button" class="btn btn-icon-action delete" onclick="window.deletePrepTask('${t.id}')" title="Delete">${Utils.icon('trash-2')}</button>
             </td>
         </tr>
     `).join('');

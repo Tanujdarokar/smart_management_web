@@ -54,3 +54,13 @@ test('login credential lookup is case-insensitive for the stored email', () => {
 
   assert.ok(found);
 });
+
+test('logout clears both the current user and active auth session', () => {
+  Storage.setCurrentUser({ id: 'guest', guest: true });
+  localStorage.setItem(Storage.KEYS.SESSION, JSON.stringify({ userId: 'guest', guest: true }));
+
+  Storage.logout();
+
+  assert.equal(Storage.getCurrentUser(), null);
+  assert.equal(localStorage.getItem(Storage.KEYS.SESSION), null);
+});

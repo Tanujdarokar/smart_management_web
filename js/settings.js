@@ -172,7 +172,7 @@ function setupFeedbackSection(user) {
 
         Storage.saveFeedback(feedbackItem);
 
-        Utils.showToast('✨ Thank you! Your feature feedback has been submitted.', 'success');
+        Utils.showToast('Thank you! Your feature feedback has been submitted.', 'success');
 
         feedbackForm.reset();
         typeButtons[0].click();
@@ -199,22 +199,22 @@ function renderFeedbackHistory(user) {
 
     historySection.style.display = 'block';
     historyList.innerHTML = userFeedback.map(item => {
-        const ratingEmojis = {
-            'Love it': '😍',
-            'Good': '😊',
-            'Neutral': '😐',
-            'Needs Work': '😕'
+        const ratingIcons = {
+            'Love it': 'thumbs-up',
+            'Good': 'smile',
+            'Neutral': 'meh',
+            'Needs Work': 'frown'
         };
 
         const typeIcons = {
-            'Feature Request': '✨',
-            'Bug Report': '🐞',
-            'Improvement': '🚀',
-            'General': '💬'
+            'Feature Request': 'sparkles',
+            'Bug Report': 'bug',
+            'Improvement': 'rocket',
+            'General': 'message-circle'
         };
 
-        const emoji = ratingEmojis[item.rating] || '💬';
-        const typeIcon = typeIcons[item.type] || '💡';
+        const ratingIcon = Utils.icon(ratingIcons[item.rating] || 'message-circle');
+        const typeIcon = Utils.icon(typeIcons[item.type] || 'lightbulb');
 
         return `
             <div class="feedback-item" data-id="${item.id}">
@@ -230,15 +230,15 @@ function renderFeedbackHistory(user) {
                     <div class="feedback-item-title">${Utils.escapeHtml(item.title)}</div>
                     <p style="font-size: 13.5px; color: var(--text-muted); margin: 6px 0; line-height: 1.5;">${Utils.escapeHtml(item.message)}</p>
                     <div class="feedback-item-meta">
-                        <span>${emoji} Rating: <strong>${Utils.escapeHtml(item.rating)}</strong></span>
+                        <span>${ratingIcon} Rating: <strong>${Utils.escapeHtml(item.rating)}</strong></span>
                         <span>•</span>
-                        <span>📅 ${Utils.formatDate(item.createdAt)}</span>
+                        <span>${Utils.icon('calendar-days')} ${Utils.formatDate(item.createdAt)}</span>
                         <span>•</span>
                         <span style="color: var(--success); font-weight: 700;">● ${Utils.escapeHtml(item.status || 'Received')}</span>
                     </div>
                 </div>
                 <button type="button" class="feedback-delete-btn" title="Delete Feedback" onclick="deleteUserFeedback('${item.id}')">
-                    🗑️
+                    ${Utils.icon('trash-2')}
                 </button>
             </div>
         `;

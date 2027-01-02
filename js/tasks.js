@@ -167,7 +167,7 @@ function renderTasks(tasks) {
         if (emptyState) {
             emptyState.style.display = 'block';
             Utils.renderEmptyState(emptyState, {
-                icon: '📝',
+                icon: 'clipboard-list',
                 title: 'No tasks found',
                 description: 'You have no tasks matching your filters. Create a task or adjust your search.',
                 actionText: '+ Add New Task',
@@ -202,14 +202,14 @@ function renderTasks(tasks) {
                         <span class="task-priority-tag priority-badge-${task.priority.toLowerCase()}">
                             ${Utils.escapeHtml(task.priority)}
                         </span>
-                        ${isOverdue ? '<span class="status-badge" style="background: var(--overdue-bg); color: var(--overdue);">⚠️ Overdue</span>' : ''}
-                        ${task.source === 'imported' ? '<span class="status-badge" style="background: var(--primary-gradient-subtle); color: var(--primary-color);">📥 Imported</span>' : ''}
+                        ${isOverdue ? `<span class="status-badge" style="background: var(--overdue-bg); color: var(--overdue);">${Utils.icon('triangle-alert')} Overdue</span>` : ''}
+                        ${task.source === 'imported' ? `<span class="status-badge" style="background: var(--primary-gradient-subtle); color: var(--primary-color);">${Utils.icon('download')} Imported</span>` : ''}
                     </div>
                     <h3 class="task-title">${Utils.escapeHtml(task.title)}</h3>
                     <p class="task-desc">${Utils.escapeHtml(task.description) || 'No description provided'}</p>
 
                     <div class="task-tags">
-                        ${task.category ? `<span class="tag-badge">📁 ${Utils.escapeHtml(task.category)}</span>` : ''}
+                        ${task.category ? `<span class="tag-badge">${Utils.icon('tag')} ${Utils.escapeHtml(task.category)}</span>` : ''}
                         ${task.tags ? task.tags.split(',').map(tag => `
                             <span class="tag-badge">#${Utils.escapeHtml(tag.trim())}</span>
                         `).join('') : ''}
@@ -218,7 +218,7 @@ function renderTasks(tasks) {
 
                 <div class="task-meta">
                     <div class="meta-item">
-                        <span>📅</span>
+                        ${Utils.icon('calendar-days')}
                         <span style="${isOverdue ? 'color: var(--overdue); font-weight: 700;' : ''}">${Utils.formatDate(task.dueDate)}</span>
                     </div>
                     <div class="status-badge status-${task.status.toLowerCase().replace(' ', '-')}">
@@ -228,10 +228,10 @@ function renderTasks(tasks) {
 
                 <div class="task-actions">
                     <button class="btn-icon-action" title="Toggle Complete" onclick="window.toggleComplete('${task.id}')">
-                        ${isCompleted ? '↩️' : '✅'}
+                        ${Utils.icon(isCompleted ? 'undo-2' : 'circle-check')}
                     </button>
-                    <button class="btn-icon-action" title="Edit Task" onclick="window.editTask('${task.id}')">✏️</button>
-                    <button class="btn-icon-action delete" title="Delete Task" onclick="window.deleteTask('${task.id}')">🗑️</button>
+                    <button class="btn-icon-action" title="Edit Task" aria-label="Edit task" onclick="window.editTask('${task.id}')">${Utils.icon('pencil')}</button>
+                    <button class="btn-icon-action delete" title="Delete Task" aria-label="Delete task" onclick="window.deleteTask('${task.id}')">${Utils.icon('trash-2')}</button>
                 </div>
             </div>
         `;
@@ -578,7 +578,7 @@ function renderImportPreview(fileName, tasks) {
             </td>
             <td><input type="date" value="${task.dueDate}" class="form-control edit-date" data-index="${index}"></td>
             <td>
-                <button type="button" class="btn btn-icon delete" onclick="window.removePreviewRow(this, ${index})">🗑️</button>
+                <button type="button" class="btn btn-icon delete" aria-label="Remove imported task" onclick="window.removePreviewRow(this, ${index})">${Utils.icon('trash-2')}</button>
             </td>
         </tr>
     `).join('');
@@ -632,7 +632,7 @@ function addManualPreviewRow() {
         </td>
         <td><input type="date" value="${newTask.dueDate}" class="form-control edit-date" data-index="${index}"></td>
         <td>
-            <button type="button" class="btn btn-icon delete" onclick="window.removePreviewRow(this, ${index})">🗑️</button>
+            <button type="button" class="btn btn-icon delete" aria-label="Remove imported task" onclick="window.removePreviewRow(this, ${index})">${Utils.icon('trash-2')}</button>
         </td>
     `;
     previewBody.appendChild(row);
@@ -675,7 +675,7 @@ function confirmBatchImport() {
     });
 
     if (importedCount > 0) {
-        Utils.showToast(`✨ Successfully imported ${importedCount} tasks!`);
+        Utils.showToast(`Successfully imported ${importedCount} tasks!`);
         document.getElementById('previewSection').style.display = 'none';
         document.getElementById('dropZone').style.display = 'block';
         loadTasks();
@@ -711,8 +711,8 @@ function loadImportedTasks() {
             <td><span class="status-badge status-${t.status.toLowerCase().replace(' ', '-')}">${Utils.escapeHtml(t.status)}</span></td>
             <td>${Utils.formatDate(t.dueDate)}</td>
             <td>
-                <button type="button" class="btn btn-icon-action" onclick="window.editTask('${t.id}')" title="Edit">✏️</button>
-                <button type="button" class="btn btn-icon-action delete" onclick="window.deleteTask('${t.id}')" title="Delete">🗑️</button>
+                <button type="button" class="btn btn-icon-action" onclick="window.editTask('${t.id}')" title="Edit">${Utils.icon('pencil')}</button>
+                <button type="button" class="btn btn-icon-action delete" onclick="window.deleteTask('${t.id}')" title="Delete">${Utils.icon('trash-2')}</button>
             </td>
         </tr>
     `).join('');
