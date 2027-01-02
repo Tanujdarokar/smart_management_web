@@ -2,7 +2,7 @@
  * SmartTask Manager - Service Worker (Offline & PWA Caching)
  */
 
-const CACHE_NAME = 'smarttask-v1';
+const CACHE_NAME = 'smarttask-v2';
 const PRECACHE_ASSETS = [
     './',
     './index.html',
@@ -17,6 +17,7 @@ const PRECACHE_ASSETS = [
     './css/responsive.css',
     './js/utils.js',
     './js/storage.js',
+    './js/legacy-route.js',
     './assets/favicon.svg'
 ];
 
@@ -44,21 +45,25 @@ self.addEventListener('activate', (event) => {
     );
 });
 
-// Fetch Event - Stale-While-Revalidate strategy
+// Fetch Event - Network-first strategy keeps deployed pages and assets current.
 self.addEventListener('fetch', (event) => {
     if (event.request.method !== 'GET') return;
+    const requestUrl = new URL(event.request.url);
+    const scopeUrl = new URL(self.registration.scope);
+    if (requestUrl.origin !== scopeUrl.origin || !requestUrl.pathname.startsWith(scopeUrl.pathname)) return;
 
     event.respondWith(
-        caches.open(CACHE_NAME).then(async (cache) => {
+        fetch(event.request).then((networkResponse) => {
+            if (networkResponse.ok) {
+                event.waitUntil(
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse.clone()))
+                );
+            }
+            return networkResponse;
+        }).catch((error) => caches.open(CACHE_NAME).then(async (cache) => {
             const cachedResponse = await cache.match(event.request);
-            const fetchPromise = fetch(event.request).then((networkResponse) => {
-                if (networkResponse.status === 200) {
-                    cache.put(event.request, networkResponse.clone());
-                }
-                return networkResponse;
-            }).catch(() => cachedResponse);
-
-            return cachedResponse || fetchPromise;
-        })
+            if (cachedResponse) return cachedResponse;
+            throw error;
+        }))
     );
 });

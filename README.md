@@ -1,6 +1,6 @@
 # SmartTask Manager
 
-SmartTask Manager is a browser-based workspace for tasks, job applications, interview preparation, schedules, and personal finance. The project has two retained interfaces: a six-view single-page dashboard and a separate multi-page workspace with login and registration.
+SmartTask Manager is a browser-based workspace for tasks, job applications, schedules, and personal finance. The six-view single-page dashboard is the primary application interface; legacy page URLs redirect to the matching view.
 
 ## Start the app
 
@@ -10,7 +10,7 @@ Serve the project directory over HTTP so ES modules, local assets, and browser s
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000`. The default page is the guest-accessible single-page dashboard. You can also open `auth.html` to sign in or register, then use the multi-page workspace.
+Open `http://localhost:8000`. The default page is the guest-accessible single-page dashboard. You can also open `auth.html` to sign in or register.
 
 For development and regression tests:
 
@@ -25,34 +25,29 @@ The app uses native HTML, CSS, and JavaScript modules. Chart.js and spreadsheet 
 
 | Page | Purpose |
 | --- | --- |
-| `index.html` | Single-page dashboard with Dashboard, Task Board, Company Applications, Payment & Finance, Calendar, and Settings views. It supports guest browsing. |
-| `auth.html` | Login and registration screen for the multi-page workspace. |
-| `dashboard.html` | Multi-page workspace dashboard. |
-| `tasks.html` | Task board and task-file import/history views. |
-| `companies.html` | Company application pipeline and interview-preparation workbook tracker. |
-| `career-focus.html` | Career-site directory and saved company links. |
-| `payments.html` | Transactions, budgets, savings goals, recurring bills, and financial reports. |
-| `calendar.html` | Task calendar and schedule. |
-| `settings.html` | Profile, appearance, currency, preferences, and feedback. |
+| `index.html` | Primary single-page dashboard with Dashboard, Task Board, Company Applications, Payment & Finance, Calendar, and Settings views. It supports guest browsing. |
+| `auth.html` | Login and registration screen. |
+| `dashboard.html`, `tasks.html`, `companies.html` | Compatibility routes to Dashboard, Tasks, and Company Applications in the primary UI. |
+| `payments.html`, `calendar.html`, `settings.html` | Compatibility routes to Finance, Calendar, and Settings in the primary UI. |
+| `career-focus.html`, `tracker.html`, `import.html` | Compatibility routes to the nearest primary UI view. |
 | `privacy.html`, `terms.html` | Privacy and terms information. |
 
-`login.html` and `register.html` redirect to the matching mode in `auth.html`. `import.html` and `tracker.html` remain compatibility routes that redirect to the import and tracker sections of their consolidated pages.
+`login.html` and `register.html` redirect to the matching mode in `auth.html`; successful sign-in and registration open the primary single-page dashboard. Legacy app URLs redirect to the matching view. Standalone-only tools such as interview-workbook tracking, career directories, and spreadsheet imports are not available in the primary UI.
 
 ## Features
 
 - Responsive dark-mode interfaces with shared layouts, reusable utilities, and local SVG icons.
 - Task creation, editing, status and priority filters, due dates, and calendar scheduling.
-- Imports for CSV, TXT, JSON, XLSX, and XLS task data, with previews and import history.
-- Company applications with status, role, location, dates, salary expectations, and career links.
-- Interview-preparation workbook import and progress tracking.
-- Transactions, category budgets, savings goals, recurring bills, multi-currency display, and CSV/JSON exports.
-- Dashboard metrics, activity charts, application-status charts, and finance summaries.
+- Tasks with status, priority, due dates, and calendar scheduling.
+- Company applications with status, role, follow-up, and salary details.
+- Payment and recurring-bill tracking with finance summaries.
+- Dashboard metrics, activity charts, application-status charts, and calendar views.
 - Guest browsing and locally persisted workspaces, with registration, sign-in, and sign-out actions in the profile menu.
 - A service worker for caching the core pages and assets.
 
 ## Data and security
 
-Application data is stored in the current browser's `localStorage`; it does not sync between browsers or devices. Guest data is separate from account data. Export data before clearing browser storage.
+Application data is stored in the current browser's `localStorage`; it does not sync between browsers or devices. Guest data is separate from account data. Clearing browser storage removes locally saved data.
 
 Registration stores a SHA-256 password hash rather than the original password. Existing legacy accounts are migrated when they next sign in. This is still a frontend-only demo: a client-side hash and local storage do not provide server authentication, account recovery, secure multi-device sessions, or protection from someone with access to the browser profile. Do not use sensitive or reused passwords.
 
@@ -60,7 +55,7 @@ The app does not process real payments. Financial entries are local records only
 
 ## Project layout
 
-- `index.html`, `auth.html`, and the other root HTML files are the application entry points.
+- `index.html` is the application entry point; `auth.html` handles login and registration; legacy root HTML files redirect to the primary views.
 - `css/` contains shared styles and page-specific stylesheets.
 - `js/` contains the storage, authentication, import, and page/view modules.
 - `assets/icons.svg` is the shared icon sprite; `assets/favicon.svg` and `assets/social-preview.svg` are used by page metadata.

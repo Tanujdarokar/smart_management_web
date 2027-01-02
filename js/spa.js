@@ -57,6 +57,7 @@ document.addEventListener('DOMContentLoaded', initializeApp);
 
 function initializeApp() {
     Utils.renderIcons();
+    Utils.registerServiceWorker();
     state.user = Storage.getCurrentUser() || Storage.getGuestUser();
     state.settings = Storage.getSettings(state.user.id);
     seedFirstVisit();
@@ -66,6 +67,20 @@ function initializeApp() {
     renderAll();
     const initialView = window.location.hash.slice(1);
     setView(isValidView(initialView) ? initialView : 'dashboard', false);
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('action') === 'new') {
+        openEntryModal('task');
+        const dueDate = params.get('date');
+        if (isValidDateKey(dueDate)) document.getElementById('entryTaskDue').value = dueDate;
+        window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.hash}`);
+    }
+}
+
+function isValidDateKey(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return false;
+    const [year, month, day] = value.split('-').map(Number);
+    const date = new Date(year, month - 1, day);
+    return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
 }
 
 function seedFirstVisit() {

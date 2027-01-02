@@ -2,7 +2,7 @@ import Storage from './storage.js';
 import Utils from './utils.js';
 
 const USERS_KEY = 'stm_users';
-const DASHBOARD_URL = 'dashboard.html';
+const DASHBOARD_URL = 'index.html#dashboard';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 document.addEventListener('DOMContentLoaded', initializeAuth);
