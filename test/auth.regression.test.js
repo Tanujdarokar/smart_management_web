@@ -64,3 +64,24 @@ test('logout clears both the current user and active auth session', () => {
   assert.equal(Storage.getCurrentUser(), null);
   assert.equal(localStorage.getItem(Storage.KEYS.SESSION), null);
 });
+
+test('local password recovery updates modern and legacy account hashes', () => {
+  Storage.remove(Storage.KEYS.USERS);
+  localStorage.setItem('stm_users', JSON.stringify([
+    { id: 'u3', email: 'reset@example.com', passwordHash: 'old-modern-hash' }
+  ]));
+  Storage.set(Storage.KEYS.USERS, [
+    { id: 'u3', email: 'reset@example.com', password: 'old-legacy-hash' }
+  ]);
+
+  assert.equal(Storage.updateAccountPasswordHash(' RESET@example.com ', 'new-password-hash'), true);
+  assert.equal(JSON.parse(localStorage.getItem('stm_users'))[0].passwordHash, 'new-password-hash');
+  assert.equal(Storage.getUsers()[0].password, 'new-password-hash');
+});
+
+test('local password recovery does not create accounts for unknown emails', () => {
+  Storage.remove(Storage.KEYS.USERS);
+  localStorage.removeItem('stm_users');
+
+  assert.equal(Storage.updateAccountPasswordHash('missing@example.com', 'new-password-hash'), false);
+});

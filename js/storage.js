@@ -67,6 +67,40 @@ const Storage = {
         this.set(this.KEYS.USERS, users);
     },
 
+    updateAccountPasswordHash(email, passwordHash) {
+        const normalizedEmail = this.normalizeEmail(email);
+        if (!normalizedEmail || !passwordHash) {
+            throw new Error('An email address and password hash are required.');
+        }
+
+        const modernUsersRaw = localStorage.getItem('stm_users');
+        const modernUsers = modernUsersRaw === null ? [] : JSON.parse(modernUsersRaw);
+        if (!Array.isArray(modernUsers)) throw new Error('Saved account data is invalid.');
+        const legacyUsers = this.getUsers();
+        if (!Array.isArray(legacyUsers)) throw new Error('Saved account data is invalid.');
+        if (![...modernUsers, ...legacyUsers].every(user => user && typeof user === 'object' && !Array.isArray(user))) {
+            throw new Error('Saved account data is invalid.');
+        }
+
+        const hasModernAccount = modernUsers.some(user => this.normalizeEmail(user.email) === normalizedEmail);
+        const hasLegacyAccount = legacyUsers.some(user => this.normalizeEmail(user.email) === normalizedEmail);
+        if (!hasModernAccount && !hasLegacyAccount) return false;
+
+        if (hasModernAccount) {
+            localStorage.setItem('stm_users', JSON.stringify(modernUsers.map(user =>
+                this.normalizeEmail(user.email) === normalizedEmail
+                    ? { ...user, passwordHash }
+                    : user)));
+        }
+        if (hasLegacyAccount) {
+            this.set(this.KEYS.USERS, legacyUsers.map(user =>
+                this.normalizeEmail(user.email) === normalizedEmail
+                    ? { ...user, password: passwordHash }
+                    : user));
+        }
+        return true;
+    },
+
     getCurrentUser() {
         return this.get(this.KEYS.CURRENT_USER);
     },

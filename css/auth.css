@@ -415,6 +415,14 @@ body.auth-page select.auth-input option { color: #f6f3fb; background: #171329; }
 
 .guest-link:hover { color: #d3c2ff; }
 
+.backup-note {
+    margin: 3px auto 0;
+    color: #777087;
+    font-size: 8px;
+    line-height: 1.5;
+    text-align: center;
+}
+
 .auth-switch-copy {
     margin: 15px 0 0;
     color: #a7a0b6;

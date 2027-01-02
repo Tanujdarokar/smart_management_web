@@ -42,6 +42,7 @@ The app uses native HTML, CSS, and JavaScript modules. Chart.js and spreadsheet 
 - Company applications with status, role, follow-up, and salary details.
 - Payment and recurring-bill tracking with finance summaries.
 - Dashboard metrics, activity charts, application-status charts, and calendar views.
+- Download a local JSON backup of browser workspace data; passwords and sessions are excluded.
 - Guest browsing and locally persisted workspaces, with registration, sign-in, and sign-out actions in the profile menu.
 - A service worker for caching the core pages and assets.
 
@@ -49,7 +50,9 @@ The app uses native HTML, CSS, and JavaScript modules. Chart.js and spreadsheet 
 
 Application data is stored in the current browser's `localStorage`; it does not sync between browsers or devices. Guest data is separate from account data. Clearing browser storage removes locally saved data.
 
-Registration stores a SHA-256 password hash rather than the original password. Existing legacy accounts are migrated when they next sign in. This is still a frontend-only demo: a client-side hash and local storage do not provide server authentication, account recovery, secure multi-device sessions, or protection from someone with access to the browser profile. Do not use sensitive or reused passwords.
+Registration stores a SHA-256 password hash rather than the original password. Existing legacy accounts are migrated when they next sign in. This is still a frontend-only demo: a client-side hash and local storage do not provide server authentication, verified account recovery, secure multi-device sessions, or protection from someone with access to the browser profile. Do not use sensitive or reused passwords.
+
+Forgot Password can update the credentials saved in this browser, but does not send or verify an email; anyone with access to the browser can reset a local account. The login screen can download workspace data as a JSON backup, but the backup does not contain credentials and cannot reset an account password.
 
 The app does not process real payments. Financial entries are local records only.
 

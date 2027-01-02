@@ -1,5 +1,6 @@
 import Storage from './storage.js';
 import Utils from './utils.js';
+import { downloadLocalBackup } from './backup.js';
 
 const USERS_KEY = 'stm_users';
 const DASHBOARD_URL = 'index.html#dashboard';
@@ -70,7 +71,19 @@ function initializeAuth() {
     });
 
     document.querySelector('[data-forgot-password]')?.addEventListener('click', () => {
-        showNotice('Password reset is not configured yet. Please contact your workspace administrator.');
+        clearNotice();
+        Utils.showForgotPasswordModal();
+        document.getElementById('forgotEmail').value = document.getElementById('loginEmail').value;
+    });
+
+    document.getElementById('downloadBackupBtn')?.addEventListener('click', () => {
+        try {
+            downloadLocalBackup();
+            showNotice('Your local workspace backup was downloaded. Passwords and sessions were excluded.');
+        } catch (error) {
+            console.error('Unable to create a local workspace backup.', error);
+            showNotice('Could not create the backup. Check your browser storage and try again.', true);
+        }
     });
 
     document.getElementById('confirmPassword')?.addEventListener('input', updatePasswordMatch);

@@ -481,7 +481,14 @@ const Utils = {
     showForgotPasswordModal() {
         let existing = document.getElementById('forgot-password-modal');
         if (existing) {
+            existing.querySelector('form')?.reset();
+            const error = existing.querySelector('[role="alert"]');
+            if (error) {
+                error.hidden = true;
+                error.textContent = '';
+            }
             existing.style.display = 'flex';
+            existing.querySelector('#forgotEmail')?.focus();
             return;
         }
 
@@ -489,34 +496,42 @@ const Utils = {
         modal.id = 'forgot-password-modal';
         modal.className = 'modal-overlay';
         modal.style.display = 'flex';
+        modal.setAttribute('role', 'presentation');
 
         modal.innerHTML = `
-            <div class="modal-card" style="max-width: 440px; padding: 28px;">
+            <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="forgotPasswordTitle" style="max-width: 440px; padding: 28px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                    <h2 style="margin: 0; font-size: 20px;">Reset Password</h2>
+                    <h2 id="forgotPasswordTitle" style="margin: 0; font-size: 20px;">Reset Password</h2>
                     <button type="button" id="closeForgotModalBtn" style="border:none; background:none; font-size:20px; cursor:pointer; color: var(--text-muted);">${this.icon('x')}</button>
                 </div>
                 <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">
-                    Enter your registered email address. Password resets update your local browser credentials.
+                    This resets the account saved in this browser. No email verification is sent; anyone with access to this browser can reset a local account.
                 </p>
                 <form id="forgotPasswordForm">
                     <div class="form-group" style="margin-bottom: 16px;">
                         <label for="forgotEmail">Email Address</label>
-                        <input type="email" id="forgotEmail" placeholder="name@company.com" required style="width: 100%;">
-                        <div class="form-error-msg" id="forgotEmailError" style="color: var(--overdue); font-size: 12px; margin-top: 4px; display: none;"></div>
+                        <input type="email" id="forgotEmail" placeholder="name@company.com" autocomplete="email" required style="width: 100%;">
                     </div>
                     <div class="form-group" style="margin-bottom: 20px;">
                         <label for="newForgotPass">New Password</label>
-                        <input type="password" id="newForgotPass" placeholder="At least 8 characters" minlength="8" required style="width: 100%;">
+                        <input type="password" id="newForgotPass" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required style="width: 100%;">
                     </div>
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="confirmForgotPass">Confirm New Password</label>
+                        <input type="password" id="confirmForgotPass" placeholder="Re-enter your new password" minlength="8" autocomplete="new-password" required style="width: 100%;">
+                    </div>
+                    <p id="forgotPasswordError" role="alert" hidden style="color: var(--overdue); font-size: 12px; margin: 0 0 12px;"></p>
                     <button type="submit" class="btn btn-primary" style="width: 100%;">Update Password</button>
                 </form>
-            </div>
+            </section>
         `;
 
         document.body.appendChild(modal);
 
-        const close = () => modal.style.display = 'none';
+        const close = () => {
+            modal.style.display = 'none';
+            document.getElementById('forgotPasswordForm')?.reset();
+        };
         document.getElementById('closeForgotModalBtn')?.addEventListener('click', close);
         modal.addEventListener('click', (e) => {
             if (e.target === modal) close();
@@ -524,26 +539,45 @@ const Utils = {
 
         document.getElementById('forgotPasswordForm')?.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const email = document.getElementById('forgotEmail').value.trim();
+            const email = document.getElementById('forgotEmail').value;
             const newPass = document.getElementById('newForgotPass').value;
-            const user = Storage.getUsers().find(u => Storage.normalizeEmail(u.email) === Storage.normalizeEmail(email));
+            const confirmation = document.getElementById('confirmForgotPass').value;
+            const error = document.getElementById('forgotPasswordError');
+            const submitButton = e.currentTarget.querySelector('button[type="submit"]');
+            error.hidden = true;
+            error.textContent = '';
 
-            if (!user) {
-                const err = document.getElementById('forgotEmailError');
-                if (err) {
-                    err.textContent = 'No account found with this email address.';
-                    err.style.display = 'block';
-                }
+            if (newPass.length < 8 || newPass !== confirmation) {
+                error.textContent = newPass.length < 8
+                    ? 'Use at least 8 characters for the new password.'
+                    : 'The passwords do not match.';
+                error.hidden = false;
                 return;
             }
 
-            user.password = await this.hashPassword(newPass);
-            const users = Storage.getUsers().map(u => u.id === user.id ? user : u);
-            Storage.set(Storage.KEYS.USERS, users);
+            submitButton.disabled = true;
+            try {
+                const passwordHash = await this.hashPassword(newPass);
+                const updated = Storage.updateAccountPasswordHash(email, passwordHash);
+                if (!updated) {
+                    error.textContent = 'No account with this email is saved in this browser.';
+                    error.hidden = false;
+                    return;
+                }
 
-            this.showToast('Password reset successfully! You can now log in.', 'success');
-            close();
+                this.showToast('Password updated in this browser. You can now sign in.', 'success');
+                document.getElementById('loginEmail').value = Storage.normalizeEmail(email);
+                document.getElementById('loginPassword').value = '';
+                close();
+            } catch (failure) {
+                console.error('Unable to reset the local account password.', failure);
+                error.textContent = 'Could not update the password. Check browser storage and try again.';
+                error.hidden = false;
+            } finally {
+                submitButton.disabled = false;
+            }
         });
+        document.getElementById('forgotEmail')?.focus();
     },
 
     // Currency & Number Formatters
